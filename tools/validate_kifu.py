@@ -59,13 +59,15 @@ KI2_HEADER_DATE_RE = re.compile(
 )
 PARTIAL_DATE_RE = re.compile(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
-# Flat collection layout: no per-year subdirectories. The name carries
-# the header date (western year first), the sente (shitate) and gote
-# (uwate) surname romaji in that order, and the archive member stem
+# Collection layout: one subdirectory per century (1600, 1700, ...),
+# nothing else. The all-lowercase name carries the header date
+# (western year first), the sente (shitate) and gote (uwate) surname
+# romaji in that order, and the archive member stem
 KI2_FILE_RE = re.compile(
-    r"^([0-9]{4}-[0-9]{2}-[0-9]{2})-([A-Z][A-Za-z]*)-([A-Z][A-Za-z]*)"
-    r"-([^/\s.][^/\s]*)\.ki2$"
+    r"^([0-9]{4})/([0-9]{4}-[0-9]{2}-[0-9]{2})-([a-z]+)-([a-z]+)"
+    r"-([a-z0-9][a-z0-9_-]*)\.ki2$"
 )
+CENTURY_DIR_RE = re.compile(r"^[0-9]{4}$")
 
 # KI2 move notation: side mark, destination, piece, ordered suffixes.
 # Promoted piece names are two characters; the rest are one
@@ -1048,18 +1050,19 @@ def validate_collection(root, collection):
                 "and sha256", index_path)
         name, date = entry["file"], entry["date"]
         match = KI2_FILE_RE.match(name) if isinstance(name, str) else None
-        if (not match or match.group(1) != date
-                or match.group(2) != entry["sente_surname_romaji"]
-                or match.group(3) != entry["gote_surname_romaji"]
+        if (not match or match.group(2) != date
+                or match.group(1) != f"{int(date[:4]) // 100 * 100:04d}"
+                or match.group(3) != entry["sente_surname_romaji"]
+                or match.group(4) != entry["gote_surname_romaji"]
                 or not _canonical_string(entry["sente"])
                 or not _canonical_string(entry["gote"])
                 or not isinstance(entry["surname_romaji_estimated"],
                                   bool)):
             raise KifuError(
-                f"index file {name!r} must be flat "
-                "<date>-<sente surname>-<gote surname>-<stem>.ki2 "
-                "matching its date and surname romaji, with no "
-                "subdirectory", index_path)
+                f"index file {name!r} must be all lowercase "
+                "<century>/<date>-<sente surname>-<gote surname>-"
+                "<stem>.ki2 in the century directory of its date, "
+                "matching its date and surname romaji", index_path)
         if not _valid_partial_date(date):
             raise KifuError(f"index date {date!r} is invalid", index_path)
         if int(date[:4]) > selection["max_year"]:
@@ -1095,14 +1098,17 @@ def validate_collection(root, collection):
         total_bytes += entry["bytes"]
         dates.append(date)
 
-    # The collection directory is flat: no subdirectories at all, so
-    # no per-year splitting can creep back in
-    for path in sorted(directory.iterdir()):
-        if path.is_dir():
+    # Only century subdirectories, directly inside the collection:
+    # no per-year splitting and no deeper nesting
+    for path in sorted(directory.rglob("*")):
+        if path.is_dir() and (path.parent != directory
+                              or not CENTURY_DIR_RE.match(path.name)
+                              or int(path.name) % 100):
             raise KifuError(
-                f"collection subdirectory {path.name!r} is not "
-                "allowed; records lie flat in the collection "
-                "directory", index_path)
+                f"collection subdirectory "
+                f"{path.relative_to(directory)!r} is not allowed; "
+                "only century directories (1600, 1700, ...) hold "
+                "records", index_path)
     # The collection directory holds only the index and listed records
     on_disk = {
         str(path.relative_to(directory))

@@ -101,11 +101,11 @@ class RoundTripTest(unittest.TestCase):
             extracted = sorted(
                 str(path.relative_to(out_dir))
                 for path in out_dir.rglob("*.ki2"))
-            # Flat layout: date, sente surname, gote surname, stem;
-            # no per-year subdirectories
+            # Century layout, all-lowercase names: date, sente
+            # surname, gote surname, stem
             self.assertEqual(extracted, [
-                "1607-06-00-Ohashi-Honinbo-1.ki2",
-                "1926-12-24-Ohashi-Honinbo-2.ki2",
+                "1600/1607-06-00-ohashi-honinbo-1.ki2",
+                "1900/1926-12-24-ohashi-honinbo-2.ki2",
             ])
             # Bytes are preserved exactly, never converted
             self.assertEqual(

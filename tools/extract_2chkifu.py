@@ -113,7 +113,9 @@ def load_surname_romaji(path=None):
     table_path = Path(path) if path else (
         Path(__file__).resolve().parent / "player_surname_romaji.json")
     table = json.loads(table_path.read_text(encoding="utf-8"))
-    return table["surnames"]
+    # File names are all lowercase; readings are stored lowercase too
+    return {name: romaji.lower()
+            for name, romaji in table["surnames"].items()}
 
 
 def bucket_of(date_text):
@@ -270,9 +272,9 @@ def analyse(args):
 
 def extract(args):
     # Write selected records byte for byte, sorted by date then member
-    # name, flat under <out-dir> as
-    # <YYYY-MM-DD>-<sente surname>-<gote surname>-<member stem>.ki2
-    # (no per-year subdirectories), plus an index.json naming every
+    # name, under <out-dir>/<century>/ with all-lowercase names
+    # <YYYY-MM-DD>-<sente surname>-<gote surname>-<member stem>.ki2,
+    # plus an index.json naming every
     # file, its date, players, surname romaji, and archive member
     checkpoint = Path(args.checkpoint)
     out_dir = Path(args.out_dir)
@@ -311,8 +313,9 @@ def extract(args):
                 raise ArchiveError(
                     f"no surname romaji for {missing!r}; add an "
                     "estimated reading to player_surname_romaji.json")
-            stem = PurePosixPath(row["name"]).stem
-            relative = (f"{row['date']}-{surnames[sente]}-"
+            stem = PurePosixPath(row["name"]).stem.lower()
+            century = f"{int(row['date'][:4]) // 100 * 100:04d}"
+            relative = (f"{century}/{row['date']}-{surnames[sente]}-"
                         f"{surnames[gote]}-{stem}.ki2")
             entries.append({
                 "file": relative,

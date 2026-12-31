@@ -26,7 +26,7 @@ RECORD = (
     "▲７六歩\r\n"
     "まで1手で先手の勝ち\r\n"
 ).encode("cp932")
-RELATIVE = "1607-06-00-Kou-Otsu-1.ki2"
+RELATIVE = "1600/1607-06-00-kou-otsu-1.ki2"
 
 
 def index_entry(data=RECORD, relative=RELATIVE, date="1607-06-00",
@@ -37,8 +37,8 @@ def index_entry(data=RECORD, relative=RELATIVE, date="1607-06-00",
         "date": date,
         "sente": "甲",
         "gote": "乙",
-        "sente_surname_romaji": "Kou",
-        "gote_surname_romaji": "Otsu",
+        "sente_surname_romaji": "kou",
+        "gote_surname_romaji": "otsu",
         "surname_romaji_estimated": True,
         "archive_member": member,
         "bytes": len(data),
@@ -148,7 +148,7 @@ class CollectionTest(unittest.TestCase):
 
     def test_date_after_max_year_rejected(self):
         record = RECORD.replace("1607".encode(), "1927".encode())
-        relative = "1927-06-00-Kou-Otsu-1.ki2"
+        relative = "1900/1927-06-00-kou-otsu-1.ki2"
         entry = index_entry(data=record, relative=relative,
                             date="1927-06-00")
         coll = collection()
@@ -163,24 +163,24 @@ class CollectionTest(unittest.TestCase):
 
     def test_duplicate_content_rejected(self):
         second = index_entry(
-            relative="1607-06-00-Kou-Otsu-2.ki2",
+            relative="1600/1607-06-00-kou-otsu-2.ki2",
             member="2chkifu/10000/2.KI2")
         root = self.make_root(
             [index_entry(), second],
-            {RELATIVE: RECORD, "1607-06-00-Kou-Otsu-2.ki2": RECORD})
+            {RELATIVE: RECORD, "1600/1607-06-00-kou-otsu-2.ki2": RECORD})
         with self.assertRaises(vk.KifuError):
             vk.validate_root(root)
 
     def test_unsorted_index_rejected(self):
         later = RECORD.replace("1607".encode(), "1608".encode())
         entries = [
-            index_entry(data=later, relative="1608-06-00-Kou-Otsu-2.ki2",
+            index_entry(data=later, relative="1600/1608-06-00-kou-otsu-2.ki2",
                         date="1608-06-00",
                         member="2chkifu/10000/2.KI2"),
             index_entry(),
         ]
         root = self.make_root(
-            entries, {RELATIVE: RECORD, "1608-06-00-Kou-Otsu-2.ki2": later})
+            entries, {RELATIVE: RECORD, "1600/1608-06-00-kou-otsu-2.ki2": later})
         with self.assertRaises(vk.KifuError):
             vk.validate_root(root)
 
@@ -192,16 +192,33 @@ class CollectionTest(unittest.TestCase):
             vk.validate_root(root)
 
     def test_year_subdirectory_rejected(self):
-        # No per-year splitting: a year directory inside the
-        # collection is rejected even when empty of listed records
+        # No per-year splitting: only century directories, so a
+        # year directory is rejected even when empty
         root = self.make_root([index_entry()], {RELATIVE: RECORD})
         (root / "data" / "ki2" / "1607").mkdir()
         with self.assertRaises(vk.KifuError):
             vk.validate_root(root)
 
+    def test_uppercase_file_name_rejected(self):
+        # File names are all lowercase, extension included
+        relative = "1600/1607-06-00-Kou-otsu-1.ki2"
+        entry = index_entry(relative=relative)
+        entry["sente_surname_romaji"] = "Kou"
+        root = self.make_root([entry], {relative: RECORD})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_wrong_century_directory_rejected(self):
+        # A record sits in the century directory of its own date
+        relative = "1700/1607-06-00-kou-otsu-1.ki2"
+        root = self.make_root(
+            [index_entry(relative=relative)], {relative: RECORD})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
     def test_surname_mismatch_rejected(self):
         entry = index_entry()
-        entry["gote_surname_romaji"] = "Wrong"
+        entry["gote_surname_romaji"] = "wrong"
         root = self.make_root([entry], {RELATIVE: RECORD})
         with self.assertRaises(vk.KifuError):
             vk.validate_root(root)

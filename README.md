@@ -15,24 +15,25 @@ CSA V2.2 format defined below.
 
 ### KI2 collections
 
-An imported collection lives flat in `data/<directory>/`, one game per
-file, with no per-year subdirectories:
+An imported collection lives in `data/<directory>/`, one game per
+file, split into one subdirectory per century:
 
 ```
-data/ki2/1607-06-00-Ohashi-Honinbo-17883.ki2
-data/ki2/1926-12-24-Hirano-Yamakita-41372.ki2
+data/ki2/1600/1607-06-00-ohashi-honinbo-17883.ki2
+data/ki2/1900/1926-12-24-hirano-yamakita-41372.ki2
 data/ki2/index.json
 ```
 
-Directory splitting, if it ever becomes necessary, will be by a coarse
-range or by era name, never one directory per western year.
+The century directories are the only subdirectories; never one
+directory per western year.
 
 - Files are byte for byte as in the source archive: Shift_JIS text with
   CRLF line endings, KI2 notation, no conversion to KIF or CSA.
-- The file name is
+- The file name is all lowercase:
   `<YYYY-MM-DD>-<sente surname>-<gote surname>-<archive member stem>.ki2`,
   where the date is the record's header date, western year first, and
   the surnames are romaji in sente (shitate) then gote (uwate) order.
+  The record sits in the century directory of its date.
   A `00` month or day means that part is unknown in the source, so
   partial dates sort before dated records of the same month or year.
   The archive member stem keeps names unique. Joint names use the
@@ -48,8 +49,9 @@ range or by era name, never one directory per western year.
   by date then archive member name, with its file, date, sente and gote
   names as written in the header, their surname romaji, the estimated
   flag, archive member name, byte count, and sha256 digest. The
-  directory holds only `index.json` and the listed records, flat: the
-  validator rejects any subdirectory.
+  directory holds only `index.json` and the century directories of
+  the listed records: the validator rejects any other subdirectory
+  and any record outside its century directory.
 - The same record content appears at most once in a collection.
 - The validator checks byte counts, digests, Shift_JIS decodability,
   and that each header date matches the index and the selection bound.
