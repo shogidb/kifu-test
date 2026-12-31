@@ -11,8 +11,12 @@
   unknown origin is never imported.
 - Formal tests in `test/`, expectations from CSA notation and the format
   definition, never from validator output.
-- Gate: `python3 tools/validate_kifu.py` and
+- Gate: `python3 tools/validate_kifu.py`,
+  `python3 tools/audit_ki2.py --check`, and
   `python3 -m unittest discover -s test -v`. Standard library only.
+  The committed KI2 audit must match regeneration exactly; source
+  anomalies are listed there, never edited out of byte-for-byte
+  records.
 - Undefined design points stay undefined in README until decided; do not
   invent rules, formats, or interfaces.
 - Code comments: concise headlinese English per unit.

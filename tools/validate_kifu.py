@@ -63,6 +63,25 @@ KI2_FILE_RE = re.compile(
     r"^([0-9]{4})/([0-9]{4}-[0-9]{2}-[0-9]{2})-([^/\s.][^/\s]*)\.ki2$"
 )
 
+# KI2 move notation: side mark, destination, piece, ordered suffixes.
+# Promoted piece names are two characters; the rest are one
+KI2_PROMOTED_NAMES = {"成香", "成桂", "成銀"}
+KI2_PIECE_NAMES = {
+    "歩", "香", "桂", "銀", "金", "角", "飛", "玉", "王",
+    "と", "馬", "龍", "竜",
+} | KI2_PROMOTED_NAMES
+# Pieces that can promote, and pieces that can be dropped from hand
+KI2_PROMOTABLE = {"歩", "香", "桂", "銀", "角", "飛"}
+KI2_DROPPABLE = {"歩", "香", "桂", "銀", "金", "角", "飛"}
+KI2_MOVE_RE = re.compile(
+    r"^([▲△])(?:([１-９][一二三四五六七八九])|(同)[\u3000 ]?)"
+    r"(成香|成桂|成銀|.)"
+    r"(?:(打)|([右左直])?([上引寄行])?(不成|成)?)$"
+)
+KI2_ENDING_RE = re.compile(
+    r"^まで([0-9]+)手で(?:(?:先手|後手|下手|上手)の?勝ち|中断|持将棋)$"
+)
+
 
 class KifuError(Exception):
     """One validation failure, with file and line when known."""
@@ -588,12 +607,17 @@ def _valid_partial_date(value):
     return True
 
 
-def parse_ki2_header_date(text, source="<ki2>"):
-    # Header date normalised to YYYY-MM-DD with 00 for unknown parts
+def parse_ki2_header_date_raw(text, source="<ki2>"):
+    # Header date exactly as written, before any normalisation
     match = KI2_HEADER_DATE_RE.search(text)
     if not match:
         raise KifuError("KI2 record has no header date", source)
-    year, month, day = (int(part) for part in match.groups())
+    return tuple(int(part) for part in match.groups())
+
+
+def parse_ki2_header_date(text, source="<ki2>"):
+    # Header date normalised to YYYY-MM-DD with 00 for unknown parts
+    year, month, day = parse_ki2_header_date_raw(text, source)
     if not 1 <= month <= 12:
         month, day = 0, 0
     elif day:
@@ -604,8 +628,207 @@ def parse_ki2_header_date(text, source="<ki2>"):
     return f"{year:04d}-{month:02d}-{day:02d}"
 
 
+def _ki2_move_tokens(line):
+    # Split a move line into move tokens at each side mark; moves may be
+    # space-separated or concatenated, so whitespace carries no meaning
+    return [token for token in re.split(r"(?=[▲△])", line) if token]
+
+
+def parse_ki2_moves(text, source="<ki2>", anomalies=None):
+    """Validate the KI2 move section of one record; return move count.
+
+    Notation only: destination, piece name, suffix order, side
+    alternation, and the ending line. Legality belongs to a rules
+    library. Header lines and any starting-position diagram before the
+    first move are outside this check. When anomalies is a list, an
+    ending-count mismatch or trailing content after the ending is
+    appended to it instead of raising, so an imported collection can
+    audit known source anomalies explicitly.
+    """
+    moves = 0
+    previous_sign = None
+    ended = False
+    for number, raw in enumerate(text.splitlines(), start=1):
+        line = raw.strip()
+        if not line or line.startswith("*"):
+            # Blank lines and comments carry no moves
+            continue
+        if ended:
+            if anomalies is None:
+                raise KifuError(
+                    "content after the KI2 ending line", source, number)
+            anomalies.append({
+                "kind": "trailing_content_after_ending",
+                "line": number,
+                "text": line,
+            })
+            continue
+        if line.startswith("まで"):
+            match = KI2_ENDING_RE.match(line)
+            if not match:
+                raise KifuError(
+                    f"invalid KI2 ending line {line!r}", source, number)
+            if moves == 0:
+                raise KifuError(
+                    "KI2 record has an ending but no moves", source, number)
+            ending_moves = int(match.group(1))
+            if ending_moves != moves:
+                if anomalies is None:
+                    raise KifuError(
+                        f"KI2 ending says {ending_moves} move(s), record "
+                        f"holds {moves}", source, number)
+                anomalies.append({
+                    "kind": "ending_move_count_mismatch",
+                    "moves": moves,
+                    "ending_moves": ending_moves,
+                })
+            ended = True
+            continue
+        if not line.startswith(("▲", "△")):
+            if moves:
+                raise KifuError(
+                    f"unexpected line in KI2 move section {line!r}",
+                    source, number)
+            # Header or starting-position diagram before the first move
+            continue
+        for token in _ki2_move_tokens(line.replace(" ", "")):
+            token = token.strip()
+            match = KI2_MOVE_RE.match(token)
+            if not match:
+                raise KifuError(
+                    f"invalid KI2 move {token!r}", source, number)
+            sign, square, same, piece, drop, _disamb, _motion, promotion = (
+                match.groups())
+            if piece not in KI2_PIECE_NAMES:
+                raise KifuError(
+                    f"unknown KI2 piece {piece!r} in {token!r}",
+                    source, number)
+            if same and moves == 0:
+                raise KifuError(
+                    "first KI2 move cannot use the same-square mark",
+                    source, number)
+            if sign == previous_sign:
+                raise KifuError(
+                    "KI2 move signs must alternate", source, number)
+            if drop and piece not in KI2_DROPPABLE:
+                raise KifuError(
+                    f"KI2 piece {piece!r} cannot be dropped",
+                    source, number)
+            if promotion and piece not in KI2_PROMOTABLE:
+                raise KifuError(
+                    f"KI2 piece {piece!r} cannot promote or decline "
+                    "promotion", source, number)
+            previous_sign = sign
+            moves += 1
+    if moves == 0:
+        raise KifuError("KI2 record has no moves", source)
+    if not ended:
+        raise KifuError("KI2 record has no ending line", source)
+    return moves
+
+
+AUDIT_FORMAT = "kifu-test-ki2-audit/1"
+# Japan adopted the Gregorian calendar from 1873; earlier header dates
+# are lunisolar dates taken as given, counted here but not converted
+GREGORIAN_ADOPTION_YEAR = 1873
+
+
+def _new_audit(directory):
+    # Audit accumulator for one collection, in index order
+    return {
+        "format": AUDIT_FORMAT,
+        "collection_directory": directory,
+        "games": 0,
+        "counts": {},
+        "unknown_month": [],
+        "unknown_day": [],
+        "raw_invalid_calendar_date": [],
+        "ending_move_count_mismatch": [],
+        "trailing_content_after_ending": [],
+        "_full_date": 0,
+        "_pre_1873": 0,
+    }
+
+
+def _audit_record(audit, entry, text, anomalies):
+    # Fold one indexed record into the audit accumulator
+    audit["games"] += 1
+    date = entry["date"]
+    year, month, day = (int(part) for part in date.split("-"))
+    if year < GREGORIAN_ADOPTION_YEAR:
+        audit["_pre_1873"] += 1
+    if month == 0:
+        audit["unknown_month"].append({"file": entry["file"], "date": date})
+    elif day == 0:
+        audit["unknown_day"].append({"file": entry["file"], "date": date})
+    else:
+        audit["_full_date"] += 1
+    raw_year, raw_month, raw_day = parse_ki2_header_date_raw(text)
+    raw_invalid = False
+    if raw_month == 0:
+        raw_invalid = raw_day != 0
+    elif raw_month > 12:
+        raw_invalid = True
+    elif raw_day:
+        try:
+            datetime.date(raw_year, raw_month, raw_day)
+        except ValueError:
+            raw_invalid = True
+    if raw_invalid:
+        audit["raw_invalid_calendar_date"].append({
+            "file": entry["file"],
+            "header_date": f"{raw_year:04d}-{raw_month:02d}-{raw_day:02d}",
+            "index_date": date,
+        })
+    for anomaly in anomalies:
+        listed = {"file": entry["file"]}
+        listed.update(
+            {key: value for key, value in anomaly.items() if key != "kind"})
+        audit[anomaly["kind"]].append(listed)
+
+
+def _finish_audit(audit):
+    # Replace accumulators with the published counts
+    audit["counts"] = {
+        "full_date": audit.pop("_full_date"),
+        "unknown_month": len(audit["unknown_month"]),
+        "unknown_day": len(audit["unknown_day"]),
+        "raw_invalid_calendar_date": len(
+            audit["raw_invalid_calendar_date"]),
+        "pre_1873_header_date": audit.pop("_pre_1873"),
+        "ending_move_count_mismatch": len(
+            audit["ending_move_count_mismatch"]),
+        "trailing_content_after_ending": len(
+            audit["trailing_content_after_ending"]),
+    }
+    return audit
+
+
+def render_ki2_audit(audit):
+    # Canonical audit file text: sorted keys, two-space indent, LF end
+    return json.dumps(
+        audit, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+
+
+def build_ki2_audit(root, directory="ki2"):
+    """Regenerate the audit for one collection from its index/records."""
+    collection_dir = Path(root) / "data" / directory
+    index = json.loads(
+        _read_utf8(collection_dir / "index.json"),
+        object_pairs_hook=_object_no_duplicate_keys,
+    )
+    audit = _new_audit(directory)
+    for entry in index["games"]:
+        path = collection_dir / entry["file"]
+        text = path.read_bytes().decode("cp932")
+        anomalies = []
+        parse_ki2_moves(text, path, anomalies)
+        _audit_record(audit, entry, text, anomalies)
+    return _finish_audit(audit)
+
+
 def validate_collection(root, collection):
-    """Validate one KI2 collection against its index; return game count."""
+    """Validate one KI2 collection; return (games, moves, audit)."""
     directory = Path(root) / "data" / collection["directory"]
     index_path = directory / "index.json"
     if not index_path.is_file():
@@ -692,7 +915,10 @@ def validate_collection(root, collection):
     for name in sorted(set(listed) - on_disk):
         raise KifuError(f"index lists missing file {name!r}", index_path)
 
-    # Every record: exact bytes, Shift_JIS text, header date as indexed
+    # Every record: exact bytes, Shift_JIS text, header date as indexed,
+    # move notation valid; known source anomalies go to the audit
+    audit = _new_audit(collection["directory"])
+    collection_moves = 0
     for name, entry in listed.items():
         path = directory / name
         data = path.read_bytes()
@@ -712,6 +938,9 @@ def validate_collection(root, collection):
             raise KifuError(
                 f"header date does not match index date "
                 f"{entry['date']!r}", path)
+        anomalies = []
+        collection_moves += parse_ki2_moves(text, path, anomalies)
+        _audit_record(audit, entry, text, anomalies)
 
     # Selection totals in the manifest must match the index exactly
     if len(listed) != selection["games"] or total_bytes != selection["bytes"]:
@@ -723,7 +952,7 @@ def validate_collection(root, collection):
                   or max(dates) != selection["date_max"]):
         raise KifuError(
             "selection date bounds do not match the index", index_path)
-    return len(listed)
+    return len(listed), collection_moves, _finish_audit(audit)
 
 
 def validate_root(root):
@@ -736,11 +965,23 @@ def validate_root(root):
     for name in sorted(listed):
         path = root / "data" / name
         total_moves += parse_kifu(_read_utf8(path), path, seen_games)
-    # KI2 collections contribute games; their moves are not parsed here
-    collection_games = sum(
-        validate_collection(root, collection)
-        for collection in collections
-    )
+    # KI2 collections contribute games and moves; each collection's
+    # committed audit must match regeneration exactly, so a new source
+    # anomaly cannot enter unreviewed
+    collection_games = 0
+    for collection in collections:
+        games, moves, audit = validate_collection(root, collection)
+        collection_games += games
+        total_moves += moves
+        audit_path = root / "audit" / f"{collection['directory']}-audit.json"
+        if not audit_path.is_file():
+            raise KifuError(
+                "missing KI2 audit; regenerate with tools/audit_ki2.py",
+                audit_path)
+        if _read_utf8(audit_path) != render_ki2_audit(audit):
+            raise KifuError(
+                "KI2 audit is stale; regenerate with tools/audit_ki2.py "
+                "and review the change", audit_path)
     return len(listed) + collection_games, total_moves
 
 
@@ -752,7 +993,7 @@ def main(argv):
     except KifuError as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
-    print(f"ok: {files} kifu file(s), {moves} CSA move(s)")
+    print(f"ok: {files} kifu file(s), {moves} move(s)")
     return 0
 
 

@@ -14,6 +14,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import audit_ki2  # noqa: E402
 import validate_kifu as vk  # noqa: E402
 
 # One partial-date record: June 1607, day unknown in the source
@@ -23,6 +24,7 @@ RECORD = (
     "後手：乙\r\n"
     "\r\n"
     "▲７六歩\r\n"
+    "まで1手で先手の勝ち\r\n"
 ).encode("cp932")
 RELATIVE = "1607/1607-06-00-1.ki2"
 
@@ -91,11 +93,20 @@ class CollectionTest(unittest.TestCase):
             path = root / "data" / "ki2" / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
+        # Committed audit matching the fixture; fixtures that break the
+        # collection itself get a placeholder the validator never reaches
+        (root / "audit").mkdir()
+        try:
+            rendered = audit_ki2.render_audit(audit_ki2.build_audit(root))
+        except Exception:
+            rendered = "{}\n"
+        (root / "audit" / "ki2-audit.json").write_text(
+            rendered, encoding="utf-8")
         return root
 
     def test_valid_collection(self):
         root = self.make_root([index_entry()], {RELATIVE: RECORD})
-        self.assertEqual(vk.validate_root(root), (1, 0))
+        self.assertEqual(vk.validate_root(root), (1, 1))
 
     def test_header_date_mismatch_rejected(self):
         other = RECORD.replace("1607".encode(), "1608".encode())
