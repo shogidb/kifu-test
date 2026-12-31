@@ -151,6 +151,82 @@ class ParseKifuTest(unittest.TestCase):
         with self.assertRaises(vk.KifuError):
             vk.parse_kifu(VALID + "+2726FU\n")
 
+    def test_player_name_surrounding_whitespace_rejected(self):
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu(VALID.replace("N+First", "N+ First"))
+
+    def test_duplicate_metadata_key_rejected(self):
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu(VALID.replace(
+                "$EVENT:Example", "$EVENT:Example\n$EVENT:Other"))
+
+    def test_empty_metadata_value_rejected(self):
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu(VALID.replace("$EVENT:Example", "$EVENT:"))
+
+    def test_metadata_value_surrounding_whitespace_rejected(self):
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu(VALID.replace("$EVENT:Example", "$EVENT: Example"))
+
+    def test_pi_removal_piece_mismatch_rejected(self):
+        # 82 holds the second player's rook, not a bishop
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu("V2.2\nPI82KA\n-\n-3334FU\n%TORYO\n")
+
+    def test_pi_removal_empty_square_rejected(self):
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu("V2.2\nPI55FU\n+\n+7776FU\n%TORYO\n")
+
+    def test_pi_removal_repeated_square_rejected(self):
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu("V2.2\nPI82HI82HI\n-\n-3334FU\n%TORYO\n")
+
+    def test_board_empty_square_must_be_star(self):
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu(BOARD.replace(E, "   ", 1))
+
+    def test_duplicate_hand_line_rejected(self):
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu(BOARD.replace("P+\n", "P+\nP+\n"))
+
+    def test_hand_promoted_piece_rejected(self):
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu(BOARD.replace("P+\n", "P+00TO\n"))
+
+    def test_hand_king_rejected(self):
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu(BOARD.replace("P+\n", "P+00OU\n"))
+
+    def test_hand_board_square_group_rejected(self):
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu(BOARD.replace("P+\n", "P+77FU\n"))
+
+    def test_hand_00al_must_be_lone(self):
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu(BOARD.replace("P+\n", "P+00FU00AL\n"))
+        self.assertEqual(
+            vk.parse_kifu(BOARD.replace("P+\n", "P+00AL\n")), 1)
+
+    def test_drop_promoted_piece_rejected(self):
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu(VALID.replace("+7776FU", "+0076TO"))
+
+    def test_drop_king_rejected(self):
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu(VALID.replace("+7776FU", "+0076OU"))
+
+    def test_second_time_line_for_one_move_rejected(self):
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu(VALID.replace("+7776FU\n", "+7776FU\nT12\nT3\n"))
+
+    def test_tab_rejected(self):
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu(VALID.replace("$EVENT:Example", "$EVENT:\tExample"))
+
+    def test_trailing_whitespace_rejected(self):
+        with self.assertRaises(vk.KifuError):
+            vk.parse_kifu(VALID.replace("+7776FU", "+7776FU "))
+
     def test_duplicate_game_across_files_rejected(self):
         seen = {}
         vk.parse_kifu(VALID, "a.csa", seen)
@@ -233,6 +309,94 @@ class ManifestTest(unittest.TestCase):
 
     def test_duplicate_entry_rejected(self):
         root = self.make_root([entry(), entry()], {"game.csa": VALID})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_original_with_retrieved_rejected(self):
+        root = self.make_root(
+            [entry(retrieved="2026-12-31")], {"game.csa": VALID})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_source_url_without_host_rejected(self):
+        root = self.make_root(
+            [entry(source="https://", retrieved="2026-12-31")],
+            {"game.csa": VALID})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_source_url_with_credentials_rejected(self):
+        root = self.make_root(
+            [entry(source="https://user:pass@example.org/kifu",
+                   retrieved="2026-12-31")], {"game.csa": VALID})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_source_url_with_bad_port_rejected(self):
+        root = self.make_root(
+            [entry(source="https://example.org:99999/kifu",
+                   retrieved="2026-12-31")], {"game.csa": VALID})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_string_field_surrounding_whitespace_rejected(self):
+        root = self.make_root(
+            [entry(title=" Example source")], {"game.csa": VALID})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_empty_notes_rejected(self):
+        root = self.make_root([entry(notes="")], {"game.csa": VALID})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_hidden_file_stem_rejected(self):
+        root = self.make_root(
+            [entry(file=".game.csa")], {".game.csa": VALID})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_empty_file_stem_rejected(self):
+        root = self.make_root([entry(file=".csa")], {".csa": VALID})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_whitespace_in_file_name_rejected(self):
+        root = self.make_root(
+            [entry(file="my game.csa")], {"my game.csa": VALID})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_stray_file_in_data_rejected(self):
+        root = self.make_root([entry()], {"game.csa": VALID})
+        (root / "data" / "notes.txt").write_text("stray", encoding="utf-8")
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_subdirectory_in_data_rejected(self):
+        root = self.make_root([entry()], {"game.csa": VALID})
+        (root / "data" / "sub").mkdir()
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_duplicate_manifest_json_key_rejected(self):
+        root = self.make_root([], {})
+        (root / "data" / "sources.json").write_text(
+            '{"format":"kifu-test-sources/1",'
+            '"format":"kifu-test-sources/1","sources":[]}',
+            encoding="utf-8")
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_non_utf8_manifest_rejected(self):
+        root = self.make_root([], {})
+        (root / "data" / "sources.json").write_bytes(b"\xff\xfe{}")
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_non_utf8_data_file_rejected(self):
+        root = self.make_root([entry()], {"game.csa": VALID})
+        (root / "data" / "game.csa").write_bytes(b"V2.2\n\xff\n")
         with self.assertRaises(vk.KifuError):
             vk.validate_root(root)
 

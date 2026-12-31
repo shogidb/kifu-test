@@ -24,20 +24,30 @@ PI
 
 - The first line is exactly `V2.2`.
 - Optional player lines `N+<name>` and `N-<name>`, at most one of each,
-  before the position. Names are recorded as given by the source.
+  before the position. Names are recorded as given by the source, with no
+  leading or trailing whitespace.
 - Optional metadata lines `$<KEY>:<value>` before the position, where
-  `KEY` is uppercase ASCII letters, digits, and underscores.
+  `KEY` is uppercase ASCII letters, digits, and underscores. Each key
+  appears at most once, and the value is non-empty with no leading or
+  trailing whitespace.
 - The starting position is either `PI` (the standard initial position,
   optionally followed by piece removals for handicaps) or the nine board
-  lines `P1` to `P9` followed by hand lines `P+` and `P-`. Board squares
+  lines `P1` to `P9` followed by hand lines `P+` and `P-`. A `PI`
+  removal names a square and the piece standing on it in the standard
+  initial position, and no square is removed twice. Board squares
   are three characters each: a sign (`+` first player, `-` second player)
-  then a two-letter piece code, or ` * ` for an empty square.
+  then a two-letter piece code, or ` * ` for an empty square. Each hand
+  line appears at most once; its groups are `00<piece>` for a piece in
+  hand, or a lone `00AL` for all remaining pieces. Pieces in hand are
+  unpromoted and are never `OU`, because captured pieces revert and a
+  king is never captured.
 - A line `+` or `-` gives the side to move first.
 - Each move line is `<sign><from><to><piece>`, where `from` and `to` are
   two-digit squares (file then rank, each 1-9; `00` as `from` means a
-  drop), and `piece` is the piece code after the move. Signs must
-  alternate, starting with the side to move. An optional time line
-  `T<seconds>` may follow a move.
+  drop), and `piece` is the piece code after the move. A dropped piece
+  comes from hand, so it is unpromoted and never `OU`. Signs must
+  alternate, starting with the side to move. At most one optional time
+  line `T<seconds>` may follow a move.
 - Piece codes: `FU KY KE GI KI KA HI OU` and the promoted forms
   `TO NY NK NG UM RY`.
 - The record ends with exactly one special-move line: `%TORYO`,
@@ -45,7 +55,9 @@ PI
   `%+ILLEGAL_ACTION`, `%-ILLEGAL_ACTION`, `%JISHOGI`, `%KACHI`,
   `%HIKIWAKE`, `%MATTA`, `%TSUMI`, `%FUZUMI`, or `%ERROR`.
 - Comment lines start with `'`. Blank lines carry no data. Files are
-  UTF-8 with LF line endings and a final newline.
+  UTF-8 with LF line endings and a final newline. Lines contain no tab
+  characters and no trailing whitespace, except the padding that is part
+  of a board line's final empty square.
 - The same game (starting position, side to move, and move sequence)
   appears at most once across all data files.
 
@@ -56,18 +68,23 @@ library.
 ## Provenance
 
 Every `data/*.csa` file must have exactly one entry in `data/sources.json`,
-and every entry must name an existing file. Data of unknown origin is not
-accepted. Each entry records:
+and every entry must name an existing file. The `data/` directory holds
+only `sources.json` and the listed `*.csa` files: no stray files and no
+subdirectories. The manifest is UTF-8 JSON with no duplicate keys. Data of
+unknown origin is not accepted. Each entry records:
 
 | Field | Meaning |
 | --- | --- |
-| `file` | Plain `*.csa` file name under `data/` |
+| `file` | Plain `*.csa` file name under `data/`; the stem is non-empty, does not start with a dot, and contains no whitespace |
 | `title` | Title of the source work |
 | `author` | Author of the source work |
-| `source` | `original`, or the `https://` URL the data came from |
+| `source` | `original`, or the `https://` URL the data came from, with a host, a valid port if present, and no embedded credentials |
 | `license` | Must be `CC0-1.0` |
-| `retrieved` | Retrieval date `YYYY-MM-DD`; required for external sources |
+| `retrieved` | Retrieval date `YYYY-MM-DD`, a real calendar date; required for external sources and absent for `original` |
 | `notes` | Optional free-form notes |
+
+String fields are in canonical form: non-empty, with no leading or
+trailing whitespace.
 
 CC0 only waives rights the dedicator actually holds, so an external source
 is admitted only when its own terms already place it under CC0 or the

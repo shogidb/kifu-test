@@ -10,6 +10,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 # Format constants
 HEADER = "V2.2"
@@ -21,13 +22,27 @@ PIECES = {
     "FU", "KY", "KE", "GI", "KI", "KA", "HI", "OU",
     "TO", "NY", "NK", "NG", "UM", "RY",
 }
+# Pieces that can sit in hand or be dropped: unpromoted, never the king
+HAND_PIECES = {"FU", "KY", "KE", "GI", "KI", "KA", "HI"}
+
+# Standard initial position, square to piece, for PI removal checks
+_BACK_RANK = ["KY", "KE", "GI", "KI", "OU", "KI", "GI", "KE", "KY"]
+INITIAL_PIECES = {}
+for _index, _piece in enumerate(_BACK_RANK):
+    INITIAL_PIECES[f"{9 - _index}1"] = _piece
+    INITIAL_PIECES[f"{9 - _index}9"] = _piece
+for _file in range(1, 10):
+    INITIAL_PIECES[f"{_file}3"] = "FU"
+    INITIAL_PIECES[f"{_file}7"] = "FU"
+INITIAL_PIECES.update({"82": "HI", "22": "KA", "88": "KA", "28": "HI"})
+
 SPECIALS = {
     "%TORYO", "%CHUDAN", "%SENNICHITE", "%TIME_UP", "%ILLEGAL_MOVE",
     "%+ILLEGAL_ACTION", "%-ILLEGAL_ACTION", "%JISHOGI", "%KACHI",
     "%HIKIWAKE", "%MATTA", "%TSUMI", "%FUZUMI", "%ERROR",
 }
 
-META_RE = re.compile(r"^\$[A-Z][A-Z0-9_]*:.*$")
+META_RE = re.compile(r"^\$([A-Z][A-Z0-9_]*):(.*)$")
 MOVE_RE = re.compile(r"^([+-])([0-9]{2})([1-9][1-9])([A-Z]{2})$")
 TIME_RE = re.compile(r"^T(?:0|[1-9][0-9]*)$")
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
@@ -66,26 +81,28 @@ def _parse_board_line(text, rank, source, line):
         )
     for index in range(9):
         square = body[index * 3:(index + 1) * 3]
-        if square in (" * ", "   "):
-            # Empty square
+        if square == " * ":
+            # Empty square, exactly as defined
             continue
         if square[0] not in "+-" or square[1:] not in PIECES:
             raise KifuError(f"invalid board square {square!r}", source, line)
 
 
 def _parse_hand_line(text, source, line):
-    # P+ or P- then square+piece groups; 00 means in hand, AL means the rest
+    # P+ or P- then 00+piece groups, or a lone 00AL for all remaining pieces
     body = text[2:]
     if len(body) % 4 != 0:
         raise KifuError("hand line must hold square+piece groups", source, line)
+    if body == "00AL":
+        return
     for index in range(0, len(body), 4):
         square, piece = body[index:index + 2], body[index + 2:index + 4]
-        if square == "AL":
-            if piece != "AL" or index + 4 != len(body):
-                raise KifuError("ALAL must end a hand line", source, line)
-            continue
-        _check_square(square, source, line, allow_drop=True)
-        if piece not in PIECES:
+        if square != "00":
+            raise KifuError(
+                f"hand group {body[index:index + 4]!r} must start with 00",
+                source, line,
+            )
+        if piece not in HAND_PIECES:
             raise KifuError(f"invalid hand piece {piece!r}", source, line)
 
 
@@ -103,15 +120,22 @@ def parse_kifu(text, source="<kifu>", seen_games=None):
         raise KifuError(f"first line must be {HEADER!r}", source, 1)
 
     players = set()
+    metadata_keys = set()
+    hand_sides = set()
     position = []  # Starting-position lines, part of the game identity
     side = None
     moves = []
+    time_seen = False  # At most one time line follows each move
     ended = False
     state = "header"  # header -> position -> moves -> ended
 
     for number, raw in enumerate(lines[1:], start=2):
-        # Board lines keep trailing spaces: an empty last square is ' * '
-        line = raw if re.match(r"^P[1-9]", raw) else raw.rstrip()
+        # No tabs; trailing whitespace only as board-square padding
+        if "\t" in raw:
+            raise KifuError("tab characters are not allowed", source, number)
+        if raw != raw.rstrip() and not re.match(r"^P[1-9]", raw):
+            raise KifuError("trailing whitespace is not allowed", source, number)
+        line = raw
         if not line or line.startswith("'"):
             # Blank lines and comments carry no data
             continue
@@ -122,13 +146,26 @@ def parse_kifu(text, source="<kifu>", seen_games=None):
             if line.startswith("N+") or line.startswith("N-"):
                 if line[1] in players:
                     raise KifuError(f"duplicate player line N{line[1]}", source, number)
-                if not line[2:].strip():
-                    raise KifuError("player name must not be empty", source, number)
+                if not line[2:] or line[2:] != line[2:].strip():
+                    raise KifuError(
+                        "player name must be non-empty without surrounding "
+                        "whitespace", source, number,
+                    )
                 players.add(line[1])
                 continue
             if line.startswith("$"):
-                if not META_RE.match(line):
+                match = META_RE.match(line)
+                if not match:
                     raise KifuError(f"invalid metadata line {line!r}", source, number)
+                key, value = match.groups()
+                if key in metadata_keys:
+                    raise KifuError(f"duplicate metadata key {key!r}", source, number)
+                if not value or value != value.strip():
+                    raise KifuError(
+                        "metadata value must be non-empty without surrounding "
+                        "whitespace", source, number,
+                    )
+                metadata_keys.add(key)
                 continue
             state = "position"
 
@@ -140,13 +177,23 @@ def parse_kifu(text, source="<kifu>", seen_games=None):
                     raise KifuError(
                         "PI removals must be square+piece groups", source, number
                     )
+                removed = set()
                 for index in range(0, len(rest), 4):
-                    _check_square(rest[index:index + 2], source, number)
-                    if rest[index + 2:index + 4] not in PIECES:
+                    square = rest[index:index + 2]
+                    piece = rest[index + 2:index + 4]
+                    _check_square(square, source, number)
+                    if square in removed:
                         raise KifuError(
-                            f"invalid PI removal piece {rest[index + 2:index + 4]!r}",
+                            f"PI removal square {square!r} repeated",
                             source, number,
                         )
+                    # Removal must name the piece on that initial square
+                    if INITIAL_PIECES.get(square) != piece:
+                        raise KifuError(
+                            f"PI removal {square}{piece} does not match the "
+                            "standard initial position", source, number,
+                        )
+                    removed.add(square)
                 position.append(line)
                 state = "side"
                 continue
@@ -166,6 +213,11 @@ def parse_kifu(text, source="<kifu>", seen_games=None):
 
         if state == "hands":
             if line.startswith("P+") or line.startswith("P-"):
+                if line[1] in hand_sides:
+                    raise KifuError(
+                        f"duplicate hand line P{line[1]}", source, number
+                    )
+                hand_sides.add(line[1])
                 _parse_hand_line(line, source, number)
                 position.append(line)
                 continue
@@ -187,8 +239,9 @@ def parse_kifu(text, source="<kifu>", seen_games=None):
         if line.startswith("%"):
             raise KifuError(f"unknown special move {line!r}", source, number)
         if line.startswith("T"):
-            if not moves or not TIME_RE.match(line):
+            if not moves or time_seen or not TIME_RE.match(line):
                 raise KifuError(f"invalid time line {line!r}", source, number)
+            time_seen = True
             continue
         match = MOVE_RE.match(line)
         if not match:
@@ -205,7 +258,11 @@ def parse_kifu(text, source="<kifu>", seen_games=None):
             raise KifuError(f"move {line!r} stays on the same square", source, number)
         if piece not in PIECES:
             raise KifuError(f"invalid move piece {piece!r}", source, number)
+        if origin == "00" and piece not in HAND_PIECES:
+            # A drop comes from hand: unpromoted, never the king
+            raise KifuError(f"invalid drop piece {piece!r}", source, number)
         moves.append(line)
+        time_seen = False
 
     if state != "moves":
         raise KifuError("record has no complete starting position", source)
@@ -225,6 +282,43 @@ def parse_kifu(text, source="<kifu>", seen_games=None):
     return len(moves)
 
 
+def _read_utf8(path):
+    # Strict UTF-8, reported as a validation error rather than a crash
+    try:
+        return path.read_bytes().decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise KifuError(f"file is not valid UTF-8: {error}", path) from error
+
+
+def _object_no_duplicate_keys(pairs):
+    # JSON object with duplicate keys rejected, at any level
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        result[key] = value
+    return result
+
+
+def _check_source_url(url, manifest_path):
+    # External source: https URL with a host and no embedded credentials
+    if any(char.isspace() or ord(char) < 0x20 for char in url):
+        raise KifuError("manifest source URL contains whitespace", manifest_path)
+    parsed = urlparse(url)
+    try:
+        port = parsed.port
+    except ValueError:
+        port = -1
+    if (
+        parsed.scheme != "https" or not parsed.hostname
+        or parsed.username or parsed.password or port == -1
+    ):
+        raise KifuError(
+            "manifest source must be an https URL with a host, a valid "
+            "port if present, and no embedded credentials", manifest_path,
+        )
+
+
 def validate_manifest(root):
     """Validate data/sources.json against the data files under root/data."""
     root = Path(root)
@@ -233,8 +327,11 @@ def validate_manifest(root):
     if not manifest_path.is_file():
         raise KifuError("missing provenance manifest", manifest_path)
     try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as error:
+        manifest = json.loads(
+            _read_utf8(manifest_path),
+            object_pairs_hook=_object_no_duplicate_keys,
+        )
+    except (json.JSONDecodeError, ValueError) as error:
         raise KifuError(f"manifest is not valid JSON: {error}", manifest_path) from error
 
     # Manifest shape
@@ -261,9 +358,13 @@ def validate_manifest(root):
                 manifest_path,
             )
         for key in required:
-            if not isinstance(entry[key], str) or not entry[key].strip():
+            if (
+                not isinstance(entry[key], str) or not entry[key]
+                or entry[key] != entry[key].strip()
+            ):
                 raise KifuError(
-                    f"manifest entry {key!r} must be a non-empty string", manifest_path
+                    f"manifest entry {key!r} must be a non-empty string "
+                    "without surrounding whitespace", manifest_path
                 )
         if entry["license"] != REQUIRED_LICENSE:
             raise KifuError(
@@ -271,8 +372,14 @@ def validate_manifest(root):
                 manifest_path,
             )
         # Optional fields keep their declared types when present
-        if "notes" in entry and not isinstance(entry["notes"], str):
-            raise KifuError("manifest entry 'notes' must be a string", manifest_path)
+        if "notes" in entry and (
+            not isinstance(entry["notes"], str) or not entry["notes"]
+            or entry["notes"] != entry["notes"].strip()
+        ):
+            raise KifuError(
+                "manifest entry 'notes' must be a non-empty string without "
+                "surrounding whitespace", manifest_path,
+            )
         if "retrieved" in entry:
             retrieved = entry["retrieved"]
             valid_date = isinstance(retrieved, str) and bool(DATE_RE.match(retrieved))
@@ -287,30 +394,47 @@ def validate_manifest(root):
                     manifest_path,
                 )
         # Provenance: an original work, or an https source with a retrieval date
-        if entry["source"] != "original":
-            if not entry["source"].startswith("https://"):
+        if entry["source"] == "original":
+            if "retrieved" in entry:
                 raise KifuError(
-                    "manifest source must be 'original' or an https URL", manifest_path
+                    "original data must not carry a 'retrieved' date",
+                    manifest_path,
                 )
+        else:
+            _check_source_url(entry["source"], manifest_path)
             if "retrieved" not in entry:
                 raise KifuError(
                     "externally sourced data needs a 'retrieved' date (YYYY-MM-DD)",
                     manifest_path,
                 )
         name = entry["file"]
-        if Path(name).name != name or not name.endswith(".csa"):
+        stem = name[:-4] if name.endswith(".csa") else ""
+        if (
+            Path(name).name != name or not stem or stem.startswith(".")
+            or "\\" in name or any(char.isspace() for char in name)
+        ):
             raise KifuError(
-                f"manifest file {name!r} must be a plain .csa file name under data/",
-                manifest_path,
+                f"manifest file {name!r} must be a plain .csa file name under "
+                "data/, with a non-empty stem not starting with a dot and "
+                "no whitespace", manifest_path,
             )
         if name in listed:
             raise KifuError(f"duplicate manifest entry for {name!r}", manifest_path)
         listed[name] = entry
 
-    # Every data file listed, every listed file present: no unknown provenance
-    on_disk = {path.name for path in data_dir.glob("*.csa")} if data_dir.is_dir() else set()
-    for name in sorted(on_disk - set(listed)):
-        raise KifuError(f"data file {name!r} has no provenance entry", manifest_path)
+    # data/ holds only the manifest and the listed records
+    entries = list(data_dir.iterdir()) if data_dir.is_dir() else []
+    on_disk = {path.name for path in entries if path.is_file()}
+    for path in sorted(entries, key=lambda item: item.name):
+        if path.is_dir():
+            raise KifuError(
+                f"data directory must not contain subdirectory {path.name!r}",
+                manifest_path,
+            )
+    for name in sorted(on_disk - set(listed) - {"sources.json"}):
+        raise KifuError(
+            f"data file {name!r} is not a listed .csa record", manifest_path
+        )
     for name in sorted(set(listed) - on_disk):
         raise KifuError(f"manifest lists missing data file {name!r}", manifest_path)
     return listed
@@ -325,9 +449,7 @@ def validate_root(root):
     seen_games = {}
     for name in sorted(listed):
         path = root / "data" / name
-        total_moves += parse_kifu(
-            path.read_text(encoding="utf-8"), path, seen_games
-        )
+        total_moves += parse_kifu(_read_utf8(path), path, seen_games)
     return len(listed), total_moves
 
 
