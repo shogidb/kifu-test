@@ -249,10 +249,16 @@ python3 tools/extract_2chkifu.py extract --zip 2chkifu.zip \
 
 These points are deliberately not decided yet; do not invent rules for them:
 
-- The licence terms of the `2chkifu-pre-1927` collection: no terms were
-  found in the archive's readme files, so its status is `unverified`
-  until the original terms are located. Whether it stays, moves to
-  release assets, or is replaced by a verified source depends on that.
+- The licence terms of the `2chkifu-pre-1927` collection: no terms for
+  the kifu data were found in the archive's readme files, so its status
+  is `unverified` until the original terms are located. The Google Code
+  Archive project metadata for `zipkifubrowser` (retrieved 2026-12-31)
+  gives the project licence as `asf20` (Apache License 2.0, for the
+  browser code) with an empty content licence, and says `2chkifu.zip`
+  is the data of the `shogikifu.web.fc2.com` kifu warehouse re-foldered
+  and re-zipped; that fc2 site now returns 403, so its terms could not
+  be read. Whether the collection stays, moves to release assets, or
+  is replaced by a verified source depends on locating those terms.
 - Which further external sources to import.
 - Conversion to or from KIF, KI2, JKF, and other kifu formats, including
   how variations, comments, and per-move times survive conversion. KI2

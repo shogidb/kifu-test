@@ -2,8 +2,9 @@
 """Regenerate or check the KI2 collection audit list.
 
 The audit enumerates partial header dates, raw header dates that are
-not real calendar dates, and move-section anomalies, and measures
-the header field vocabulary and player names exactly as written,
+not real calendar dates, move-section anomalies, and per-record
+header anomalies, and measures the header field vocabulary, comment
+line vocabulary, and player names exactly as written,
 generated from the collection index and the records themselves. The
 validator requires the committed audit to match regeneration exactly.
 
