@@ -17,7 +17,7 @@ from urllib.parse import urlparse
 HEADER = "V2.2"
 MANIFEST_FORMAT = "kifu-test-sources/1"
 MANIFEST_FORMAT_V2 = "kifu-test-sources/2"
-INDEX_FORMAT = "kifu-test-ki2-index/2"
+INDEX_FORMAT = "kifu-test-ki2-index/3"
 REQUIRED_LICENSE = "CC0-1.0"
 # A collection may honestly record that its terms are not verified yet;
 # it must never silently claim CC0
@@ -60,12 +60,15 @@ KI2_HEADER_DATE_RE = re.compile(
 PARTIAL_DATE_RE = re.compile(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 # Collection layout: one subdirectory per century (1600, 1700, ...),
-# nothing else. The all-lowercase name carries the header date
-# (western year first), the sente (shitate) and gote (uwate) surname
-# romaji in that order, and the archive member stem
+# nothing else, each holding its own index.json for exactly its own
+# records. The all-lowercase name carries the header date (western
+# year first) and the sente (shitate) and gote (uwate) surname romaji
+# in that order. The archive member stem is appended only when date
+# and surnames alone would collide; a name that needs no
+# disambiguation carries no stem
 KI2_FILE_RE = re.compile(
-    r"^([0-9]{4})/([0-9]{4}-[0-9]{2}-[0-9]{2})-([a-z]+)-([a-z]+)"
-    r"-([a-z0-9][a-z0-9_-]*)\.ki2$"
+    r"^([0-9]{4}-[0-9]{2}-[0-9]{2})-([a-z]+)-([a-z]+)"
+    r"(?:-([a-z0-9][a-z0-9_-]*))?\.ki2$"
 )
 CENTURY_DIR_RE = re.compile(r"^[0-9]{4}$")
 
@@ -990,114 +993,43 @@ def render_ki2_audit(audit):
         audit, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
 
 
+def _century_indexes(collection_dir):
+    # One index per century directory, in century order; the
+    # collection root itself holds no index and no records
+    indexes = []
+    for century_dir in sorted(collection_dir.iterdir()):
+        if not century_dir.is_dir():
+            continue
+        index_path = century_dir / "index.json"
+        index = json.loads(
+            _read_utf8(index_path),
+            object_pairs_hook=_object_no_duplicate_keys,
+        )
+        indexes.append((century_dir.name, index_path, index))
+    return indexes
+
+
 def build_ki2_audit(root, directory="ki2"):
-    """Regenerate the audit for one collection from its index/records."""
+    """Regenerate the audit for one collection from its indexes."""
     collection_dir = Path(root) / "data" / directory
-    index = json.loads(
-        _read_utf8(collection_dir / "index.json"),
-        object_pairs_hook=_object_no_duplicate_keys,
-    )
     audit = _new_audit(directory)
-    for entry in index["games"]:
-        path = collection_dir / entry["file"]
-        text = path.read_bytes().decode("cp932")
-        anomalies = []
-        parse_ki2_moves(text, path, anomalies)
-        _audit_record(audit, entry, text, anomalies)
+    for century, _, index in _century_indexes(collection_dir):
+        for entry in index["games"]:
+            path = collection_dir / century / entry["file"]
+            text = path.read_bytes().decode("cp932")
+            anomalies = []
+            parse_ki2_moves(text, path, anomalies)
+            _audit_record(
+                audit, dict(entry, file=f"{century}/{entry['file']}"),
+                text, anomalies)
     return _finish_audit(audit)
 
 
 def validate_collection(root, collection):
     """Validate one KI2 collection; return (games, moves, audit)."""
     directory = Path(root) / "data" / collection["directory"]
-    index_path = directory / "index.json"
-    if not index_path.is_file():
-        raise KifuError("missing collection index", index_path)
-    try:
-        index = json.loads(
-            _read_utf8(index_path),
-            object_pairs_hook=_object_no_duplicate_keys,
-        )
-    except (json.JSONDecodeError, ValueError) as error:
-        raise KifuError(
-            f"collection index is not valid JSON: {error}",
-            index_path) from error
-    if (not isinstance(index, dict)
-            or set(index) != {"format", "games"}
-            or index["format"] != INDEX_FORMAT
-            or not isinstance(index["games"], list)):
-        raise KifuError(
-            f"collection index must hold format {INDEX_FORMAT!r} and a "
-            "'games' list", index_path)
-
-    selection = collection["selection"]
-    listed = {}
-    seen_hashes = {}
-    seen_members = set()
-    total_bytes = 0
-    dates = []
-    previous_key = None
-    for entry in index["games"]:
-        if not isinstance(entry, dict) or set(entry) != {
-                "file", "date", "sente", "gote",
-                "sente_surname_romaji", "gote_surname_romaji",
-                "surname_romaji_estimated", "archive_member", "bytes",
-                "sha256"}:
-            raise KifuError(
-                "index entry must hold file, date, sente, gote, "
-                "sente_surname_romaji, gote_surname_romaji, "
-                "surname_romaji_estimated, archive_member, bytes, "
-                "and sha256", index_path)
-        name, date = entry["file"], entry["date"]
-        match = KI2_FILE_RE.match(name) if isinstance(name, str) else None
-        if (not match or match.group(2) != date
-                or match.group(1) != f"{int(date[:4]) // 100 * 100:04d}"
-                or match.group(3) != entry["sente_surname_romaji"]
-                or match.group(4) != entry["gote_surname_romaji"]
-                or not _canonical_string(entry["sente"])
-                or not _canonical_string(entry["gote"])
-                or not isinstance(entry["surname_romaji_estimated"],
-                                  bool)):
-            raise KifuError(
-                f"index file {name!r} must be all lowercase "
-                "<century>/<date>-<sente surname>-<gote surname>-"
-                "<stem>.ki2 in the century directory of its date, "
-                "matching its date and surname romaji", index_path)
-        if not _valid_partial_date(date):
-            raise KifuError(f"index date {date!r} is invalid", index_path)
-        if int(date[:4]) > selection["max_year"]:
-            raise KifuError(
-                f"index date {date!r} exceeds selection max_year "
-                f"{selection['max_year']}", index_path)
-        if (not _canonical_string(entry["archive_member"])
-                or not _positive_int(entry["bytes"])
-                or not isinstance(entry["sha256"], str)
-                or not SHA256_RE.match(entry["sha256"])):
-            raise KifuError(
-                f"index entry for {name!r} has invalid member, bytes, "
-                "or sha256", index_path)
-        if name in listed:
-            raise KifuError(f"duplicate index file {name!r}", index_path)
-        if entry["sha256"] in seen_hashes:
-            raise KifuError(
-                f"duplicate game content {name!r}; first seen as "
-                f"{seen_hashes[entry['sha256']]!r}", index_path)
-        if entry["archive_member"] in seen_members:
-            raise KifuError(
-                f"duplicate archive member "
-                f"{entry['archive_member']!r}", index_path)
-        key = (date, entry["archive_member"])
-        if previous_key is not None and key < previous_key:
-            raise KifuError(
-                "index games must be sorted by date then archive member",
-                index_path)
-        previous_key = key
-        listed[name] = entry
-        seen_hashes[entry["sha256"]] = name
-        seen_members.add(entry["archive_member"])
-        total_bytes += entry["bytes"]
-        dates.append(date)
-
+    if not directory.is_dir():
+        raise KifuError("missing collection directory", directory)
     # Only century subdirectories, directly inside the collection:
     # no per-year splitting and no deeper nesting
     for path in sorted(directory.rglob("*")):
@@ -1108,17 +1040,149 @@ def validate_collection(root, collection):
                 f"collection subdirectory "
                 f"{path.relative_to(directory)!r} is not allowed; "
                 "only century directories (1600, 1700, ...) hold "
-                "records", index_path)
-    # The collection directory holds only the index and listed records
+                "records", directory)
+    century_dirs = sorted(
+        path.name for path in directory.iterdir() if path.is_dir())
+    if not century_dirs:
+        raise KifuError("collection holds no century directory",
+                        directory)
+    # Each century directory holds its own index for exactly its
+    # own records; there is no single collection-wide index
+    indexes = []
+    for century in century_dirs:
+        index_path = directory / century / "index.json"
+        if not index_path.is_file():
+            raise KifuError("missing century index", index_path)
+        try:
+            index = json.loads(
+                _read_utf8(index_path),
+                object_pairs_hook=_object_no_duplicate_keys,
+            )
+        except (json.JSONDecodeError, ValueError) as error:
+            raise KifuError(
+                f"century index is not valid JSON: {error}",
+                index_path) from error
+        if (not isinstance(index, dict)
+                or set(index) != {"format", "games"}
+                or index["format"] != INDEX_FORMAT
+                or not isinstance(index["games"], list)
+                or not index["games"]):
+            raise KifuError(
+                f"century index must hold format {INDEX_FORMAT!r} "
+                "and a non-empty 'games' list", index_path)
+        indexes.append((century, index_path, index))
+
+    selection = collection["selection"]
+    listed = {}
+    stems = {}
+    seen_hashes = {}
+    seen_members = set()
+    total_bytes = 0
+    dates = []
+    for century, index_path, index in indexes:
+     previous_key = None
+     for entry in index["games"]:
+         if not isinstance(entry, dict) or set(entry) != {
+                 "file", "date", "sente", "gote",
+                 "sente_surname_romaji", "gote_surname_romaji",
+                 "surname_romaji_estimated", "archive_member", "bytes",
+                 "sha256"}:
+             raise KifuError(
+                 "index entry must hold file, date, sente, gote, "
+                 "sente_surname_romaji, gote_surname_romaji, "
+                 "surname_romaji_estimated, archive_member, bytes, "
+                 "and sha256", index_path)
+         file_name, date = entry["file"], entry["date"]
+         name = f"{century}/{file_name}"
+         match = (KI2_FILE_RE.match(file_name)
+                  if isinstance(file_name, str) else None)
+         if (not match or match.group(1) != date
+                 or century != f"{int(date[:4]) // 100 * 100:04d}"
+                 or match.group(2) != entry["sente_surname_romaji"]
+                 or match.group(3) != entry["gote_surname_romaji"]
+                 or not _canonical_string(entry["sente"])
+                 or not _canonical_string(entry["gote"])
+                 or not isinstance(entry["surname_romaji_estimated"],
+                                   bool)):
+             raise KifuError(
+                 f"index file {name!r} must be all lowercase "
+                 "<date>-<sente surname>-<gote surname>"
+                 "[-<stem>].ki2 in the index of its date's century, "
+                 "matching its date and surname romaji", index_path)
+         if not _valid_partial_date(date):
+             raise KifuError(f"index date {date!r} is invalid", index_path)
+         if int(date[:4]) > selection["max_year"]:
+             raise KifuError(
+                 f"index date {date!r} exceeds selection max_year "
+                 f"{selection['max_year']}", index_path)
+         if (not _canonical_string(entry["archive_member"])
+                 or not _positive_int(entry["bytes"])
+                 or not isinstance(entry["sha256"], str)
+                 or not SHA256_RE.match(entry["sha256"])):
+             raise KifuError(
+                 f"index entry for {name!r} has invalid member, bytes, "
+                 "or sha256", index_path)
+         if name in listed:
+             raise KifuError(f"duplicate index file {name!r}", index_path)
+         if entry["sha256"] in seen_hashes:
+             raise KifuError(
+                 f"duplicate game content {name!r}; first seen as "
+                 f"{seen_hashes[entry['sha256']]!r}", index_path)
+         if entry["archive_member"] in seen_members:
+             raise KifuError(
+                 f"duplicate archive member "
+                 f"{entry['archive_member']!r}", index_path)
+         key = (date, entry["archive_member"])
+         if previous_key is not None and key < previous_key:
+             raise KifuError(
+                 "index games must be sorted by date then archive member",
+                 index_path)
+         previous_key = key
+         listed[name] = entry
+         stems[name] = match.group(4)
+         seen_hashes[entry["sha256"]] = name
+         seen_members.add(entry["archive_member"])
+         total_bytes += entry["bytes"]
+         dates.append(date)
+
+    # The archive member stem appears exactly where date and
+    # surnames collide: never on a name that is already unique,
+    # always (and matching the member) on every colliding name
+    groups = {}
+    for name, entry in listed.items():
+        base = (entry["date"], entry["sente_surname_romaji"],
+                entry["gote_surname_romaji"])
+        groups.setdefault(base, []).append(name)
+    for base, names in groups.items():
+        for name in names:
+            member_stem = Path(
+                listed[name]["archive_member"]).stem.lower()
+            if len(names) == 1 and stems[name] is not None:
+                raise KifuError(
+                    f"index file {name!r} carries a stem but its "
+                    "date and surnames do not collide; the stem is "
+                    "kept only on colliding names", directory)
+            if len(names) > 1 and stems[name] != member_stem:
+                raise KifuError(
+                    f"index file {name!r} collides on date and "
+                    f"surnames and must carry its archive member "
+                    f"stem {member_stem!r}", directory)
+
+    # Each century index and the files beside it are in exact
+    # one-to-one correspondence; nothing else lives in the
+    # collection, in particular no root index
     on_disk = {
         str(path.relative_to(directory))
         for path in directory.rglob("*") if path.is_file()
     }
-    for name in sorted(on_disk - set(listed) - {"index.json"}):
+    expected = set(listed) | {
+        f"{century}/index.json" for century in century_dirs}
+    for name in sorted(on_disk - expected):
         raise KifuError(
-            f"collection file {name!r} is not in the index", index_path)
-    for name in sorted(set(listed) - on_disk):
-        raise KifuError(f"index lists missing file {name!r}", index_path)
+            f"collection file {name!r} is not in its century index",
+            directory)
+    for name in sorted(expected - on_disk):
+        raise KifuError(f"index lists missing file {name!r}", directory)
 
     # Every record: exact bytes, Shift_JIS text, header date as indexed,
     # move notation valid; known source anomalies go to the audit
@@ -1157,18 +1221,18 @@ def validate_collection(root, collection):
                 f"{entry['gote']!r}", path)
         anomalies = []
         collection_moves += parse_ki2_moves(text, path, anomalies)
-        _audit_record(audit, entry, text, anomalies)
+        _audit_record(audit, dict(entry, file=name), text, anomalies)
 
     # Selection totals in the manifest must match the index exactly
     if len(listed) != selection["games"] or total_bytes != selection["bytes"]:
         raise KifuError(
             f"selection says {selection['games']} game(s), "
             f"{selection['bytes']} byte(s); index holds {len(listed)} "
-            f"game(s), {total_bytes} byte(s)", index_path)
+            f"game(s), {total_bytes} byte(s)", directory)
     if dates and (min(dates) != selection["date_min"]
                   or max(dates) != selection["date_max"]):
         raise KifuError(
-            "selection date bounds do not match the index", index_path)
+            "selection date bounds do not match the index", directory)
     return len(listed), collection_moves, _finish_audit(audit)
 
 

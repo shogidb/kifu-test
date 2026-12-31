@@ -7,8 +7,11 @@
 - Imported records stay in KI2 format byte for byte under
   `data/<collection>/<century>/` (one subdirectory per century, no
   other subdirectories), with all-lowercase names
-  `<YYYY-MM-DD>-<sente surname romaji>-<gote surname romaji>-<stem>.ki2`
-  and an `index.json`. Surname romaji in
+  `<YYYY-MM-DD>-<sente surname romaji>-<gote surname romaji>.ki2`,
+  appending `-<archive member stem>` only where date and surnames
+  collide, and one `index.json` per century directory listing
+  exactly the records beside it (no collection-wide index).
+  Surname romaji in
   `tools/player_surname_romaji.json` are estimates until verified. CSA V2.2 records live as `data/*.csa`. Every record is
   covered by a provenance entry in `data/sources.json`. Data of
   unknown origin is never imported.

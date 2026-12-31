@@ -16,7 +16,7 @@
   "ending_move_count_mismatch": [
     {
       "ending_moves": 86,
-      "file": "1900/1913-06-29-seigun-togun-29275.ki2",
+      "file": "1900/1913-06-29-seigun-togun.ki2",
       "moves": 89
     }
   ],
@@ -2097,14 +2097,14 @@
   },
   "raw_invalid_calendar_date": [
     {
-      "file": "1700/1799-02-00-takashima-fukushima-38909.ki2",
+      "file": "1700/1799-02-00-takashima-fukushima.ki2",
       "header_date": "1799-02-29",
       "index_date": "1799-02-00"
     }
   ],
   "trailing_content_after_ending": [
     {
-      "file": "1700/1737-11-17-ohashi-ohashi-39660.ki2",
+      "file": "1700/1737-11-17-ohashi-ohashi.ki2",
       "line": 32,
       "text": "銀"
     }
@@ -2112,79 +2112,79 @@
   "unknown_day": [
     {
       "date": "1607-06-00",
-      "file": "1600/1607-06-00-ohashi-honinbo-17883.ki2"
+      "file": "1600/1607-06-00-ohashi-honinbo.ki2"
     },
     {
       "date": "1635-09-00",
-      "file": "1600/1635-09-00-ito-ohashi-14163.ki2"
+      "file": "1600/1635-09-00-ito-ohashi.ki2"
     },
     {
       "date": "1637-04-00",
-      "file": "1600/1637-04-00-ito-matsumoto-27457.ki2"
+      "file": "1600/1637-04-00-ito-matsumoto.ki2"
     },
     {
       "date": "1711-03-00",
-      "file": "1700/1711-03-00-miyamoto-ito-37368.ki2"
+      "file": "1700/1711-03-00-miyamoto-ito.ki2"
     },
     {
       "date": "1757-02-00",
-      "file": "1700/1757-02-00-chikuzen-ito-37574.ki2"
+      "file": "1700/1757-02-00-chikuzen-ito.ki2"
     },
     {
       "date": "1763-06-00",
-      "file": "1700/1763-06-00-nakajima-ohashi-37384.ki2"
+      "file": "1700/1763-06-00-nakajima-ohashi.ki2"
     },
     {
       "date": "1773-12-00",
-      "file": "1700/1773-12-00-heiji-kuwahara-27566.ki2"
+      "file": "1700/1773-12-00-heiji-kuwahara.ki2"
     },
     {
       "date": "1789-10-00",
-      "file": "1700/1789-10-00-miyagi-kezuka-38829.ki2"
+      "file": "1700/1789-10-00-miyagi-kezuka.ki2"
     },
     {
       "date": "1791-03-00",
-      "file": "1700/1791-03-00-echizen-kezuka-38069.ki2"
+      "file": "1700/1791-03-00-echizen-kezuka.ki2"
     },
     {
       "date": "1794-05-00",
-      "file": "1700/1794-05-00-saito-fujita-37592.ki2"
+      "file": "1700/1794-05-00-saito-fujita.ki2"
     },
     {
       "date": "1795-04-00",
-      "file": "1700/1795-04-00-takashima-ohashi-27183.ki2"
+      "file": "1700/1795-04-00-takashima-ohashi.ki2"
     },
     {
       "date": "1795-08-00",
-      "file": "1700/1795-08-00-takashima-ohashi-27184.ki2"
+      "file": "1700/1795-08-00-takashima-ohashi.ki2"
     },
     {
       "date": "1798-10-00",
-      "file": "1700/1798-10-00-nishikiori-ogita-38132.ki2"
+      "file": "1700/1798-10-00-nishikiori-ogita.ki2"
     },
     {
       "date": "1799-02-00",
-      "file": "1700/1799-02-00-takashima-fukushima-38909.ki2"
+      "file": "1700/1799-02-00-takashima-fukushima.ki2"
     },
     {
       "date": "1799-10-00",
-      "file": "1700/1799-10-00-koide-saito-38840.ki2"
+      "file": "1700/1799-10-00-koide-saito.ki2"
     },
     {
       "date": "1800-01-00",
-      "file": "1800/1800-01-00-ohashi-fukushima-27194.ki2"
+      "file": "1800/1800-01-00-ohashi-fukushima.ki2"
     },
     {
       "date": "1800-01-00",
-      "file": "1800/1800-01-00-fujita-takashima-27195.ki2"
+      "file": "1800/1800-01-00-fujita-takashima.ki2"
     },
     {
       "date": "1800-10-00",
-      "file": "1800/1800-10-00-hirata-ohashi-37405.ki2"
+      "file": "1800/1800-10-00-hirata-ohashi.ki2"
     },
     {
       "date": "1801-10-00",
-      "file": "1800/1801-10-00-takashima-kawashima-27224.ki2"
+      "file": "1800/1801-10-00-takashima-kawashima.ki2"
     },
     {
       "date": "1802-07-00",
@@ -2204,107 +2204,107 @@
     },
     {
       "date": "1803-02-00",
-      "file": "1800/1803-02-00-otsuka-sugiura-27236.ki2"
+      "file": "1800/1803-02-00-otsuka-sugiura.ki2"
     },
     {
       "date": "1803-04-00",
-      "file": "1800/1803-04-00-ito-sugiura-27238.ki2"
+      "file": "1800/1803-04-00-ito-sugiura.ki2"
     },
     {
       "date": "1804-08-00",
-      "file": "1800/1804-08-00-kawashima-fujita-38202.ki2"
+      "file": "1800/1804-08-00-kawashima-fujita.ki2"
     },
     {
       "date": "1806-02-00",
-      "file": "1800/1806-02-00-miyagi-ohashi-39490.ki2"
+      "file": "1800/1806-02-00-miyagi-ohashi.ki2"
     },
     {
       "date": "1809-01-00",
-      "file": "1800/1809-01-00-inamura-shibata-38266.ki2"
+      "file": "1800/1809-01-00-inamura-shibata.ki2"
     },
     {
       "date": "1809-04-00",
-      "file": "1800/1809-04-00-ohashi-fukushima-38289.ki2"
+      "file": "1800/1809-04-00-ohashi-fukushima.ki2"
     },
     {
       "date": "1809-06-00",
-      "file": "1800/1809-06-00-inamura-shibata-38281.ki2"
+      "file": "1800/1809-06-00-inamura-shibata.ki2"
     },
     {
       "date": "1810-04-00",
-      "file": "1800/1810-04-00-fujita-takashima-39440.ki2"
+      "file": "1800/1810-04-00-fujita-takashima.ki2"
     },
     {
       "date": "1810-06-00",
-      "file": "1800/1810-06-00-ito-otsuka-27261.ki2"
+      "file": "1800/1810-06-00-ito-otsuka.ki2"
     },
     {
       "date": "1810-09-00",
-      "file": "1800/1810-09-00-kawashima-oshima-38232.ki2"
+      "file": "1800/1810-09-00-kawashima-oshima.ki2"
     },
     {
       "date": "1810-10-00",
-      "file": "1800/1810-10-00-hirashima-ohashi-27262.ki2"
+      "file": "1800/1810-10-00-hirashima-ohashi.ki2"
     },
     {
       "date": "1810-11-00",
-      "file": "1800/1810-11-00-ohashi-fukushima-38217.ki2"
+      "file": "1800/1810-11-00-ohashi-fukushima.ki2"
     },
     {
       "date": "1811-02-00",
-      "file": "1800/1811-02-00-otsuka-wada-27263.ki2"
+      "file": "1800/1811-02-00-otsuka-wada.ki2"
     },
     {
       "date": "1811-03-00",
-      "file": "1800/1811-03-00-hasegawa-ito-27264.ki2"
+      "file": "1800/1811-03-00-hasegawa-ito.ki2"
     },
     {
       "date": "1811-09-00",
-      "file": "1800/1811-09-00-kagawa-shibuya-39449.ki2"
+      "file": "1800/1811-09-00-kagawa-shibuya.ki2"
     },
     {
       "date": "1811-11-00",
-      "file": "1800/1811-11-00-inamura-ohashi-38222.ki2"
+      "file": "1800/1811-11-00-inamura-ohashi.ki2"
     },
     {
       "date": "1813-01-00",
-      "file": "1800/1813-01-00-kinoshita-sekishu-39441.ki2"
+      "file": "1800/1813-01-00-kinoshita-sekishu.ki2"
     },
     {
       "date": "1813-03-00",
-      "file": "1800/1813-03-00-kagawa-kawashima-39443.ki2"
+      "file": "1800/1813-03-00-kagawa-kawashima.ki2"
     },
     {
       "date": "1813-04-00",
-      "file": "1800/1813-04-00-kinoshita-kawashima-39446.ki2"
+      "file": "1800/1813-04-00-kinoshita-kawashima.ki2"
     },
     {
       "date": "1813-05-00",
-      "file": "1800/1813-05-00-yamauchi-kawashima-39444.ki2"
+      "file": "1800/1813-05-00-yamauchi-kawashima.ki2"
     },
     {
       "date": "1813-05-00",
-      "file": "1800/1813-05-00-tanaka-kawashima-39445.ki2"
+      "file": "1800/1813-05-00-tanaka-kawashima.ki2"
     },
     {
       "date": "1816-02-00",
-      "file": "1800/1816-02-00-nakano-ito-37587.ki2"
+      "file": "1800/1816-02-00-nakano-ito.ki2"
     },
     {
       "date": "1816-02-00",
-      "file": "1800/1816-02-00-ito-isobe-38239.ki2"
+      "file": "1800/1816-02-00-ito-isobe.ki2"
     },
     {
       "date": "1816-04-00",
-      "file": "1800/1816-04-00-nishiichi-arimoto-38283.ki2"
+      "file": "1800/1816-04-00-nishiichi-arimoto.ki2"
     },
     {
       "date": "1816-05-00",
-      "file": "1800/1816-05-00-ito-isobe-38244.ki2"
+      "file": "1800/1816-05-00-ito-isobe.ki2"
     },
     {
       "date": "1816-08-00",
-      "file": "1800/1816-08-00-ito-ohashi-27294.ki2"
+      "file": "1800/1816-08-00-ito-ohashi.ki2"
     },
     {
       "date": "1816-08-00",
@@ -2312,7 +2312,7 @@
     },
     {
       "date": "1816-08-00",
-      "file": "1800/1816-08-00-wada-shibuya-39450.ki2"
+      "file": "1800/1816-08-00-wada-shibuya.ki2"
     },
     {
       "date": "1816-08-00",
@@ -2320,39 +2320,39 @@
     },
     {
       "date": "1816-09-00",
-      "file": "1800/1816-09-00-kagawa-fujita-39452.ki2"
+      "file": "1800/1816-09-00-kagawa-fujita.ki2"
     },
     {
       "date": "1816-09-00",
-      "file": "1800/1816-09-00-ohashi-wada-39455.ki2"
+      "file": "1800/1816-09-00-ohashi-wada.ki2"
     },
     {
       "date": "1817-08-00",
-      "file": "1800/1817-08-00-ohashi-fukano-15750.ki2"
+      "file": "1800/1817-08-00-ohashi-fukano.ki2"
     },
     {
       "date": "1818-08-00",
-      "file": "1800/1818-08-00-isobe-maruya-38284.ki2"
+      "file": "1800/1818-08-00-isobe-maruya.ki2"
     },
     {
       "date": "1820-10-00",
-      "file": "1800/1820-10-00-hisada-nakayama-39459.ki2"
+      "file": "1800/1820-10-00-hisada-nakayama.ki2"
     },
     {
       "date": "1821-09-00",
-      "file": "1800/1821-09-00-saito-isobe-38297.ki2"
+      "file": "1800/1821-09-00-saito-isobe.ki2"
     },
     {
       "date": "1822-03-00",
-      "file": "1800/1822-03-00-kume-hisada-39460.ki2"
+      "file": "1800/1822-03-00-kume-hisada.ki2"
     },
     {
       "date": "1822-03-00",
-      "file": "1800/1822-03-00-tanaka-shibuya-39464.ki2"
+      "file": "1800/1822-03-00-tanaka-shibuya.ki2"
     },
     {
       "date": "1822-04-00",
-      "file": "1800/1822-04-00-hisada-maruya-39461.ki2"
+      "file": "1800/1822-04-00-hisada-maruya.ki2"
     },
     {
       "date": "1822-07-00",
@@ -2364,23 +2364,23 @@
     },
     {
       "date": "1822-08-00",
-      "file": "1800/1822-08-00-kitayama-nakano-38245.ki2"
+      "file": "1800/1822-08-00-kitayama-nakano.ki2"
     },
     {
       "date": "1822-08-00",
-      "file": "1800/1822-08-00-kimura-wada-39462.ki2"
+      "file": "1800/1822-08-00-kimura-wada.ki2"
     },
     {
       "date": "1822-08-00",
-      "file": "1800/1822-08-00-ichinose-imura-39463.ki2"
+      "file": "1800/1822-08-00-ichinose-imura.ki2"
     },
     {
       "date": "1822-08-00",
-      "file": "1800/1822-08-00-senhara-ohashi-39467.ki2"
+      "file": "1800/1822-08-00-senhara-ohashi.ki2"
     },
     {
       "date": "1822-08-00",
-      "file": "1800/1822-08-00-tanaka-ueno-39468.ki2"
+      "file": "1800/1822-08-00-tanaka-ueno.ki2"
     },
     {
       "date": "1822-09-00",
@@ -2396,79 +2396,79 @@
     },
     {
       "date": "1822-10-00",
-      "file": "1800/1822-10-00-ito-ohashi-16225.ki2"
+      "file": "1800/1822-10-00-ito-ohashi.ki2"
     },
     {
       "date": "1823-06-00",
-      "file": "1800/1823-06-00-dojima-kanenawa-38299.ki2"
+      "file": "1800/1823-06-00-dojima-kanenawa.ki2"
     },
     {
       "date": "1823-06-00",
-      "file": "1800/1823-06-00-ishigaya-ohashi-38315.ki2"
+      "file": "1800/1823-06-00-ishigaya-ohashi.ki2"
     },
     {
       "date": "1824-11-00",
-      "file": "1800/1824-11-00-arima-fukano-39518.ki2"
+      "file": "1800/1824-11-00-arima-fukano.ki2"
     },
     {
       "date": "1825-02-00",
-      "file": "1800/1825-02-00-ikushima-ohashi-39477.ki2"
+      "file": "1800/1825-02-00-ikushima-ohashi.ki2"
     },
     {
       "date": "1825-09-00",
-      "file": "1800/1825-09-00-imura-ohashi-39473.ki2"
+      "file": "1800/1825-09-00-imura-ohashi.ki2"
     },
     {
       "date": "1825-09-00",
-      "file": "1800/1825-09-00-arima-ohashi-39474.ki2"
+      "file": "1800/1825-09-00-arima-ohashi.ki2"
     },
     {
       "date": "1825-09-00",
-      "file": "1800/1825-09-00-katsura-ohashi-39475.ki2"
+      "file": "1800/1825-09-00-katsura-ohashi.ki2"
     },
     {
       "date": "1825-09-00",
-      "file": "1800/1825-09-00-nakamura-ohashi-39478.ki2"
+      "file": "1800/1825-09-00-nakamura-ohashi.ki2"
     },
     {
       "date": "1825-09-00",
-      "file": "1800/1825-09-00-inubushi-ohashi-39479.ki2"
+      "file": "1800/1825-09-00-inubushi-ohashi.ki2"
     },
     {
       "date": "1825-10-00",
-      "file": "1800/1825-10-00-hioki-ohashi-39476.ki2"
+      "file": "1800/1825-10-00-hioki-ohashi.ki2"
     },
     {
       "date": "1826-03-00",
-      "file": "1800/1826-03-00-iwasaki-fujita-39480.ki2"
+      "file": "1800/1826-03-00-iwasaki-fujita.ki2"
     },
     {
       "date": "1826-09-00",
-      "file": "1800/1826-09-00-hirose-ito-39481.ki2"
+      "file": "1800/1826-09-00-hirose-ito.ki2"
     },
     {
       "date": "1827-03-00",
-      "file": "1800/1827-03-00-kagawa-kawashima-39442.ki2"
+      "file": "1800/1827-03-00-kagawa-kawashima.ki2"
     },
     {
       "date": "1827-06-00",
-      "file": "1800/1827-06-00-tsuboya-fujita-39448.ki2"
+      "file": "1800/1827-06-00-tsuboya-fujita.ki2"
     },
     {
       "date": "1827-08-00",
-      "file": "1800/1827-08-00-ikushima-hisada-39482.ki2"
+      "file": "1800/1827-08-00-ikushima-hisada.ki2"
     },
     {
       "date": "1828-04-00",
-      "file": "1800/1828-04-00-yamakawa-fukano-39483.ki2"
+      "file": "1800/1828-04-00-yamakawa-fukano.ki2"
     },
     {
       "date": "1828-05-00",
-      "file": "1800/1828-05-00-ikushima-fukano-39487.ki2"
+      "file": "1800/1828-05-00-ikushima-fukano.ki2"
     },
     {
       "date": "1828-06-00",
-      "file": "1800/1828-06-00-hioki-fukano-39486.ki2"
+      "file": "1800/1828-06-00-hioki-fukano.ki2"
     },
     {
       "date": "1828-06-00",
@@ -2480,7 +2480,7 @@
     },
     {
       "date": "1828-06-00",
-      "file": "1800/1828-06-00-yasuda-takahashi-39494.ki2"
+      "file": "1800/1828-06-00-yasuda-takahashi.ki2"
     },
     {
       "date": "1828-08-00",
@@ -2492,23 +2492,23 @@
     },
     {
       "date": "1828-09-00",
-      "file": "1800/1828-09-00-wada-kume-39492.ki2"
+      "file": "1800/1828-09-00-wada-kume.ki2"
     },
     {
       "date": "1828-09-00",
-      "file": "1800/1828-09-00-hayashi-takahashi-39493.ki2"
+      "file": "1800/1828-09-00-hayashi-takahashi.ki2"
     },
     {
       "date": "1828-09-00",
-      "file": "1800/1828-09-00-inayama-ikushima-39495.ki2"
+      "file": "1800/1828-09-00-inayama-ikushima.ki2"
     },
     {
       "date": "1828-10-00",
-      "file": "1800/1828-10-00-hioki-fukano-39485.ki2"
+      "file": "1800/1828-10-00-hioki-fukano.ki2"
     },
     {
       "date": "1828-10-00",
-      "file": "1800/1828-10-00-tanaka-maki-39496.ki2"
+      "file": "1800/1828-10-00-tanaka-maki.ki2"
     },
     {
       "date": "1828-10-00",
@@ -2520,23 +2520,23 @@
     },
     {
       "date": "1828-11-00",
-      "file": "1800/1828-11-00-arima-fukano-39484.ki2"
+      "file": "1800/1828-11-00-arima-fukano.ki2"
     },
     {
       "date": "1828-11-00",
-      "file": "1800/1828-11-00-takahashi-fukano-39499.ki2"
+      "file": "1800/1828-11-00-takahashi-fukano.ki2"
     },
     {
       "date": "1828-11-00",
-      "file": "1800/1828-11-00-takada-fukano-39501.ki2"
+      "file": "1800/1828-11-00-takada-fukano.ki2"
     },
     {
       "date": "1828-11-00",
-      "file": "1800/1828-11-00-takada-ohashi-39502.ki2"
+      "file": "1800/1828-11-00-takada-ohashi.ki2"
     },
     {
       "date": "1828-11-00",
-      "file": "1800/1828-11-00-kiri-fukano-39503.ki2"
+      "file": "1800/1828-11-00-kiri-fukano.ki2"
     },
     {
       "date": "1829-04-00",
@@ -2548,11 +2548,11 @@
     },
     {
       "date": "1829-05-00",
-      "file": "1800/1829-05-00-ikushima-iwasaki-39505.ki2"
+      "file": "1800/1829-05-00-ikushima-iwasaki.ki2"
     },
     {
       "date": "1829-06-00",
-      "file": "1800/1829-06-00-takada-shiroiwa-39506.ki2"
+      "file": "1800/1829-06-00-takada-shiroiwa.ki2"
     },
     {
       "date": "1829-11-00",
@@ -2564,11 +2564,11 @@
     },
     {
       "date": "1829-11-00",
-      "file": "1800/1829-11-00-kitagawa-ohashi-39509.ki2"
+      "file": "1800/1829-11-00-kitagawa-ohashi.ki2"
     },
     {
       "date": "1830-01-00",
-      "file": "1800/1830-01-00-hisada-kagawa-39456.ki2"
+      "file": "1800/1830-01-00-hisada-kagawa.ki2"
     },
     {
       "date": "1830-01-00",
@@ -2584,15 +2584,15 @@
     },
     {
       "date": "1830-02-00",
-      "file": "1800/1830-02-00-kitaoka-kimura-39512.ki2"
+      "file": "1800/1830-02-00-kitaoka-kimura.ki2"
     },
     {
       "date": "1830-02-00",
-      "file": "1800/1830-02-00-yoshida-ohashi-39513.ki2"
+      "file": "1800/1830-02-00-yoshida-ohashi.ki2"
     },
     {
       "date": "1830-02-00",
-      "file": "1800/1830-02-00-inayama-kagawa-39514.ki2"
+      "file": "1800/1830-02-00-inayama-kagawa.ki2"
     },
     {
       "date": "1830-02-00",
@@ -2608,67 +2608,67 @@
     },
     {
       "date": "1830-08-00",
-      "file": "1800/1830-08-00-wada-shibuya-39451.ki2"
+      "file": "1800/1830-08-00-wada-shibuya.ki2"
     },
     {
       "date": "1830-09-00",
-      "file": "1800/1830-09-00-kitayama-fujita-39453.ki2"
+      "file": "1800/1830-09-00-kitayama-fujita.ki2"
     },
     {
       "date": "1830-09-00",
-      "file": "1800/1830-09-00-kagawa-fujita-39454.ki2"
+      "file": "1800/1830-09-00-kagawa-fujita.ki2"
     },
     {
       "date": "1832-05-00",
-      "file": "1800/1832-05-00-takahashi-amano-34914.ki2"
+      "file": "1800/1832-05-00-takahashi-amano.ki2"
     },
     {
       "date": "1832-08-00",
-      "file": "1800/1832-08-00-kawazoe-amano-16226.ki2"
+      "file": "1800/1832-08-00-kawazoe-amano.ki2"
     },
     {
       "date": "1832-08-00",
-      "file": "1800/1832-08-00-saito-amano-34915.ki2"
+      "file": "1800/1832-08-00-saito-amano.ki2"
     },
     {
       "date": "1836-02-00",
-      "file": "1800/1836-02-00-ikushima-amano-33762.ki2"
+      "file": "1800/1836-02-00-ikushima-amano.ki2"
     },
     {
       "date": "1840-02-00",
-      "file": "1800/1840-02-00-ikoma-amano-33766.ki2"
+      "file": "1800/1840-02-00-ikoma-amano.ki2"
     },
     {
       "date": "1840-08-00",
-      "file": "1800/1840-08-00-yoshida-amano-10315.ki2"
+      "file": "1800/1840-08-00-yoshida-amano.ki2"
     },
     {
       "date": "1840-08-00",
-      "file": "1800/1840-08-00-yamagataya-amano-33756.ki2"
+      "file": "1800/1840-08-00-yamagataya-amano.ki2"
     },
     {
       "date": "1844-06-00",
-      "file": "1800/1844-06-00-wada-amano-33768.ki2"
+      "file": "1800/1844-06-00-wada-amano.ki2"
     },
     {
       "date": "1845-11-00",
-      "file": "1800/1845-11-00-amano-ohashi-10316.ki2"
+      "file": "1800/1845-11-00-amano-ohashi.ki2"
     },
     {
       "date": "1846-07-00",
-      "file": "1800/1846-07-00-ichikawa-amano-27105.ki2"
+      "file": "1800/1846-07-00-ichikawa-amano.ki2"
     },
     {
       "date": "1846-12-00",
-      "file": "1800/1846-12-00-hirai-amano-33777.ki2"
+      "file": "1800/1846-12-00-hirai-amano.ki2"
     },
     {
       "date": "1847-04-00",
-      "file": "1800/1847-04-00-ito-amano-27113.ki2"
+      "file": "1800/1847-04-00-ito-amano.ki2"
     },
     {
       "date": "1847-10-00",
-      "file": "1800/1847-10-00-hattori-amano-33753.ki2"
+      "file": "1800/1847-10-00-hattori-amano.ki2"
     },
     {
       "date": "1847-10-00",
@@ -2680,27 +2680,27 @@
     },
     {
       "date": "1855-08-00",
-      "file": "1800/1855-08-00-hagino-amano-33752.ki2"
+      "file": "1800/1855-08-00-hagino-amano.ki2"
     },
     {
       "date": "1856-04-00",
-      "file": "1800/1856-04-00-ichikawa-amano-27126.ki2"
+      "file": "1800/1856-04-00-ichikawa-amano.ki2"
     },
     {
       "date": "1857-08-00",
-      "file": "1800/1857-08-00-nagasaka-amano-33755.ki2"
+      "file": "1800/1857-08-00-nagasaka-amano.ki2"
     },
     {
       "date": "1869-07-00",
-      "file": "1800/1869-07-00-nishikawa-oya-33539.ki2"
+      "file": "1800/1869-07-00-nishikawa-oya.ki2"
     },
     {
       "date": "1907-08-00",
-      "file": "1900/1907-08-00-sakata-fujinai-36807.ki2"
+      "file": "1900/1907-08-00-sakata-fujinai.ki2"
     },
     {
       "date": "1907-10-00",
-      "file": "1900/1907-10-00-yamauchi-sakata-31109.ki2"
+      "file": "1900/1907-10-00-yamauchi-sakata.ki2"
     },
     {
       "date": "1908-09-00",
@@ -2716,39 +2716,39 @@
     },
     {
       "date": "1909-11-00",
-      "file": "1900/1909-11-00-doi-sakata-28062.ki2"
+      "file": "1900/1909-11-00-doi-sakata.ki2"
     },
     {
       "date": "1910-02-00",
-      "file": "1900/1910-02-00-osaki-tanigashira-48497.ki2"
+      "file": "1900/1910-02-00-osaki-tanigashira.ki2"
     },
     {
       "date": "1910-02-00",
-      "file": "1900/1910-02-00-osaki-iizuka-49708.ki2"
+      "file": "1900/1910-02-00-osaki-iizuka.ki2"
     },
     {
       "date": "1910-07-00",
-      "file": "1900/1910-07-00-kimi-sakata-31106.ki2"
+      "file": "1900/1910-07-00-kimi-sakata.ki2"
     },
     {
       "date": "1911-01-00",
-      "file": "1900/1911-01-00-osaki-inoe-48496.ki2"
+      "file": "1900/1911-01-00-osaki-inoe.ki2"
     },
     {
       "date": "1911-04-00",
-      "file": "1900/1911-04-00-kimi-hayakawa-33139.ki2"
+      "file": "1900/1911-04-00-kimi-hayakawa.ki2"
     },
     {
       "date": "1911-07-00",
-      "file": "1900/1911-07-00-yano-sakata-16238.ki2"
+      "file": "1900/1911-07-00-yano-sakata.ki2"
     },
     {
       "date": "1911-08-00",
-      "file": "1900/1911-08-00-kimi-doi-36462.ki2"
+      "file": "1900/1911-08-00-kimi-doi.ki2"
     },
     {
       "date": "1912-02-00",
-      "file": "1900/1912-02-00-tamada-sakata-31119.ki2"
+      "file": "1900/1912-02-00-tamada-sakata.ki2"
     },
     {
       "date": "1915-06-00",
@@ -2760,39 +2760,39 @@
     },
     {
       "date": "1915-07-00",
-      "file": "1900/1915-07-00-yano-sakata-31128.ki2"
+      "file": "1900/1915-07-00-yano-sakata.ki2"
     },
     {
       "date": "1915-08-00",
-      "file": "1900/1915-08-00-hayakawa-sakata-36808.ki2"
+      "file": "1900/1915-08-00-hayakawa-sakata.ki2"
     },
     {
       "date": "1915-12-00",
-      "file": "1900/1915-12-00-fukuda-kimi-33523.ki2"
+      "file": "1900/1915-12-00-fukuda-kimi.ki2"
     },
     {
       "date": "1915-12-00",
-      "file": "1900/1915-12-00-kimi-sakata-33524.ki2"
+      "file": "1900/1915-12-00-kimi-sakata.ki2"
     },
     {
       "date": "1916-02-00",
-      "file": "1900/1916-02-00-kimi-sakata-33525.ki2"
+      "file": "1900/1916-02-00-kimi-sakata.ki2"
     },
     {
       "date": "1916-04-00",
-      "file": "1900/1916-04-00-saito-sakata-31129.ki2"
+      "file": "1900/1916-04-00-saito-sakata.ki2"
     },
     {
       "date": "1916-08-00",
-      "file": "1900/1916-08-00-kimi-sakata-16240.ki2"
+      "file": "1900/1916-08-00-kimi-sakata.ki2"
     },
     {
       "date": "1916-08-00",
-      "file": "1900/1916-08-00-tahara-sakata-36631.ki2"
+      "file": "1900/1916-08-00-tahara-sakata.ki2"
     },
     {
       "date": "1916-11-00",
-      "file": "1900/1916-11-00-osaki-seki-42294.ki2"
+      "file": "1900/1916-11-00-osaki-seki.ki2"
     },
     {
       "date": "1917-01-00",
@@ -2812,159 +2812,159 @@
     },
     {
       "date": "1917-07-00",
-      "file": "1900/1917-07-00-takahama-sakata-31130.ki2"
+      "file": "1900/1917-07-00-takahama-sakata.ki2"
     },
     {
       "date": "1917-11-00",
-      "file": "1900/1917-11-00-kimi-doi-33542.ki2"
+      "file": "1900/1917-11-00-kimi-doi.ki2"
     },
     {
       "date": "1918-05-00",
-      "file": "1900/1918-05-00-miyamatsu-kimi-33549.ki2"
+      "file": "1900/1918-05-00-miyamatsu-kimi.ki2"
     },
     {
       "date": "1918-05-00",
-      "file": "1900/1918-05-00-morogi-kimi-33574.ki2"
+      "file": "1900/1918-05-00-morogi-kimi.ki2"
     },
     {
       "date": "1918-07-00",
-      "file": "1900/1918-07-00-yano-sakata-28061.ki2"
+      "file": "1900/1918-07-00-yano-sakata.ki2"
     },
     {
       "date": "1918-10-00",
-      "file": "1900/1918-10-00-kami-kimi-33575.ki2"
+      "file": "1900/1918-10-00-kami-kimi.ki2"
     },
     {
       "date": "1918-10-00",
-      "file": "1900/1918-10-00-kimi-yano-33576.ki2"
+      "file": "1900/1918-10-00-kimi-yano.ki2"
     },
     {
       "date": "1919-02-00",
-      "file": "1900/1919-02-00-takahama-sakata-36491.ki2"
+      "file": "1900/1919-02-00-takahama-sakata.ki2"
     },
     {
       "date": "1919-06-00",
-      "file": "1900/1919-06-00-kimi-sakata-31140.ki2"
+      "file": "1900/1919-06-00-kimi-sakata.ki2"
     },
     {
       "date": "1919-10-00",
-      "file": "1900/1919-10-00-morogi-sakata-31139.ki2"
+      "file": "1900/1919-10-00-morogi-sakata.ki2"
     },
     {
       "date": "1920-06-00",
-      "file": "1900/1920-06-00-kimi-katsura-33630.ki2"
+      "file": "1900/1920-06-00-kimi-katsura.ki2"
     },
     {
       "date": "1920-10-00",
-      "file": "1900/1920-10-00-iizuka-kimura-10069.ki2"
+      "file": "1900/1920-10-00-iizuka-kimura.ki2"
     },
     {
       "date": "1920-10-00",
-      "file": "1900/1920-10-00-kaneko-kimura-17880.ki2"
+      "file": "1900/1920-10-00-kaneko-kimura.ki2"
     },
     {
       "date": "1920-12-00",
-      "file": "1900/1920-12-00-osaki-kimi-36270.ki2"
+      "file": "1900/1920-12-00-osaki-kimi.ki2"
     },
     {
       "date": "1921-02-00",
-      "file": "1900/1921-02-00-osaki-sakata-16212.ki2"
+      "file": "1900/1921-02-00-osaki-sakata.ki2"
     },
     {
       "date": "1921-04-00",
-      "file": "1900/1921-04-00-osaki-sakata-31141.ki2"
+      "file": "1900/1921-04-00-osaki-sakata.ki2"
     },
     {
       "date": "1922-01-00",
-      "file": "1900/1922-01-00-kimi-osaki-33817.ki2"
+      "file": "1900/1922-01-00-kimi-osaki.ki2"
     },
     {
       "date": "1924-01-00",
-      "file": "1900/1924-01-00-kimura-morogi-26087.ki2"
+      "file": "1900/1924-01-00-kimura-morogi.ki2"
     },
     {
       "date": "1924-03-00",
-      "file": "1900/1924-03-00-kimura-osaki-33903.ki2"
+      "file": "1900/1924-03-00-kimura-osaki.ki2"
     },
     {
       "date": "1924-04-00",
-      "file": "1900/1924-04-00-osaki-kaneyasu-33918.ki2"
+      "file": "1900/1924-04-00-osaki-kaneyasu.ki2"
     },
     {
       "date": "1924-05-00",
-      "file": "1900/1924-05-00-koizumi-osaki-33919.ki2"
+      "file": "1900/1924-05-00-koizumi-osaki.ki2"
     },
     {
       "date": "1924-06-00",
-      "file": "1900/1924-06-00-kaneko-iizuka-33920.ki2"
+      "file": "1900/1924-06-00-kaneko-iizuka.ki2"
     },
     {
       "date": "1924-07-00",
-      "file": "1900/1924-07-00-togun-seigun-33921.ki2"
+      "file": "1900/1924-07-00-togun-seigun.ki2"
     },
     {
       "date": "1924-07-00",
-      "file": "1900/1924-07-00-ishii-seki-42292.ki2"
+      "file": "1900/1924-07-00-ishii-seki.ki2"
     },
     {
       "date": "1924-12-00",
-      "file": "1900/1924-12-00-ozasa-sakata-31143.ki2"
+      "file": "1900/1924-12-00-ozasa-sakata.ki2"
     },
     {
       "date": "1925-03-00",
-      "file": "1900/1925-03-00-kaneko-kimura-26103.ki2"
+      "file": "1900/1925-03-00-kaneko-kimura.ki2"
     },
     {
       "date": "1925-04-00",
-      "file": "1900/1925-04-00-yamamoto-seki-42291.ki2"
+      "file": "1900/1925-04-00-yamamoto-seki.ki2"
     },
     {
       "date": "1925-04-00",
-      "file": "1900/1925-04-00-doi-seki-42297.ki2"
+      "file": "1900/1925-04-00-doi-seki.ki2"
     },
     {
       "date": "1925-06-00",
-      "file": "1900/1925-06-00-ishii-seki-42288.ki2"
+      "file": "1900/1925-06-00-ishii-seki.ki2"
     },
     {
       "date": "1925-06-00",
-      "file": "1900/1925-06-00-iizuka-seki-42290.ki2"
+      "file": "1900/1925-06-00-iizuka-seki.ki2"
     },
     {
       "date": "1925-09-00",
-      "file": "1900/1925-09-00-kimura-hanada-26108.ki2"
+      "file": "1900/1925-09-00-kimura-hanada.ki2"
     },
     {
       "date": "1925-10-00",
-      "file": "1900/1925-10-00-hirano-kimura-26110.ki2"
+      "file": "1900/1925-10-00-hirano-kimura.ki2"
     },
     {
       "date": "1926-01-00",
-      "file": "1900/1926-01-00-kobayashi-kimi-33820.ki2"
+      "file": "1900/1926-01-00-kobayashi-kimi.ki2"
     },
     {
       "date": "1926-02-00",
-      "file": "1900/1926-02-00-ishii-seki-42296.ki2"
+      "file": "1900/1926-02-00-ishii-seki.ki2"
     },
     {
       "date": "1926-04-00",
-      "file": "1900/1926-04-00-hagiwara-kimura-26124.ki2"
+      "file": "1900/1926-04-00-hagiwara-kimura.ki2"
     },
     {
       "date": "1926-07-00",
-      "file": "1900/1926-07-00-morogi-seki-42295.ki2"
+      "file": "1900/1926-07-00-morogi-seki.ki2"
     },
     {
       "date": "1926-08-00",
-      "file": "1900/1926-08-00-yano-sakata-31134.ki2"
+      "file": "1900/1926-08-00-yano-sakata.ki2"
     },
     {
       "date": "1926-10-00",
-      "file": "1900/1926-10-00-hagiwara-seki-42431.ki2"
+      "file": "1900/1926-10-00-hagiwara-seki.ki2"
     },
     {
       "date": "1926-11-00",
-      "file": "1900/1926-11-00-hanada-kimura-37747.ki2"
+      "file": "1900/1926-11-00-hanada-kimura.ki2"
     }
   ],
   "unknown_month": [
@@ -2974,7 +2974,7 @@
     },
     {
       "date": "1615-00-00",
-      "file": "1600/1615-00-00-ohashi-honinbo-27297.ki2"
+      "file": "1600/1615-00-00-ohashi-honinbo.ki2"
     },
     {
       "date": "1615-00-00",
@@ -3002,39 +3002,39 @@
     },
     {
       "date": "1622-00-00",
-      "file": "1600/1622-00-00-ohashi-honinbo-26745.ki2"
+      "file": "1600/1622-00-00-ohashi-honinbo.ki2"
     },
     {
       "date": "1637-00-00",
-      "file": "1600/1637-00-00-ito-matsumoto-27321.ki2"
+      "file": "1600/1637-00-00-ito-matsumoto.ki2"
     },
     {
       "date": "1637-00-00",
-      "file": "1600/1637-00-00-matsumoto-ito-41960.ki2"
+      "file": "1600/1637-00-00-matsumoto-ito.ki2"
     },
     {
       "date": "1640-00-00",
-      "file": "1600/1640-00-00-bessho-ohashi-27448.ki2"
+      "file": "1600/1640-00-00-bessho-ohashi.ki2"
     },
     {
       "date": "1640-00-00",
-      "file": "1600/1640-00-00-hironiwa-ohashi-27449.ki2"
+      "file": "1600/1640-00-00-hironiwa-ohashi.ki2"
     },
     {
       "date": "1640-00-00",
-      "file": "1600/1640-00-00-juyonya-ohashi-27450.ki2"
+      "file": "1600/1640-00-00-juyonya-ohashi.ki2"
     },
     {
       "date": "1640-00-00",
-      "file": "1600/1640-00-00-higaki-kitamura-27562.ki2"
+      "file": "1600/1640-00-00-higaki-kitamura.ki2"
     },
     {
       "date": "1640-00-00",
-      "file": "1600/1640-00-00-higaki-hagino-27568.ki2"
+      "file": "1600/1640-00-00-higaki-hagino.ki2"
     },
     {
       "date": "1640-00-00",
-      "file": "1600/1640-00-00-bessho-matsumoto-36531.ki2"
+      "file": "1600/1640-00-00-bessho-matsumoto.ki2"
     },
     {
       "date": "1641-00-00",
@@ -3130,7 +3130,7 @@
     },
     {
       "date": "1650-00-00",
-      "file": "1600/1650-00-00-hironiwa-ohashi-27492.ki2"
+      "file": "1600/1650-00-00-hironiwa-ohashi.ki2"
     },
     {
       "date": "1650-00-00",
@@ -3142,11 +3142,11 @@
     },
     {
       "date": "1650-00-00",
-      "file": "1600/1650-00-00-hironiwa-ishida-27560.ki2"
+      "file": "1600/1650-00-00-hironiwa-ishida.ki2"
     },
     {
       "date": "1650-00-00",
-      "file": "1600/1650-00-00-ohashi-hagino-27563.ki2"
+      "file": "1600/1650-00-00-ohashi-hagino.ki2"
     },
     {
       "date": "1650-00-00",
@@ -3154,7 +3154,7 @@
     },
     {
       "date": "1650-00-00",
-      "file": "1600/1650-00-00-matsudaira-higaki-36533.ki2"
+      "file": "1600/1650-00-00-matsudaira-higaki.ki2"
     },
     {
       "date": "1650-00-00",
@@ -3178,7 +3178,7 @@
     },
     {
       "date": "1650-00-00",
-      "file": "1600/1650-00-00-izumiya-hironiwa-36539.ki2"
+      "file": "1600/1650-00-00-izumiya-hironiwa.ki2"
     },
     {
       "date": "1650-00-00",
@@ -3206,7 +3206,7 @@
     },
     {
       "date": "1651-00-00",
-      "file": "1600/1651-00-00-ishida-higaki-27495.ki2"
+      "file": "1600/1651-00-00-ishida-higaki.ki2"
     },
     {
       "date": "1651-00-00",
@@ -3238,7 +3238,7 @@
     },
     {
       "date": "1652-00-00",
-      "file": "1600/1652-00-00-higaki-ohashi-36553.ki2"
+      "file": "1600/1652-00-00-higaki-ohashi.ki2"
     },
     {
       "date": "1652-00-00",
@@ -3246,7 +3246,7 @@
     },
     {
       "date": "1663-00-00",
-      "file": "1600/1663-00-00-hironiwa-ito-27468.ki2"
+      "file": "1600/1663-00-00-hironiwa-ito.ki2"
     },
     {
       "date": "1668-00-00",
@@ -3262,15 +3262,15 @@
     },
     {
       "date": "1681-00-00",
-      "file": "1600/1681-00-00-ito-ohashi-27475.ki2"
+      "file": "1600/1681-00-00-ito-ohashi.ki2"
     },
     {
       "date": "1684-00-00",
-      "file": "1600/1684-00-00-ito-ohashi-27476.ki2"
+      "file": "1600/1684-00-00-ito-ohashi.ki2"
     },
     {
       "date": "1696-00-00",
-      "file": "1600/1696-00-00-mori-ohashi-27640.ki2"
+      "file": "1600/1696-00-00-mori-ohashi.ki2"
     },
     {
       "date": "1699-00-00",
@@ -3282,47 +3282,47 @@
     },
     {
       "date": "1700-00-00",
-      "file": "1700/1700-00-00-ida-hara-27542.ki2"
+      "file": "1700/1700-00-00-ida-hara.ki2"
     },
     {
       "date": "1700-00-00",
-      "file": "1700/1700-00-00-shimakawa-matsuda-27577.ki2"
+      "file": "1700/1700-00-00-shimakawa-matsuda.ki2"
     },
     {
       "date": "1700-00-00",
-      "file": "1700/1700-00-00-matsuoka-ohashi-27580.ki2"
+      "file": "1700/1700-00-00-matsuoka-ohashi.ki2"
     },
     {
       "date": "1735-00-00",
-      "file": "1700/1735-00-00-igarashi-namura-27576.ki2"
+      "file": "1700/1735-00-00-igarashi-namura.ki2"
     },
     {
       "date": "1750-00-00",
-      "file": "1700/1750-00-00-otaki-ito-27626.ki2"
+      "file": "1700/1750-00-00-otaki-ito.ki2"
     },
     {
       "date": "1750-00-00",
-      "file": "1700/1750-00-00-katsuta-ito-27627.ki2"
+      "file": "1700/1750-00-00-katsuta-ito.ki2"
     },
     {
       "date": "1750-00-00",
-      "file": "1700/1750-00-00-sasaki-ito-27628.ki2"
+      "file": "1700/1750-00-00-sasaki-ito.ki2"
     },
     {
       "date": "1770-00-00",
-      "file": "1700/1770-00-00-kuwahara-kawasaki-27565.ki2"
+      "file": "1700/1770-00-00-kuwahara-kawasaki.ki2"
     },
     {
       "date": "1773-00-00",
-      "file": "1700/1773-00-00-kuwahara-heiji-27567.ki2"
+      "file": "1700/1773-00-00-kuwahara-heiji.ki2"
     },
     {
       "date": "1776-00-00",
-      "file": "1700/1776-00-00-ohashi-ukai-37421.ki2"
+      "file": "1700/1776-00-00-ohashi-ukai.ki2"
     },
     {
       "date": "1777-00-00",
-      "file": "1700/1777-00-00-tokugawa-ito-30667.ki2"
+      "file": "1700/1777-00-00-tokugawa-ito.ki2"
     },
     {
       "date": "1780-00-00",
@@ -3334,39 +3334,39 @@
     },
     {
       "date": "1780-00-00",
-      "file": "1700/1780-00-00-inoe-ohashi-37398.ki2"
+      "file": "1700/1780-00-00-inoe-ohashi.ki2"
     },
     {
       "date": "1780-00-00",
-      "file": "1700/1780-00-00-shimizu-fukushima-38062.ki2"
+      "file": "1700/1780-00-00-shimizu-fukushima.ki2"
     },
     {
       "date": "1788-00-00",
-      "file": "1700/1788-00-00-shimizu-ohashi-37410.ki2"
+      "file": "1700/1788-00-00-shimizu-ohashi.ki2"
     },
     {
       "date": "1788-00-00",
-      "file": "1700/1788-00-00-sugata-ohashi-37411.ki2"
+      "file": "1700/1788-00-00-sugata-ohashi.ki2"
     },
     {
       "date": "1788-00-00",
-      "file": "1700/1788-00-00-takeuchi-ohashi-37412.ki2"
+      "file": "1700/1788-00-00-takeuchi-ohashi.ki2"
     },
     {
       "date": "1791-00-00",
-      "file": "1700/1791-00-00-akita-kezuka-38068.ki2"
+      "file": "1700/1791-00-00-akita-kezuka.ki2"
     },
     {
       "date": "1793-00-00",
-      "file": "1700/1793-00-00-maruya-narasaki-38261.ki2"
+      "file": "1700/1793-00-00-maruya-narasaki.ki2"
     },
     {
       "date": "1800-00-00",
-      "file": "1800/1800-00-00-oda-kitayama-38159.ki2"
+      "file": "1800/1800-00-00-oda-kitayama.ki2"
     },
     {
       "date": "1804-00-00",
-      "file": "1800/1804-00-00-inatsu-kawashima-38189.ki2"
+      "file": "1800/1804-00-00-inatsu-kawashima.ki2"
     },
     {
       "date": "1804-00-00",
@@ -3378,27 +3378,27 @@
     },
     {
       "date": "1805-00-00",
-      "file": "1800/1805-00-00-ohashi-miyagi-39500.ki2"
+      "file": "1800/1805-00-00-ohashi-miyagi.ki2"
     },
     {
       "date": "1806-00-00",
-      "file": "1800/1806-00-00-yoshikawa-ohashi-18916.ki2"
+      "file": "1800/1806-00-00-yoshikawa-ohashi.ki2"
     },
     {
       "date": "1817-00-00",
-      "file": "1800/1817-00-00-mizumoto-sunaga-38268.ki2"
+      "file": "1800/1817-00-00-mizumoto-sunaga.ki2"
     },
     {
       "date": "1821-00-00",
-      "file": "1800/1821-00-00-amano-ohashi-34899.ki2"
+      "file": "1800/1821-00-00-amano-ohashi.ki2"
     },
     {
       "date": "1824-00-00",
-      "file": "1800/1824-00-00-amano-ito-34901.ki2"
+      "file": "1800/1824-00-00-amano-ito.ki2"
     },
     {
       "date": "1833-00-00",
-      "file": "1800/1833-00-00-amano-kawashima-26724.ki2"
+      "file": "1800/1833-00-00-amano-kawashima.ki2"
     },
     {
       "date": "1833-00-00",
@@ -3410,15 +3410,15 @@
     },
     {
       "date": "1835-00-00",
-      "file": "1800/1835-00-00-amano-ishimoto-10461.ki2"
+      "file": "1800/1835-00-00-amano-ishimoto.ki2"
     },
     {
       "date": "1837-00-00",
-      "file": "1800/1837-00-00-ishimoto-ohashi-27569.ki2"
+      "file": "1800/1837-00-00-ishimoto-ohashi.ki2"
     },
     {
       "date": "1839-00-00",
-      "file": "1800/1839-00-00-ito-amano-33765.ki2"
+      "file": "1800/1839-00-00-ito-amano.ki2"
     },
     {
       "date": "1844-00-00",
@@ -3450,7 +3450,7 @@
     },
     {
       "date": "1845-00-00",
-      "file": "1800/1845-00-00-ichikawa-amano-27095.ki2"
+      "file": "1800/1845-00-00-ichikawa-amano.ki2"
     },
     {
       "date": "1847-00-00",
@@ -3458,7 +3458,7 @@
     },
     {
       "date": "1847-00-00",
-      "file": "1800/1847-00-00-nakagawa-amano-33778.ki2"
+      "file": "1800/1847-00-00-nakagawa-amano.ki2"
     },
     {
       "date": "1847-00-00",
@@ -3482,47 +3482,47 @@
     },
     {
       "date": "1852-00-00",
-      "file": "1800/1852-00-00-hirai-amano-33773.ki2"
+      "file": "1800/1852-00-00-hirai-amano.ki2"
     },
     {
       "date": "1903-00-00",
-      "file": "1900/1903-00-00-sakata-matsumoto-23003.ki2"
+      "file": "1900/1903-00-00-sakata-matsumoto.ki2"
     },
     {
       "date": "1910-00-00",
-      "file": "1900/1910-00-00-hayakawa-sakata-16237.ki2"
+      "file": "1900/1910-00-00-hayakawa-sakata.ki2"
     },
     {
       "date": "1911-00-00",
-      "file": "1900/1911-00-00-hayakawa-kimi-33028.ki2"
+      "file": "1900/1911-00-00-hayakawa-kimi.ki2"
     },
     {
       "date": "1911-00-00",
-      "file": "1900/1911-00-00-shibukawa-kimi-33137.ki2"
+      "file": "1900/1911-00-00-shibukawa-kimi.ki2"
     },
     {
       "date": "1911-00-00",
-      "file": "1900/1911-00-00-fukuda-kimi-33138.ki2"
+      "file": "1900/1911-00-00-fukuda-kimi.ki2"
     },
     {
       "date": "1911-00-00",
-      "file": "1900/1911-00-00-kimi-katsura-33140.ki2"
+      "file": "1900/1911-00-00-kimi-katsura.ki2"
     },
     {
       "date": "1915-00-00",
-      "file": "1900/1915-00-00-kimi-seki-33835.ki2"
+      "file": "1900/1915-00-00-kimi-seki.ki2"
     },
     {
       "date": "1916-00-00",
-      "file": "1900/1916-00-00-miyamatsu-seki-42428.ki2"
+      "file": "1900/1916-00-00-miyamatsu-seki.ki2"
     },
     {
       "date": "1916-00-00",
-      "file": "1900/1916-00-00-sasaki-seki-42429.ki2"
+      "file": "1900/1916-00-00-sasaki-seki.ki2"
     },
     {
       "date": "1916-00-00",
-      "file": "1900/1916-00-00-ishihara-seki-42430.ki2"
+      "file": "1900/1916-00-00-ishihara-seki.ki2"
     },
     {
       "date": "1917-00-00",
@@ -3530,7 +3530,7 @@
     },
     {
       "date": "1917-00-00",
-      "file": "1900/1917-00-00-uono-kimi-33544.ki2"
+      "file": "1900/1917-00-00-uono-kimi.ki2"
     },
     {
       "date": "1917-00-00",
@@ -3550,39 +3550,39 @@
     },
     {
       "date": "1918-00-00",
-      "file": "1900/1918-00-00-katsura-osaki-31802.ki2"
+      "file": "1900/1918-00-00-katsura-osaki.ki2"
     },
     {
       "date": "1921-00-00",
-      "file": "1900/1921-00-00-fujinai-seki-27420.ki2"
+      "file": "1900/1921-00-00-fujinai-seki.ki2"
     },
     {
       "date": "1923-00-00",
-      "file": "1900/1923-00-00-hagiwara-sakata-35635.ki2"
+      "file": "1900/1923-00-00-hagiwara-sakata.ki2"
     },
     {
       "date": "1923-00-00",
-      "file": "1900/1923-00-00-kimi-hanada-37743.ki2"
+      "file": "1900/1923-00-00-kimi-hanada.ki2"
     },
     {
       "date": "1924-00-00",
-      "file": "1900/1924-00-00-morogi-osaki-20165.ki2"
+      "file": "1900/1924-00-00-morogi-osaki.ki2"
     },
     {
       "date": "1924-00-00",
-      "file": "1900/1924-00-00-miyamatsu-kimura-26095.ki2"
+      "file": "1900/1924-00-00-miyamatsu-kimura.ki2"
     },
     {
       "date": "1924-00-00",
-      "file": "1900/1924-00-00-kimura-morogi-26100.ki2"
+      "file": "1900/1924-00-00-kimura-morogi.ki2"
     },
     {
       "date": "1924-00-00",
-      "file": "1900/1924-00-00-kimura-doi-26101.ki2"
+      "file": "1900/1924-00-00-kimura-doi.ki2"
     },
     {
       "date": "1924-00-00",
-      "file": "1900/1924-00-00-kaneko-kimura-26102.ki2"
+      "file": "1900/1924-00-00-kaneko-kimura.ki2"
     },
     {
       "date": "1925-00-00",
@@ -3590,11 +3590,11 @@
     },
     {
       "date": "1925-00-00",
-      "file": "1900/1925-00-00-ishii-kimura-26113.ki2"
+      "file": "1900/1925-00-00-ishii-kimura.ki2"
     },
     {
       "date": "1925-00-00",
-      "file": "1900/1925-00-00-morogi-kimura-26115.ki2"
+      "file": "1900/1925-00-00-morogi-kimura.ki2"
     },
     {
       "date": "1925-00-00",
@@ -3606,7 +3606,7 @@
     },
     {
       "date": "1925-00-00",
-      "file": "1900/1925-00-00-kimura-kaneyasu-26120.ki2"
+      "file": "1900/1925-00-00-kimura-kaneyasu.ki2"
     },
     {
       "date": "1925-00-00",
@@ -3614,39 +3614,39 @@
     },
     {
       "date": "1925-00-00",
-      "file": "1900/1925-00-00-kimura-kimi-26122.ki2"
+      "file": "1900/1925-00-00-kimura-kimi.ki2"
     },
     {
       "date": "1925-00-00",
-      "file": "1900/1925-00-00-takahama-kimi-33818.ki2"
+      "file": "1900/1925-00-00-takahama-kimi.ki2"
     },
     {
       "date": "1925-00-00",
-      "file": "1900/1925-00-00-nakai-kimi-33819.ki2"
+      "file": "1900/1925-00-00-nakai-kimi.ki2"
     },
     {
       "date": "1925-00-00",
-      "file": "1900/1925-00-00-tsuji-sakata-36633.ki2"
+      "file": "1900/1925-00-00-tsuji-sakata.ki2"
     },
     {
       "date": "1926-00-00",
-      "file": "1900/1926-00-00-kimura-kimi-26126.ki2"
+      "file": "1900/1926-00-00-kimura-kimi.ki2"
     },
     {
       "date": "1926-00-00",
-      "file": "1900/1926-00-00-hirano-kimura-26127.ki2"
+      "file": "1900/1926-00-00-hirano-kimura.ki2"
     },
     {
       "date": "1926-00-00",
-      "file": "1900/1926-00-00-watanabe-kimura-26128.ki2"
+      "file": "1900/1926-00-00-watanabe-kimura.ki2"
     },
     {
       "date": "1926-00-00",
-      "file": "1900/1926-00-00-tokita-kimi-33821.ki2"
+      "file": "1900/1926-00-00-tokita-kimi.ki2"
     },
     {
       "date": "1926-00-00",
-      "file": "1900/1926-00-00-kato-tsukada-37745.ki2"
+      "file": "1900/1926-00-00-kato-tsukada.ki2"
     }
   ]
 }

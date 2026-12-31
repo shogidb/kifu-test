@@ -273,9 +273,10 @@ def analyse(args):
 def extract(args):
     # Write selected records byte for byte, sorted by date then member
     # name, under <out-dir>/<century>/ with all-lowercase names
-    # <YYYY-MM-DD>-<sente surname>-<gote surname>-<member stem>.ki2,
-    # plus an index.json naming every
-    # file, its date, players, surname romaji, and archive member
+    # <YYYY-MM-DD>-<sente surname>-<gote surname>.ki2, appending
+    # -<member stem> only where date and surnames collide, plus one
+    # index.json per century directory naming every file beside it,
+    # its date, players, surname romaji, and archive member
     checkpoint = Path(args.checkpoint)
     out_dir = Path(args.out_dir)
     selected = []
@@ -295,7 +296,10 @@ def extract(args):
     infos = archive.infolist()
     entries = []
     try:
-        for position, row in enumerate(selected):
+        # First pass: players and base names, so collisions on date
+        # and surnames are known before any file is named
+        prepared = []
+        for row in selected:
             info = infos[row["index"]]
             check_member(info, member_name(info))
             with archive.open(info) as handle:
@@ -313,12 +317,25 @@ def extract(args):
                 raise ArchiveError(
                     f"no surname romaji for {missing!r}; add an "
                     "estimated reading to player_surname_romaji.json")
+            base = (row["date"], surnames[sente], surnames[gote])
+            prepared.append((row, sente, gote, base))
+        base_counts = {}
+        for _, _, _, base in prepared:
+            base_counts[base] = base_counts.get(base, 0) + 1
+        for position, (row, sente, gote, base) in enumerate(prepared):
+            info = infos[row["index"]]
+            with archive.open(info) as handle:
+                data = handle.read()
             stem = PurePosixPath(row["name"]).stem.lower()
             century = f"{int(row['date'][:4]) // 100 * 100:04d}"
-            relative = (f"{century}/{row['date']}-{surnames[sente]}-"
-                        f"{surnames[gote]}-{stem}.ki2")
-            entries.append({
-                "file": relative,
+            file_name = (f"{row['date']}-{surnames[sente]}-"
+                         f"{surnames[gote]}")
+            if base_counts[base] > 1:
+                file_name += f"-{stem}"
+            file_name += ".ki2"
+            relative = f"{century}/{file_name}"
+            entries.append((century, {
+                "file": file_name,
                 "date": row["date"],
                 "sente": sente,
                 "gote": gote,
@@ -328,7 +345,7 @@ def extract(args):
                 "archive_member": row["name"],
                 "bytes": row["bytes"],
                 "sha256": row["sha256"],
-            })
+            }))
             if position < start:
                 continue
             target = out_dir / relative
@@ -346,10 +363,20 @@ def extract(args):
     finally:
         archive.close()
     out_dir.mkdir(parents=True, exist_ok=True)
-    index = {"format": "kifu-test-ki2-index/2", "games": entries}
-    (out_dir / "index.json").write_text(
-        json.dumps(index, ensure_ascii=False, indent=1) + "\n",
-        encoding="utf-8")
+    # One index per century, beside exactly its own records; a
+    # stale single root index is removed, never left behind
+    (out_dir / "index.json").unlink(missing_ok=True)
+    index_bytes = 0
+    for century in sorted({century for century, _ in entries}):
+        index = {
+            "format": "kifu-test-ki2-index/3",
+            "games": [entry for c, entry in entries if c == century],
+        }
+        text = json.dumps(index, ensure_ascii=False, indent=1) + "\n"
+        (out_dir / century).mkdir(parents=True, exist_ok=True)
+        (out_dir / century / "index.json").write_text(
+            text, encoding="utf-8")
+        index_bytes += len(text.encode("utf-8"))
     write_checkpoint(checkpoint, {
         "next_position": len(selected),
         "games": len(selected),
@@ -360,7 +387,7 @@ def extract(args):
         "bytes": sum(row["bytes"] for row in selected),
         "date_min": selected[0]["date"] if selected else None,
         "date_max": selected[-1]["date"] if selected else None,
-        "index_bytes": (out_dir / "index.json").stat().st_size,
+        "index_bytes": index_bytes,
     }, ensure_ascii=False, sort_keys=True))
     return 0
 

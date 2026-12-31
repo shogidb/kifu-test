@@ -82,6 +82,8 @@ class RoundTripTest(unittest.TestCase):
             archive = root / "archive.zip"
             self.make_archive(archive, [
                 ("2chkifu/10000/1.KI2", record("1607/06/00")),
+                ("2chkifu/10000/4.KI2",
+                 record("1607/06/00") + "*note\r\n".encode("cp932")),
                 ("2chkifu/10000/2.KI2", record("1926/12/24")),
                 ("2chkifu/10000/3.KI2", record("1927/01/01")),
             ])
@@ -102,18 +104,28 @@ class RoundTripTest(unittest.TestCase):
                 str(path.relative_to(out_dir))
                 for path in out_dir.rglob("*.ki2"))
             # Century layout, all-lowercase names: date, sente
-            # surname, gote surname, stem
+            # surname, gote surname; the member stem appears only
+            # on the colliding 1607 pair, never on the unique 1926
             self.assertEqual(extracted, [
                 "1600/1607-06-00-ohashi-honinbo-1.ki2",
-                "1900/1926-12-24-ohashi-honinbo-2.ki2",
+                "1600/1607-06-00-ohashi-honinbo-4.ki2",
+                "1900/1926-12-24-ohashi-honinbo.ki2",
             ])
             # Bytes are preserved exactly, never converted
             self.assertEqual(
                 (out_dir / extracted[0]).read_bytes(),
                 record("1607/06/00"))
-            index = json.loads(
-                (out_dir / "index.json").read_text(encoding="utf-8"))
-            self.assertEqual(len(index["games"]), 2)
+            # One index per century, no single root index
+            self.assertFalse((out_dir / "index.json").exists())
+            counts = {}
+            for century in ("1600", "1900"):
+                index = json.loads(
+                    (out_dir / century / "index.json").read_text(
+                        encoding="utf-8"))
+                counts[century] = len(index["games"])
+                for entry in index["games"]:
+                    self.assertNotIn("/", entry["file"])
+            self.assertEqual(counts, {"1600": 2, "1900": 1})
 
     def test_memory_limit_checkpoints_and_resume_completes(self):
         with tempfile.TemporaryDirectory() as tmp:

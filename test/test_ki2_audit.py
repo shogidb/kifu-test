@@ -38,30 +38,32 @@ class AuditFixtureTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
-        games = []
+        by_century = {}
         for relative, date, data in records:
             path = root / "data" / "ki2" / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
-            games.append({
-                "file": relative,
+            century, _, file_name = relative.partition("/")
+            by_century.setdefault(century, []).append({
+                "file": file_name,
                 "date": date,
                 "archive_member": f"archive/{relative}",
                 "bytes": len(data),
                 "sha256": hashlib.sha256(data).hexdigest(),
             })
-        index = {"format": "kifu-test-ki2-index/2", "games": games}
-        (root / "data" / "ki2" / "index.json").write_text(
-            json.dumps(index), encoding="utf-8")
+        for century, games in by_century.items():
+            index = {"format": "kifu-test-ki2-index/3", "games": games}
+            (root / "data" / "ki2" / century / "index.json").write_text(
+                json.dumps(index), encoding="utf-8")
         return root
 
     def test_partial_and_invalid_dates_listed(self):
         root = self.make_root([
-            ("1600/1607-00-00-kou-otsu-1.ki2", "1607-00-00",
+            ("1600/1607-00-00-kou-otsu.ki2", "1607-00-00",
              ki2_record("1607/00/00")),
-            ("1600/1607-06-00-kou-otsu-2.ki2", "1607-06-00",
+            ("1600/1607-06-00-kou-otsu.ki2", "1607-06-00",
              ki2_record("1607/06/00")),
-            ("1700/1799-02-00-kou-otsu-3.ki2", "1799-02-00",
+            ("1700/1799-02-00-kou-otsu.ki2", "1799-02-00",
              ki2_record("1799/02/29")),
             ("1900/1926-12-24-kou-otsu-4.ki2", "1926-12-24",
              ki2_record("1926/12/24")),
@@ -84,12 +86,12 @@ class AuditFixtureTest(unittest.TestCase):
             "player_name_candidate_pairs": 1,
         })
         self.assertEqual(audit["unknown_month"], [
-            {"file": "1600/1607-00-00-kou-otsu-1.ki2", "date": "1607-00-00"}])
+            {"file": "1600/1607-00-00-kou-otsu.ki2", "date": "1607-00-00"}])
         self.assertEqual(audit["unknown_day"], [
-            {"file": "1600/1607-06-00-kou-otsu-2.ki2", "date": "1607-06-00"},
-            {"file": "1700/1799-02-00-kou-otsu-3.ki2", "date": "1799-02-00"}])
+            {"file": "1600/1607-06-00-kou-otsu.ki2", "date": "1607-06-00"},
+            {"file": "1700/1799-02-00-kou-otsu.ki2", "date": "1799-02-00"}])
         self.assertEqual(audit["raw_invalid_calendar_date"], [{
-            "file": "1700/1799-02-00-kou-otsu-3.ki2",
+            "file": "1700/1799-02-00-kou-otsu.ki2",
             "header_date": "1799-02-29",
             "index_date": "1799-02-00",
         }])
@@ -115,12 +117,12 @@ class AuditFixtureTest(unittest.TestCase):
 
     def test_header_vocabulary_measured_as_written(self):
         root = self.make_root([
-            ("1900/1926-01-01-kou-otsu-1.ki2", "1926-01-01",
+            ("1900/1926-01-01-kou-otsu.ki2", "1926-01-01",
              ki2_record("1926/01/01", header=[
                  "棋戦：甲棋戦", "場所：", "場所：江戸",
                  "先手：初代大橋宗桂", "後手：大橋宗桂", "+---+",
              ])),
-            ("1900/1926-01-02-kou-otsu-2.ki2", "1926-01-02",
+            ("1900/1926-01-02-kou-otsu.ki2", "1926-01-02",
              ki2_record("1926/01/02", header=[
                  "棋戦：甲棋戦", "*注釈：数えない",
                  "下手：根岸　勇", "上手：根岸勇",
@@ -147,13 +149,13 @@ class AuditFixtureTest(unittest.TestCase):
 
     def test_player_name_candidates_listed_not_normalised(self):
         root = self.make_root([
-            ("1900/1926-01-01-kou-otsu-1.ki2", "1926-01-01",
+            ("1900/1926-01-01-kou-otsu.ki2", "1926-01-01",
              ki2_record("1926/01/01", header=[
                  "先手：初代大橋宗桂", "後手：大橋宗桂"])),
-            ("1900/1926-01-02-kou-otsu-2.ki2", "1926-01-02",
+            ("1900/1926-01-02-kou-otsu.ki2", "1926-01-02",
              ki2_record("1926/01/02", header=[
                  "下手：根岸　勇", "上手：根岸勇"])),
-            ("1900/1926-01-03-kou-otsu-3.ki2", "1926-01-03",
+            ("1900/1926-01-03-kou-otsu.ki2", "1926-01-03",
              ki2_record("1926/01/03", header=[
                  "先手：甲・乙", "後手：甲"])),
         ])

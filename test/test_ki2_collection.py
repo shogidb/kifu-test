@@ -26,7 +26,7 @@ RECORD = (
     "▲７六歩\r\n"
     "まで1手で先手の勝ち\r\n"
 ).encode("cp932")
-RELATIVE = "1600/1607-06-00-kou-otsu-1.ki2"
+RELATIVE = "1600/1607-06-00-kou-otsu.ki2"
 
 
 def index_entry(data=RECORD, relative=RELATIVE, date="1607-06-00",
@@ -91,9 +91,17 @@ class CollectionTest(unittest.TestCase):
         }
         (root / "data" / "sources.json").write_text(
             json.dumps(manifest), encoding="utf-8")
-        index = {"format": "kifu-test-ki2-index/2", "games": entries}
-        (root / "data" / "ki2" / "index.json").write_text(
-            json.dumps(index), encoding="utf-8")
+        # One index per century directory, plain file names inside
+        by_century = {}
+        for entry in entries:
+            century, _, file_name = entry["file"].partition("/")
+            by_century.setdefault(century, []).append(
+                dict(entry, file=file_name))
+        for century, games in by_century.items():
+            index = {"format": "kifu-test-ki2-index/3", "games": games}
+            path = root / "data" / "ki2" / century / "index.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(index), encoding="utf-8")
         for name, data in files.items():
             path = root / "data" / "ki2" / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -148,7 +156,7 @@ class CollectionTest(unittest.TestCase):
 
     def test_date_after_max_year_rejected(self):
         record = RECORD.replace("1607".encode(), "1927".encode())
-        relative = "1900/1927-06-00-kou-otsu-1.ki2"
+        relative = "1900/1927-06-00-kou-otsu.ki2"
         entry = index_entry(data=record, relative=relative,
                             date="1927-06-00")
         coll = collection()
@@ -162,25 +170,28 @@ class CollectionTest(unittest.TestCase):
             vk.validate_root(root)
 
     def test_duplicate_content_rejected(self):
+        first = index_entry(
+            relative="1600/1607-06-00-kou-otsu-1.ki2")
         second = index_entry(
             relative="1600/1607-06-00-kou-otsu-2.ki2",
             member="2chkifu/10000/2.KI2")
         root = self.make_root(
-            [index_entry(), second],
-            {RELATIVE: RECORD, "1600/1607-06-00-kou-otsu-2.ki2": RECORD})
+            [first, second],
+            {"1600/1607-06-00-kou-otsu-1.ki2": RECORD,
+             "1600/1607-06-00-kou-otsu-2.ki2": RECORD})
         with self.assertRaises(vk.KifuError):
             vk.validate_root(root)
 
     def test_unsorted_index_rejected(self):
         later = RECORD.replace("1607".encode(), "1608".encode())
         entries = [
-            index_entry(data=later, relative="1600/1608-06-00-kou-otsu-2.ki2",
+            index_entry(data=later, relative="1600/1608-06-00-kou-otsu.ki2",
                         date="1608-06-00",
                         member="2chkifu/10000/2.KI2"),
             index_entry(),
         ]
         root = self.make_root(
-            entries, {RELATIVE: RECORD, "1600/1608-06-00-kou-otsu-2.ki2": later})
+            entries, {RELATIVE: RECORD, "1600/1608-06-00-kou-otsu.ki2": later})
         with self.assertRaises(vk.KifuError):
             vk.validate_root(root)
 
@@ -201,7 +212,7 @@ class CollectionTest(unittest.TestCase):
 
     def test_uppercase_file_name_rejected(self):
         # File names are all lowercase, extension included
-        relative = "1600/1607-06-00-Kou-otsu-1.ki2"
+        relative = "1600/1607-06-00-Kou-otsu.ki2"
         entry = index_entry(relative=relative)
         entry["sente_surname_romaji"] = "Kou"
         root = self.make_root([entry], {relative: RECORD})
@@ -210,7 +221,7 @@ class CollectionTest(unittest.TestCase):
 
     def test_wrong_century_directory_rejected(self):
         # A record sits in the century directory of its own date
-        relative = "1700/1607-06-00-kou-otsu-1.ki2"
+        relative = "1700/1607-06-00-kou-otsu.ki2"
         root = self.make_root(
             [index_entry(relative=relative)], {relative: RECORD})
         with self.assertRaises(vk.KifuError):
@@ -223,9 +234,79 @@ class CollectionTest(unittest.TestCase):
         with self.assertRaises(vk.KifuError):
             vk.validate_root(root)
 
+    def test_root_index_rejected(self):
+        # No single collection-wide index: one per century only
+        root = self.make_root([index_entry()], {RELATIVE: RECORD})
+        (root / "data" / "ki2" / "index.json").write_text(
+            "{}", encoding="utf-8")
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_missing_century_index_rejected(self):
+        root = self.make_root([index_entry()], {RELATIVE: RECORD})
+        (root / "data" / "ki2" / "1600" / "index.json").unlink()
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
     def test_undeclared_subdirectory_rejected(self):
         root = self.make_root([index_entry()], {RELATIVE: RECORD})
         (root / "data" / "other").mkdir()
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+
+    def test_stem_on_unique_name_rejected(self):
+        # The stem is kept only where date and surnames collide
+        relative = "1600/1607-06-00-kou-otsu-1.ki2"
+        root = self.make_root(
+            [index_entry(relative=relative)], {relative: RECORD})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def colliding_pair(self, first_relative, second_relative):
+        # Two distinct records, same date and players
+        other = RECORD.replace("７".encode("cp932"),
+                               "２".encode("cp932"))
+        entries = [
+            index_entry(relative=first_relative),
+            index_entry(data=other, relative=second_relative,
+                        member="2chkifu/10000/2.KI2"),
+        ]
+        coll = collection()
+        coll["selection"].update({
+            "games": 2,
+            "bytes": len(RECORD) + len(other),
+        })
+        return self.make_root(
+            entries,
+            {first_relative: RECORD, second_relative: other}, coll)
+
+    def test_colliding_names_keep_stems(self):
+        root = self.colliding_pair(
+            "1600/1607-06-00-kou-otsu-1.ki2",
+            "1600/1607-06-00-kou-otsu-2.ki2")
+        self.assertEqual(vk.validate_root(root), (2, 2))
+
+    def test_colliding_name_without_stem_rejected(self):
+        root = self.colliding_pair(
+            RELATIVE, "1600/1607-06-00-kou-otsu-2.ki2")
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_duplicate_file_name_rejected(self):
+        # Every file name in the collection is unique
+        other = RECORD.replace("７".encode("cp932"),
+                               "２".encode("cp932"))
+        entries = [
+            index_entry(),
+            index_entry(data=other, member="2chkifu/10000/2.KI2"),
+        ]
+        coll = collection()
+        coll["selection"].update({
+            "games": 2,
+            "bytes": len(RECORD) + len(other),
+        })
+        root = self.make_root(entries, {RELATIVE: RECORD}, coll)
         with self.assertRaises(vk.KifuError):
             vk.validate_root(root)
 
