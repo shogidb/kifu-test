@@ -246,6 +246,7 @@ class AuditFixtureTest(unittest.TestCase):
             "prefixes": [{
                 "prefix": "棋戦詳細", "games": 2, "occurrences": 2,
                 "distinct_values": 2, "empty_values": 1,
+                "positions": {"header": 2},
             }],
         })
         self.assertEqual(audit["counts"]["empty_field_values"], 2)
@@ -271,7 +272,9 @@ class AuditFixtureTest(unittest.TestCase):
         # genuine field name
         root = self.make_root([
             ("1900/1926-01-01-kou-otsu.ki2", "1926-01-01",
-             ki2_record("1926/01/01", header=[
+             ki2_record("1926/01/01",
+                        moves="▲７六歩\n*変化：７五歩\n△３四歩",
+                        header=[
                  "*参照 http://example.invalid/",
                  "*重い手。本局の敗因。変化：７六歩",
                  "*安永七年（1778）、上手：甲",
@@ -281,13 +284,18 @@ class AuditFixtureTest(unittest.TestCase):
         ])
         audit = audit_ki2.build_audit(root)
         self.assertEqual(audit["comment_lines"]["shapes"], {
-            "field_like": {"games": 1, "occurrences": 2, "distinct": 2},
+            "field_like": {"games": 1, "occurrences": 3, "distinct": 3},
             "free_text": {"games": 1, "occurrences": 3, "distinct": 3},
         })
+        # Prefix positions split header vocabulary from move-section
+        # vocabulary: 変化 is written among the moves, the rest in
+        # the header
         self.assertEqual(
-            [entry["prefix"]
+            [(entry["prefix"], entry["positions"])
              for entry in audit["comment_lines"]["prefixes"]],
-            ["棋戦詳細", "玉瑛集抄では下手"])
+            [("変化", {"move_section": 1}),
+             ("棋戦詳細", {"header": 1}),
+             ("玉瑛集抄では下手", {"header": 1})])
 
 
 class CommittedAuditTest(unittest.TestCase):

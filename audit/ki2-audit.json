@@ -14,6 +14,9 @@
         "empty_values": 0,
         "games": 4,
         "occurrences": 4,
+        "positions": {
+          "header": 4
+        },
         "prefix": "場所"
       },
       {
@@ -21,6 +24,9 @@
         "empty_values": 0,
         "games": 1,
         "occurrences": 4,
+        "positions": {
+          "move_section": 4
+        },
         "prefix": "変化"
       },
       {
@@ -28,6 +34,9 @@
         "empty_values": 0,
         "games": 53,
         "occurrences": 53,
+        "positions": {
+          "header": 53
+        },
         "prefix": "掲載"
       },
       {
@@ -35,6 +44,9 @@
         "empty_values": 0,
         "games": 1173,
         "occurrences": 1173,
+        "positions": {
+          "header": 1173
+        },
         "prefix": "放映日"
       },
       {
@@ -42,6 +54,9 @@
         "empty_values": 210,
         "games": 3301,
         "occurrences": 3301,
+        "positions": {
+          "header": 3301
+        },
         "prefix": "棋戦詳細"
       },
       {
@@ -49,6 +64,9 @@
         "empty_values": 0,
         "games": 1,
         "occurrences": 1,
+        "positions": {
+          "header": 1
+        },
         "prefix": "玉瑛集抄では下手"
       },
       {
@@ -56,6 +74,9 @@
         "empty_values": 0,
         "games": 1,
         "occurrences": 2,
+        "positions": {
+          "move_section": 2
+        },
         "prefix": "管理人註"
       },
       {
@@ -63,6 +84,9 @@
         "empty_values": 0,
         "games": 4,
         "occurrences": 4,
+        "positions": {
+          "header": 4
+        },
         "prefix": "表題"
       }
     ],

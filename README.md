@@ -109,7 +109,9 @@ western year.
   same way, without defining them: occurrence, game, and distinct
   counts by position (header, move section, after the ending) and by
   mechanical shape — field-like (split at the first colon like a
-  header field, prefix counted with distinct and empty values),
+  header field, prefix counted with distinct and empty values and
+  its position split, so header vocabulary and move-section
+  vocabulary stay apart),
   versus lines naming both players, and free text. A field-like
   prefix carries no whitespace and no sentence punctuation (`。`,
   `、`): free commentary that reaches a colon mid-sentence, a URL

@@ -1044,8 +1044,13 @@ def _audit_comments(audit, file_name, text):
             prefix, value = match.group(1), match.group(2)
             stats = comments["prefixes"].setdefault(prefix, {
                 "games": 0, "occurrences": 0, "values": set(),
-                "empty_values": 0,
+                "empty_values": 0, "positions": {},
             })
+            # Position split per prefix: a header field-like prefix
+            # and a move-section one are different vocabulary in use,
+            # even where the written prefix is the same
+            stats["positions"][position] = (
+                stats["positions"].get(position, 0) + 1)
             if prefix not in record_prefixes:
                 stats["games"] += 1
                 record_prefixes.add(prefix)
@@ -1133,6 +1138,7 @@ def _finish_audit(audit):
                 "occurrences": stats["occurrences"],
                 "distinct_values": len(stats["values"]),
                 "empty_values": stats["empty_values"],
+                "positions": dict(sorted(stats["positions"].items())),
             }
             for prefix, stats in sorted(comments["prefixes"].items())
         ],
