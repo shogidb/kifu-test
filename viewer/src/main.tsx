@@ -90,9 +90,30 @@ function Viewer(): React.JSX.Element {
   };
 
   return (
-    <div style={{ fontFamily: "sans-serif", padding: 16 }}>
-      <h1>Kifu viewer</h1>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
+    // Centered app column, same width as the embedded board.
+    <div
+      style={{
+        fontFamily: "sans-serif",
+        width: "min(92vw, 540px)",
+        margin: "0 auto",
+        padding: "16px 0",
+        textAlign: "center",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+      }}
+    >
+      <h1 style={{ margin: "0 0 12px" }}>Kifu viewer</h1>
+      <div
+        style={{
+          display: "flex",
+          gap: 8,
+          flexWrap: "wrap",
+          justifyContent: "center",
+          marginBottom: 8,
+          width: "100%",
+        }}
+      >
         <select
           aria-label="Period"
           value={selection.period}
@@ -111,7 +132,7 @@ function Viewer(): React.JSX.Element {
           aria-label="Game"
           value={selection.file}
           onChange={(event) => select(selection.period, event.target.value)}
-          style={{ maxWidth: "90vw" }}
+          style={{ maxWidth: "100%" }}
         >
           {entries.map((entry) => (
             <option key={entry.file} value={entry.file}>
