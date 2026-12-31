@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { applyMove } from "shogi-js-test";
 import { decodeRecordBytes, parseKi2Record } from "../src/ki2-glue";
 
-// Read one committed record, UTF-8 or Shift_JIS as stored.
+// Read one committed record as stored UTF-8 text.
 function recordText(period: string, file: string): string {
   const bytes = readFileSync(new URL(`../../data/ki2/${period}/${file}`, import.meta.url));
   return decodeRecordBytes(bytes);

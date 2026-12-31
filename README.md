@@ -9,9 +9,10 @@ for a collection whose terms are unverified.
 
 ## Data format
 
-Two record forms coexist. Imported historical records stay in KI2 format
-exactly as found, without conversion. New or converted records use the
-CSA V2.2 format defined below.
+Two record forms coexist. Imported historical records stay in KI2
+notation, converted only in character encoding and line endings as
+defined below. New or converted records use the CSA V2.2 format
+defined below.
 
 ### KI2 collections
 
@@ -30,8 +31,11 @@ The period directories (1600, 1650, 1700, 1750, 1800, 1850, 1900,
 1910, 1920) are the only subdirectories; never one directory per
 western year.
 
-- Files are byte for byte as in the source archive: Shift_JIS text with
-  CRLF line endings, KI2 notation, no conversion to KIF or CSA.
+- Files are UTF-8 text with LF line endings, converted from the
+  source archive's Shift_JIS text with CRLF line endings. Notation
+  and content are unchanged; there is no conversion to KIF or CSA.
+  The validator rejects records that are not valid UTF-8 or that
+  contain CR.
 - The file name is all lowercase:
   `<YYYY-MM-DD>-<sente surname>-<gote surname>.ki2`, where the date
   is the record's header date, western year first, and the surnames
@@ -62,7 +66,7 @@ western year.
   record outside its period directory, and any file not listed in
   its period index.
 - The same record content appears at most once in a collection.
-- The validator checks byte counts, digests, Shift_JIS decodability,
+- The validator checks byte counts, digests, UTF-8/LF form,
   and that each header date matches the index and the selection bound.
   It also validates KI2 move notation without converting it: each move
   is a side mark (`▲` or `△`), a destination (full-width file digit
@@ -114,8 +118,9 @@ The first collection, `2chkifu-pre-1927`, was measured before import to
 decide between repository storage and release assets. The source
 archive `2chkifu.zip` is 41,708,656 bytes holding 52,163 files
 (85,201,563 bytes expanded, 52,159 KI2 records). Selecting header date
-year at most 1926 gives 3,312 games totalling 5,349,766 bytes, plus a
-1,318,673-byte index. That is small enough for ordinary repository
+year at most 1926 gives 3,312 games totalling 7,165,105 bytes
+stored as UTF-8 with LF endings, plus a 1,301,553-byte index.
+That is small enough for ordinary repository
 storage, so the selected records live in the repository and no release
 asset is needed. The full archive is not imported: records after 1926
 are outside the scope of this database.
@@ -275,7 +280,7 @@ These points are deliberately not decided yet; do not invent rules for them:
 - Which further external sources to import.
 - Conversion to or from KIF, KI2, JKF, and other kifu formats, including
   how variations, comments, and per-move times survive conversion. KI2
-  records are stored unconverted until this is decided.
+  KI2 records keep their notation until this is decided.
 - Calendar conversion for historical header dates: the header date is
   taken as given, even where a comment in the record suggests another
   date. Partial dates keep `00` for unknown month or day.

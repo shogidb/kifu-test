@@ -277,7 +277,9 @@ def analyse(args):
 
 
 def extract(args):
-    # Write selected records byte for byte, sorted by date then member
+    # Write selected records converted from the archive's Shift_JIS
+    # text with CRLF endings to UTF-8 with LF endings, sorted by
+    # date then member
     # name, under <out-dir>/<period>/ with all-lowercase names
     # <YYYY-MM-DD>-<sente surname>-<gote surname>.ki2, appending
     # -<member stem> only where date and surnames collide, plus one
@@ -313,7 +315,8 @@ def extract(args):
             # Refuse to write anything the analysis did not measure
             if hashlib.sha256(data).hexdigest() != row["sha256"]:
                 raise ArchiveError(f"hash mismatch for {row['name']!r}")
-            sente, gote = parse_players(data.decode("cp932"))
+            text = data.decode("cp932")
+            sente, gote = parse_players(text)
             if not sente or not gote:
                 raise ArchiveError(
                     f"missing players in {row['name']!r}")
@@ -324,14 +327,14 @@ def extract(args):
                     f"no surname romaji for {missing!r}; add an "
                     "estimated reading to player_surname_romaji.json")
             base = (row["date"], surnames[sente], surnames[gote])
-            prepared.append((row, sente, gote, base))
+            stored = text.replace("\r\n", "\n").replace(
+                "\r", "\n").encode("utf-8")
+            prepared.append((row, sente, gote, base, stored))
         base_counts = {}
-        for _, _, _, base in prepared:
+        for _, _, _, base, _ in prepared:
             base_counts[base] = base_counts.get(base, 0) + 1
-        for position, (row, sente, gote, base) in enumerate(prepared):
-            info = infos[row["index"]]
-            with archive.open(info) as handle:
-                data = handle.read()
+        for position, (row, sente, gote, base,
+                       stored) in enumerate(prepared):
             stem = PurePosixPath(row["name"]).stem.lower()
             period = period_dir_name(int(row["date"][:4]))
             file_name = (f"{row['date']}-{surnames[sente]}-"
@@ -349,14 +352,14 @@ def extract(args):
                 "gote_surname_romaji": surnames[gote],
                 "surname_romaji_estimated": True,
                 "archive_member": row["name"],
-                "bytes": row["bytes"],
-                "sha256": row["sha256"],
+                "bytes": len(stored),
+                "sha256": hashlib.sha256(stored).hexdigest(),
             }))
             if position < start:
                 continue
             target = out_dir / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(data)
+            target.write_bytes(stored)
             if (position + 1) % CHECKPOINT_EVERY == 0:
                 write_checkpoint(checkpoint, {
                     "next_position": position + 1,
@@ -390,7 +393,7 @@ def extract(args):
     })
     print(json.dumps({
         "games": len(selected),
-        "bytes": sum(row["bytes"] for row in selected),
+        "bytes": sum(entry["bytes"] for _, entry in entries),
         "date_min": selected[0]["date"] if selected else None,
         "date_max": selected[-1]["date"] if selected else None,
         "index_bytes": index_bytes,

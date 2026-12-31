@@ -111,10 +111,12 @@ class RoundTripTest(unittest.TestCase):
                 "1600/1607-06-00-ohashi-honinbo-4.ki2",
                 "1920/1926-12-24-ohashi-honinbo.ki2",
             ])
-            # Bytes are preserved exactly, never converted
+            # Archive Shift_JIS/CRLF is converted to stored UTF-8/LF,
+            # content unchanged
             self.assertEqual(
                 (out_dir / extracted[0]).read_bytes(),
-                record("1607/06/00"))
+                record("1607/06/00").decode("cp932").replace(
+                    "\r\n", "\n").encode("utf-8"))
             # One index per period, no single root index
             self.assertFalse((out_dir / "index.json").exists())
             counts = {}

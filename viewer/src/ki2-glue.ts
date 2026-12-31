@@ -161,15 +161,9 @@ function resolveToken(pos: Position, token: string, prevTo: Square | null): Move
   return candidates[0] as Move;
 }
 
-// Decode record bytes: UTF-8 when valid, otherwise Shift_JIS.
-// Records are being converted from Shift_JIS/CRLF to UTF-8/LF;
-// both forms must read during and after the conversion.
+// Decode record bytes: stored records are UTF-8 with LF endings.
 export function decodeRecordBytes(bytes: Uint8Array): string {
-  try {
-    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-  } catch {
-    return new TextDecoder("shift_jis").decode(bytes);
-  }
+  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 }
 
 // Parse a KI2 record from the standard initial position.

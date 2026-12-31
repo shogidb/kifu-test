@@ -1,7 +1,8 @@
 """Formal tests for KI2 collection validation.
 
 Expectations come from the collection format defined in README.md:
-records stay byte for byte in KI2 (Shift_JIS), filenames carry the
+records stay in KI2 notation as UTF-8 text with LF endings,
+filenames carry the
 header date with 00 for unknown month or day, and the manifest states
 provenance, archive identity, and selection totals exactly.
 """
@@ -19,13 +20,13 @@ import validate_kifu as vk  # noqa: E402
 
 # One partial-date record: June 1607, day unknown in the source
 RECORD = (
-    "開始日時：1607/06/00\r\n"
-    "先手：甲\r\n"
-    "後手：乙\r\n"
-    "\r\n"
-    "▲７六歩\r\n"
-    "まで1手で先手の勝ち\r\n"
-).encode("cp932")
+    "開始日時：1607/06/00\n"
+    "先手：甲\n"
+    "後手：乙\n"
+    "\n"
+    "▲７六歩\n"
+    "まで1手で先手の勝ち\n"
+).encode("utf-8")
 RELATIVE = "1600/1607-06-00-kou-otsu.ki2"
 
 
@@ -121,6 +122,19 @@ class CollectionTest(unittest.TestCase):
         root = self.make_root([index_entry()], {RELATIVE: RECORD})
         self.assertEqual(vk.validate_root(root), (1, 1))
 
+    def test_shift_jis_record_rejected(self):
+        # Source-archive bytes are not the stored UTF-8 form
+        sjis = RECORD.decode("utf-8").encode("cp932")
+        root = self.make_root([index_entry(data=sjis)], {RELATIVE: sjis})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_crlf_record_rejected(self):
+        crlf = RECORD.replace(b"\n", b"\r\n")
+        root = self.make_root([index_entry(data=crlf)], {RELATIVE: crlf})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
     def test_header_date_mismatch_rejected(self):
         other = RECORD.replace("1607".encode(), "1608".encode())
         entry = index_entry(data=other)
@@ -129,8 +143,8 @@ class CollectionTest(unittest.TestCase):
             vk.validate_root(root)
 
     def test_hash_mismatch_rejected(self):
-        tampered = RECORD.replace("甲".encode("cp932"),
-                                  "丙".encode("cp932"))
+        tampered = RECORD.replace("甲".encode("utf-8"),
+                                  "丙".encode("utf-8"))
         root = self.make_root([index_entry()], {RELATIVE: tampered})
         with self.assertRaises(vk.KifuError):
             vk.validate_root(root)
@@ -231,7 +245,7 @@ class CollectionTest(unittest.TestCase):
         # From 1900 the period is a decade: a 1926 record belongs
         # in 1920, never in a half-century 1900 directory
         record = RECORD.replace(
-            "1607/06/00".encode("cp932"), "1926/12/24".encode("cp932"))
+            "1607/06/00".encode("utf-8"), "1926/12/24".encode("utf-8"))
         relative = "1900/1926-12-24-kou-otsu.ki2"
         root = self.make_root(
             [index_entry(data=record, relative=relative,
@@ -244,7 +258,7 @@ class CollectionTest(unittest.TestCase):
         # Before 1900 the period is a half-century: a 1677 record
         # belongs in 1650, and a decade 1670 directory is rejected
         record = RECORD.replace(
-            "1607/06/00".encode("cp932"), "1677/06/00".encode("cp932"))
+            "1607/06/00".encode("utf-8"), "1677/06/00".encode("utf-8"))
         relative = "1670/1677-06-00-kou-otsu.ki2"
         root = self.make_root(
             [index_entry(data=record, relative=relative,
@@ -291,8 +305,8 @@ class CollectionTest(unittest.TestCase):
 
     def colliding_pair(self, first_relative, second_relative):
         # Two distinct records, same date and players
-        other = RECORD.replace("７".encode("cp932"),
-                               "２".encode("cp932"))
+        other = RECORD.replace("７".encode("utf-8"),
+                               "２".encode("utf-8"))
         entries = [
             index_entry(relative=first_relative),
             index_entry(data=other, relative=second_relative,
@@ -321,8 +335,8 @@ class CollectionTest(unittest.TestCase):
 
     def test_duplicate_file_name_rejected(self):
         # Every file name in the collection is unique
-        other = RECORD.replace("７".encode("cp932"),
-                               "２".encode("cp932"))
+        other = RECORD.replace("７".encode("utf-8"),
+                               "２".encode("utf-8"))
         entries = [
             index_entry(),
             index_entry(data=other, member="2chkifu/10000/2.KI2"),

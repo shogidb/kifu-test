@@ -10,8 +10,8 @@
    "gote_surname_romaji": "izumiya",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27491.KI2",
-   "bytes": 1345,
-   "sha256": "042e04870c9837029dd308a8d4681f070407dff2c20e04a66607f6edca755f5c"
+   "bytes": 1800,
+   "sha256": "b3009b1e069abb875ff5adfab08a3048cfa5593c0c58ffb463cb2f28b0b75e48"
   },
   {
    "file": "1650-00-00-hironiwa-ohashi.ki2",
@@ -22,8 +22,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27492.KI2",
-   "bytes": 1003,
-   "sha256": "6a2767cf77c81669834853cf1de40e9302fb8d762cc86a7ea1846789e2dc648c"
+   "bytes": 1342,
+   "sha256": "9c1809c5be5b6c7605fc4cbd786ce91cde2398bee5c8a245f8e8816866d7d6c3"
   },
   {
    "file": "1650-00-00-kagiya-ohashi-27493.ki2",
@@ -34,8 +34,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27493.KI2",
-   "bytes": 1208,
-   "sha256": "78dcbc1a8e1ebf680ebde14429edc49e91d0ee7a80f2c8b747b1092db7b342ef"
+   "bytes": 1615,
+   "sha256": "ae1c23da708ea17e04a7dc4faf75deefde08d8057a44cc8ad3f81627edf8370d"
   },
   {
    "file": "1650-00-00-kagiya-ohashi-27494.ki2",
@@ -46,8 +46,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27494.KI2",
-   "bytes": 1356,
-   "sha256": "610bc60e9d7261e6733b2d6380bb2e7ea4deca04ecaa0c5e5c72846ebabfcb64"
+   "bytes": 1810,
+   "sha256": "b47eb038633d33aa33126a7b0469c1725cbadf21d687444fb01e7d3dc6fee828"
   },
   {
    "file": "1650-00-00-hironiwa-ishida.ki2",
@@ -58,8 +58,8 @@
    "gote_surname_romaji": "ishida",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27560.KI2",
-   "bytes": 1580,
-   "sha256": "69d8dd8df70c9060b4e601d553e3bbe9e067032c638103298a4860818f731c2f"
+   "bytes": 2119,
+   "sha256": "d2f7ce7a14b92990b18a32d4663f0d38f528cfb11bb20f9ae88eaa4fc30d10e1"
   },
   {
    "file": "1650-00-00-ohashi-hagino.ki2",
@@ -70,8 +70,8 @@
    "gote_surname_romaji": "hagino",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27563.KI2",
-   "bytes": 1299,
-   "sha256": "747b046bc2b759d6d716b9963e93b205b1fe728edaa62c5a897f192c3be1e024"
+   "bytes": 1740,
+   "sha256": "98e43a1b6c2f8197d6b3f8b354b23a0c64947ccb27c08bffd091f4bc7992a936"
   },
   {
    "file": "1650-00-00-higaki-ohashi-27632.ki2",
@@ -82,8 +82,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27632.KI2",
-   "bytes": 1171,
-   "sha256": "4eec10d501e90411df56429646207f916104ef3b3e8e00bbd1a19b8fc59149a3"
+   "bytes": 1569,
+   "sha256": "0d4e03f9c45fefedcfb0770d36a3608b6059a418d8e9db2ff908e77ab8adcd81"
   },
   {
    "file": "1650-00-00-matsudaira-higaki.ki2",
@@ -94,8 +94,8 @@
    "gote_surname_romaji": "higaki",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36533.ki2",
-   "bytes": 1952,
-   "sha256": "20a94e1172586236f98e645f87f85def842f0173b9de0abc5e9526510ac3978c"
+   "bytes": 2612,
+   "sha256": "d4c5ec765897ce141b17d70990f32e624b9fef5d232311033eee63db474cbb46"
   },
   {
    "file": "1650-00-00-izumiya-higaki-36534.ki2",
@@ -106,8 +106,8 @@
    "gote_surname_romaji": "higaki",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36534.ki2",
-   "bytes": 2256,
-   "sha256": "73805659cb6b987b6b72f76139b12936a383023d281cd1968d7723cc5e5e5b7b"
+   "bytes": 3012,
+   "sha256": "51ecb6650170d2d0a316237bc3187f382983e20d0330799ebf2e6d2677c84d83"
   },
   {
    "file": "1650-00-00-higaki-ohashi-36535.ki2",
@@ -118,8 +118,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36535.KI2",
-   "bytes": 1203,
-   "sha256": "9f4fee4dcdf8702bdbbb202f479992fcda53494569756d960a9c82ff6d0cc463"
+   "bytes": 1608,
+   "sha256": "3cc814690b3993b843b05d868df98ce10855fe4cdd8c571db576d495abb0f559"
   },
   {
    "file": "1650-00-00-higaki-ohashi-36536.ki2",
@@ -130,8 +130,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36536.KI2",
-   "bytes": 1357,
-   "sha256": "71d6c94f1d1a2e61e2668f5025d3fd098902fe5b8f43cbbb8ab3f7d89bd540b9"
+   "bytes": 1816,
+   "sha256": "ea407ea89aadf6f7b7ed12b091f7fe64d5478071f5fbc66635508eb9bfcb7a27"
   },
   {
    "file": "1650-00-00-higaki-ohashi-36537.ki2",
@@ -142,8 +142,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36537.KI2",
-   "bytes": 1668,
-   "sha256": "bf3d9764daf619c7790e7c90d22ccf57cfc6333f89a9dead2b0e2bd71ccd89cc"
+   "bytes": 2231,
+   "sha256": "ab6e8214deee29a96763c8ddf6ed5a677fc27a7619356fb8dec33abd20f0346c"
   },
   {
    "file": "1650-00-00-hironiwa-izumiya-36538.ki2",
@@ -154,8 +154,8 @@
    "gote_surname_romaji": "izumiya",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36538.KI2",
-   "bytes": 1382,
-   "sha256": "94512cb435579f63659d2b75586c8e31c92d3b61d9e13644fde90fc9fbf61a20"
+   "bytes": 1847,
+   "sha256": "68bbdd9b83452452fe6e0f6121b55c2fab49845b15e98173c355c37c8258fd44"
   },
   {
    "file": "1650-00-00-izumiya-hironiwa.ki2",
@@ -166,8 +166,8 @@
    "gote_surname_romaji": "hironiwa",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36539.KI2",
-   "bytes": 1744,
-   "sha256": "25eb3b41c79302426982391c7a7ad9ec0f53bbeae3e1dd5a3d78ec0b69423d84"
+   "bytes": 2331,
+   "sha256": "70e1c83bc77e1d0a61e6835a378497fe6cf9215e0ace84cbafa978dc1a9953f7"
   },
   {
    "file": "1650-00-00-hironiwa-izumiya-36540.ki2",
@@ -178,8 +178,8 @@
    "gote_surname_romaji": "izumiya",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36540.KI2",
-   "bytes": 1464,
-   "sha256": "82407a8ff4ab449d2f7c076c41369481e60787a8ef85576b5c6e400123580db6"
+   "bytes": 1958,
+   "sha256": "0633bed91db2a49230a301fe6f34ce304582f348e5ca5cdece3b927f04b32bd7"
   },
   {
    "file": "1650-00-00-kagiya-ohashi-36541.ki2",
@@ -190,8 +190,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36541.KI2",
-   "bytes": 1645,
-   "sha256": "fe0dbc77f9e3d7fb0d2ea9b7f51975e24f0f9b7b52a1d9470a83dfb2e1abe535"
+   "bytes": 2206,
+   "sha256": "b91f40abaeba8c47135cee88d5cb2bebf65be4cdde66ba3b1523a58691bd010e"
   },
   {
    "file": "1650-00-00-kagiya-ohashi-36542.ki2",
@@ -202,8 +202,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36542.KI2",
-   "bytes": 1205,
-   "sha256": "e88d78c9bb4b041b1fb248aaabc765d5c511d92d7068a161ea52121e866b9d77"
+   "bytes": 1612,
+   "sha256": "d734245da24777b05080540e44e30fa9b84856a7212f53c497e192d23cb0cb41"
   },
   {
    "file": "1650-00-00-kagiya-ohashi-36543.ki2",
@@ -214,8 +214,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36543.KI2",
-   "bytes": 1690,
-   "sha256": "8dbb10fbbfb17392e8eccbd5317fbe87eb92baf0c543d89ac691c286b756b165"
+   "bytes": 2265,
+   "sha256": "0ea92b9eeaef2d85aa37cc97b842061532c309d52ca526bd066b54234ebf4bed"
   },
   {
    "file": "1650-00-00-izumiya-higaki-36544.ki2",
@@ -226,8 +226,8 @@
    "gote_surname_romaji": "higaki",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36544.KI2",
-   "bytes": 1490,
-   "sha256": "22c839f542f66669daef94f2895cca40bfd223c0cf08a534ac2f4544843a3ce2"
+   "bytes": 1992,
+   "sha256": "0cfb91f40614b8b182a25167cd92b6e2dc39dbfa52076b0b8fdca0e77275a70e"
   },
   {
    "file": "1650-00-00-izumiya-higaki-36545.ki2",
@@ -238,8 +238,8 @@
    "gote_surname_romaji": "higaki",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36545.KI2",
-   "bytes": 1464,
-   "sha256": "cdb3a440d588ff001ae5956caf928951dfe1fb98b27d344f5fe6a4d86bf2e69b"
+   "bytes": 1958,
+   "sha256": "d77e7ce7bb64d36738dad8623a7d410bfefdf17627fde22d9647d29b4972880d"
   },
   {
    "file": "1651-00-00-ishida-higaki.ki2",
@@ -250,8 +250,8 @@
    "gote_surname_romaji": "higaki",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27495.KI2",
-   "bytes": 634,
-   "sha256": "2e0fd5dbe2e0a0e9f0c6d15c4e7c743dfd50835fe29dfb39296e10aedd1d0052"
+   "bytes": 851,
+   "sha256": "c7433db6ce02f3584f8d2aa62359574649ae17ed8ee49359b23b838f5a91509d"
   },
   {
    "file": "1651-00-00-higaki-ito-36547.ki2",
@@ -262,8 +262,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36547.KI2",
-   "bytes": 1518,
-   "sha256": "982bb477061b97ae78680bed470fa506974ecece71b697921314332d49b8e119"
+   "bytes": 2028,
+   "sha256": "bdde95174d871a75fbc577d1b787bf374624567b93cba64c3d961f9be38703df"
   },
   {
    "file": "1651-00-00-higaki-ito-36548.ki2",
@@ -274,8 +274,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36548.KI2",
-   "bytes": 1428,
-   "sha256": "9ef8fe76ea7abee3ac86e2e056a462fdcc8ceb32c59706ec48dd8887a488f63b"
+   "bytes": 1906,
+   "sha256": "1be0b2b17a344600b33fa6d72e5c3e735716febf659101bf388d583a89e0156c"
   },
   {
    "file": "1651-00-00-higaki-ohashi-36549.ki2",
@@ -286,8 +286,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36549.KI2",
-   "bytes": 2272,
-   "sha256": "263e6aa130ddf67c873644e5ce7ac0f546cae7629895d0feb755b3a3b3437d1c"
+   "bytes": 3044,
+   "sha256": "e7b6eecf1fcddf1cd82b2985ae30332a44fdfa4248cf61c5ec9118c701cc1aa6"
   },
   {
    "file": "1651-00-00-higaki-ito-36550.ki2",
@@ -298,8 +298,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36550.KI2",
-   "bytes": 1732,
-   "sha256": "6bc8439c12000c36e1e3cbe9ec58956c9f772dfbe9b333ef88a7907727400d5f"
+   "bytes": 2316,
+   "sha256": "9199d22b0d3d49d7a1157ea1601fae3b4af80776bb8d2977177019557f2b47a5"
   },
   {
    "file": "1651-00-00-higaki-ohashi-36551.ki2",
@@ -310,8 +310,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36551.KI2",
-   "bytes": 1816,
-   "sha256": "3d3e06da838b8fc198f13152bd1917509690aaf775136de22c1fec7521054b21"
+   "bytes": 2431,
+   "sha256": "41b6c3a35ec4928472c06fad0c4dd93b9c7044658f53a79afb19be1d64ba2281"
   },
   {
    "file": "1651-00-00-higaki-ohashi-36552.ki2",
@@ -322,8 +322,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36552.KI2",
-   "bytes": 2080,
-   "sha256": "c5a206ca06ac7244cc6564d260655e7dd8c23c5c8dd59396070a10a115741431"
+   "bytes": 2782,
+   "sha256": "073834a27a08e1adfdfcd6ca5d0674954c9b1aaa3c979f57fd538ff1eb4a4ed1"
   },
   {
    "file": "1651-01-26-higaki-ohashi.ki2",
@@ -334,8 +334,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36546.KI2",
-   "bytes": 1750,
-   "sha256": "d4546843cda0335c4bb07be7009c5ed3dc70e17fd1d7147a67825ca57ade8c76"
+   "bytes": 2343,
+   "sha256": "c7227c844f552b6b5fbfb25a8e6c412613142f5ef4e076b02173133711a287aa"
   },
   {
    "file": "1651-02-01-higaki-ito.ki2",
@@ -346,8 +346,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27466.KI2",
-   "bytes": 1656,
-   "sha256": "01fec9f80d1abd14fe826dfa78b7fb111f84ced56b1932369edd21a248dfedf7"
+   "bytes": 2210,
+   "sha256": "8ba877a7c5dfdf440aba12ce3486c1e29c769d886712684837ad0ee703097473"
   },
   {
    "file": "1652-00-00-higaki-ito-27467.ki2",
@@ -358,8 +358,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27467.KI2",
-   "bytes": 1281,
-   "sha256": "b78b21aa4cb5f3c23ca470931bcbc2c966dc48d92a6becbbf7a4d8112551b685"
+   "bytes": 1712,
+   "sha256": "ecd0edbf72c89bed654845bacf7b69d99c19057d1c2b15e4289627a566952796"
   },
   {
    "file": "1652-00-00-higaki-ohashi.ki2",
@@ -370,8 +370,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36553.KI2",
-   "bytes": 1622,
-   "sha256": "07f057888c4f6eb44ab2ef8fad38e98c7a4fa4e7fbc4c5ecc8ddb23ef777b651"
+   "bytes": 2166,
+   "sha256": "e45feae52e9db9e1ca19c531c6cb6e5aee634acf7ae5dbcceb4e44f18718b7b4"
   },
   {
    "file": "1652-00-00-higaki-ito-36554.ki2",
@@ -382,8 +382,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/30000/36554.KI2",
-   "bytes": 1592,
-   "sha256": "b944c1b6c349e77cf5a9cecb2ef9a70016d7e58607facca5a9016912292aac99"
+   "bytes": 2128,
+   "sha256": "80549593a372d4a16c7581f52c0fc32d0f1681ea48992c373b6a49294526c9b2"
   },
   {
    "file": "1652-08-05-higaki-ito.ki2",
@@ -394,8 +394,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/26765.KI2",
-   "bytes": 1428,
-   "sha256": "8a140fbf9a2a5c7edb5481905fec0dcab31f0ef81c89c3c41bdaa8fb50784f6c"
+   "bytes": 1909,
+   "sha256": "55f0faba12cd30e061a1d76787cc7ff08de8c74831c6250d2bbf044d3518931d"
   },
   {
    "file": "1652-08-08-higaki-ito.ki2",
@@ -406,8 +406,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/26766.KI2",
-   "bytes": 2210,
-   "sha256": "68c0b6871500ece1980d99c5eb97a7b3b20e18970506bb0ad8d3d691fffe83ee"
+   "bytes": 2967,
+   "sha256": "71e11159c10c29d7222d3e7c45653a6e71dee64865e1f5f0ca36cda031df00aa"
   },
   {
    "file": "1663-00-00-hironiwa-ito.ki2",
@@ -418,8 +418,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27468.KI2",
-   "bytes": 2320,
-   "sha256": "0ebd2c8f8eff7bdce63021984ed0d5a937773955ec571c6d694f307a8420541d"
+   "bytes": 3100,
+   "sha256": "94857b6102cc532bb5ab6ad095d7db33b9bee1062f25338f06a2c5417b428eec"
   },
   {
    "file": "1667-02-08-yamazaki-ohashi.ki2",
@@ -430,8 +430,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27470.KI2",
-   "bytes": 1638,
-   "sha256": "7b68166da0a9acb0b4b8d371d2106a6a9fda1f8c844f3cc39b4ff3f5622bd34b"
+   "bytes": 2193,
+   "sha256": "4143fc10f36446e711efb4e55528c0a1cc3f623f08b96a97da7f1fc6bc803e77"
   },
   {
    "file": "1667-10-10-yamazaki-ohashi.ki2",
@@ -442,8 +442,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27471.KI2",
-   "bytes": 1181,
-   "sha256": "6245f28b1e1c434b2df5f3517f145f0fdde14884e8b0a861ca5d08db78dc5359"
+   "bytes": 1580,
+   "sha256": "c9595ea26c66aabc5ac611bdea6fda1681f4a5d6a5d4f723c4f1eb5188c43350"
   },
   {
    "file": "1667-12-12-ashuito-ohashi.ki2",
@@ -454,8 +454,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27472.KI2",
-   "bytes": 1447,
-   "sha256": "4a8ff4bf3e6be25c71f7ddbcd5c9050b3862b99760f4459b1b6948a68b13bb5e"
+   "bytes": 1940,
+   "sha256": "c15758d959199a4ba9f699cedb4484955564e3f2a04ddc007a23f59223972646"
   },
   {
    "file": "1668-00-00-yamazaki-ohashi-27473.ki2",
@@ -466,8 +466,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27473.KI2",
-   "bytes": 2048,
-   "sha256": "78f34f5bc0f3fe44424fbcfa46091f5b4ea361523797ba1502eb5b964b57c69d"
+   "bytes": 2746,
+   "sha256": "dce2616875dc39246a8ad623517ff122026dd83929f4579d24ea90a000a7154d"
   },
   {
    "file": "1668-00-00-yamazaki-ohashi-27474.ki2",
@@ -478,8 +478,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27474.KI2",
-   "bytes": 1498,
-   "sha256": "b895f5ad87f62b329dcd1b39708219a6b57932ab57607ddcf369640c85a9baf0"
+   "bytes": 2008,
+   "sha256": "5c3e090d410c7a33a8b4be1bc6f17466074ef1c23ca8efb1f4f247acbb0c3e10"
   },
   {
    "file": "1668-00-00-yamazaki-ohashi-27478.ki2",
@@ -490,8 +490,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27478.KI2",
-   "bytes": 1439,
-   "sha256": "c65fcaf00b33a9739ccc2c30a07ada0766aa22884dbdad911561d4559f087004"
+   "bytes": 1930,
+   "sha256": "0fed355fde1cec94c74084afd1dbb051176735c0b264ab1e54f2751d294fd9df"
   },
   {
    "file": "1681-00-00-ito-ohashi.ki2",
@@ -502,8 +502,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27475.KI2",
-   "bytes": 1559,
-   "sha256": "fc9d373a7af6551ae5a479595fa7b920adcc1e65485e4ebdaa3565188f5070b3"
+   "bytes": 2087,
+   "sha256": "2dc7e7824ef343733ca888faf783b2506e1a3e5b0e647ac681b6a15f54b91a07"
   },
   {
    "file": "1684-00-00-ito-ohashi.ki2",
@@ -514,8 +514,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27476.KI2",
-   "bytes": 1249,
-   "sha256": "4eca521b3053e74db4e6dfad92c54cf8ba093a2f75659cb0bc3938e03936ec92"
+   "bytes": 1675,
+   "sha256": "d313be0bd7671db0a33107f0fb70a3414441444f884405071147c2557b930309"
   },
   {
    "file": "1689-10-05-ito-ohashi.ki2",
@@ -526,8 +526,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27635.KI2",
-   "bytes": 1749,
-   "sha256": "e6b62f0869b9304d138e408a57a499743d71a97fb4d9901dc4a459f928657640"
+   "bytes": 2364,
+   "sha256": "0419817824d98655391dea638435d84ecc1cf3e5ec0e282fa1ef6842fa5be36e"
   },
   {
    "file": "1690-12-18-ohashi-ito.ki2",
@@ -538,8 +538,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27543.KI2",
-   "bytes": 1225,
-   "sha256": "7293938bd674cc01c908456f240a0dfd5c20c0f0216c478ed34694b2a271b347"
+   "bytes": 1644,
+   "sha256": "cac3950cf46706038e51674ec50c866bd2476b994b4193413077e808e91b746e"
   },
   {
    "file": "1691-12-23-ito-ohashi.ki2",
@@ -550,8 +550,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27544.KI2",
-   "bytes": 1812,
-   "sha256": "3cd743602379b67d3e7a55fcdb768d400ccad03a36a022cbc08eecd9ba89b7ec"
+   "bytes": 2425,
+   "sha256": "09685b369c0d6f57409e76b7e8ee9fd31733a81454b6bf5e7c62536a458fb02a"
   },
   {
    "file": "1692-12-07-ohashi-ito.ki2",
@@ -562,8 +562,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27545.KI2",
-   "bytes": 1376,
-   "sha256": "e3706b8bac581ae7a51d6609dda8359b4198944071f62746d8e99f76a2773901"
+   "bytes": 1858,
+   "sha256": "6a9d0d9c581ff39f5989847b8e98e772cae094b9c054453d385520b7d847f5b0"
   },
   {
    "file": "1693-11-26-ohashi-ito.ki2",
@@ -574,8 +574,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27555.KI2",
-   "bytes": 1890,
-   "sha256": "fff842b07f0f938eccabe3cf3e5fe448af62ecd5d233d697d198749b3684d53b"
+   "bytes": 2529,
+   "sha256": "ad07a0686f3c5aa3e672756f66eeece6f702f96647240ce36c21b7bfcf06fe97"
   },
   {
    "file": "1695-11-23-ohashi-ito.ki2",
@@ -586,8 +586,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/10000/15550.KI2",
-   "bytes": 1211,
-   "sha256": "4105ca95b0adef127ab4202e14721c1da60ebdb9e3455d9ae0342eca7e8afd49"
+   "bytes": 1619,
+   "sha256": "a9dad8726dfdcac1b1dd20315c1a2c99e65821b88b582030080d732b3aabd92b"
   },
   {
    "file": "1696-00-00-mori-ohashi.ki2",
@@ -598,8 +598,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27640.KI2",
-   "bytes": 1425,
-   "sha256": "45c049a9dcf214cc473980a7adac0a0c9f074b981dab8f1084d1920716b2546a"
+   "bytes": 1907,
+   "sha256": "9ae78507e752e4f94fb4850d0383acdc9e2494058c088fb346bcc43c18277117"
   },
   {
    "file": "1696-11-24-ohashi-ito.ki2",
@@ -610,8 +610,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27554.KI2",
-   "bytes": 1712,
-   "sha256": "cbde118741dc0f58e801b9a6e67c59d2cf62122d5ce2fc0f18f177d402dc5aa1"
+   "bytes": 2290,
+   "sha256": "9be587ad3119eec140754b97dc8345ef98a5a53b9fcc26c3b4ce39784267f853"
   },
   {
    "file": "1697-11-23-ohashi-ohashi.ki2",
@@ -622,8 +622,8 @@
    "gote_surname_romaji": "ohashi",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27469.KI2",
-   "bytes": 1418,
-   "sha256": "b9771608ee0205d842279d0d5a478638ada87a74df7fc406a1069017cff49d81"
+   "bytes": 1905,
+   "sha256": "2f0c31c907ac9af33f3325e1a0e272496cfbf97ed212d803389d635b212ebad3"
   },
   {
    "file": "1698-11-20-ohashi-ito.ki2",
@@ -634,8 +634,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27556.KI2",
-   "bytes": 1440,
-   "sha256": "1ece11e716030d5735f7a2b39b0bd10f7947fda0e93d6c69abc572bd0e432d84"
+   "bytes": 1927,
+   "sha256": "115240dce4dafb8afe7f7cd27db94ab161516a32224cff07e7717d2453de6894"
   },
   {
    "file": "1699-00-00-ohashi-ito-27557.ki2",
@@ -646,8 +646,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27557.KI2",
-   "bytes": 1367,
-   "sha256": "e995bfb892465d5167e6c95663defa4aad82b2b0466e670be640a28d7bf46b64"
+   "bytes": 1829,
+   "sha256": "4e216ea898b03b6d86f61b6aaa4c40f4c0dbdca588fb955bba5d392089f056ef"
   },
   {
    "file": "1699-00-00-ohashi-ito-27558.ki2",
@@ -658,8 +658,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27558.KI2",
-   "bytes": 1406,
-   "sha256": "1dcaa6f0d5f4b8315aa35c55cb40ba7b2920f39f09ecc2ab0c68489cfe966b17"
+   "bytes": 1890,
+   "sha256": "dba4d0cb61defced7344707d21a6bf50d5c05c22b4df3d7c68aaa9f786af3587"
   },
   {
    "file": "1699-05-01-ashuito-yoto.ki2",
@@ -670,8 +670,8 @@
    "gote_surname_romaji": "yoto",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27633.KI2",
-   "bytes": 1516,
-   "sha256": "440e87b384ebde374209e9f0a1f11e9c3afc8d24f549bd91cffe5f7003be6738"
+   "bytes": 2031,
+   "sha256": "bcfb766596a31425a13f5b62087d75d149a4b7412fdd5722364a9d5ea3b9aaa1"
   },
   {
    "file": "1699-11-20-ohashi-ito.ki2",
@@ -682,8 +682,8 @@
    "gote_surname_romaji": "ito",
    "surname_romaji_estimated": true,
    "archive_member": "2chkifu/20000/27546.KI2",
-   "bytes": 889,
-   "sha256": "b7f02328cd969f7b5d55c6a5cd4861a650f9db2e0d41e2f882bd51ee6b5c7962"
+   "bytes": 1189,
+   "sha256": "c9cbf4ce6bcd65bcb84a495fe930603c3d92419e39f96f390130061a8a402b73"
   }
  ]
 }

@@ -339,6 +339,22 @@ def parse_kifu(text, source="<kifu>", seen_games=None):
     return len(moves)
 
 
+def _read_ki2_record(path, data=None):
+    # Stored records are UTF-8 with LF endings; Shift_JIS bytes and
+    # CRLF endings from the source archive are rejected, not repaired
+    if data is None:
+        data = path.read_bytes()
+    if b"\r" in data:
+        raise KifuError(
+            "KI2 record contains CR; stored records use LF endings",
+            path)
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise KifuError(
+            f"KI2 record is not valid UTF-8: {error}", path) from error
+
+
 def _read_utf8(path):
     # Strict UTF-8, reported as a validation error rather than a crash
     try:
@@ -1175,7 +1191,7 @@ def build_ki2_audit(root, directory="ki2"):
     for period, _, index in _period_indexes(collection_dir):
         for entry in index["games"]:
             path = collection_dir / period / entry["file"]
-            text = path.read_bytes().decode("cp932")
+            text = _read_ki2_record(path)
             anomalies = []
             parse_ki2_moves(text, path, anomalies)
             _audit_record(
@@ -1343,7 +1359,7 @@ def validate_collection(root, collection):
     for name in sorted(expected - on_disk):
         raise KifuError(f"index lists missing file {name!r}", directory)
 
-    # Every record: exact bytes, Shift_JIS text, header date as indexed,
+    # Every record: exact bytes, UTF-8/LF text, header date as indexed,
     # move notation valid; known source anomalies go to the audit
     audit = _new_audit(collection["directory"])
     collection_moves = 0
@@ -1356,12 +1372,7 @@ def validate_collection(root, collection):
                 f"file has {len(data)}", path)
         if hashlib.sha256(data).hexdigest() != entry["sha256"]:
             raise KifuError("sha256 mismatch with index", path)
-        try:
-            text = data.decode("cp932")
-        except UnicodeDecodeError as error:
-            raise KifuError(
-                f"KI2 record is not valid Shift_JIS: {error}",
-                path) from error
+        text = _read_ki2_record(path, data)
         if parse_ki2_header_date(text, path) != entry["date"]:
             raise KifuError(
                 f"header date does not match index date "

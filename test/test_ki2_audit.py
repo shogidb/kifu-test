@@ -27,8 +27,8 @@ def ki2_record(date, moves="▲７六歩 △３四歩", ending="まで2手で先
     if header is None:
         header = ["先手：甲", "後手：乙"]
     lines = [f"開始日時：{date}", *header, "", moves, ending]
-    text = "\r\n".join(lines) + "\r\n"
-    return (text + trailer).encode("cp932")
+    text = "\n".join(lines) + "\n"
+    return (text + trailer).encode("utf-8")
 
 
 class AuditFixtureTest(unittest.TestCase):
@@ -111,7 +111,7 @@ class AuditFixtureTest(unittest.TestCase):
             ("1900/1926-12-24-kou-otsu-1.ki2", "1926-12-24",
              ki2_record("1926/12/24", ending="まで3手で先手の勝ち")),
             ("1900/1926-12-24-kou-otsu-2.ki2", "1926-12-24",
-             ki2_record("1926/12/24", trailer="銀\r\n")),
+             ki2_record("1926/12/24", trailer="銀\n")),
         ])
         audit = audit_ki2.build_audit(root)
         self.assertEqual(audit["ending_move_count_mismatch"], [{
