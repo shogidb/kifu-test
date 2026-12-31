@@ -766,7 +766,7 @@ def parse_ki2_moves(text, source="<ki2>", anomalies=None):
     return moves
 
 
-AUDIT_FORMAT = "kifu-test-ki2-audit/3"
+AUDIT_FORMAT = "kifu-test-ki2-audit/4"
 # Japan adopted the Gregorian calendar from 1873; earlier header dates
 # are lunisolar dates taken as given, counted here but not converted
 GREGORIAN_ADOPTION_YEAR = 1873
@@ -774,6 +774,15 @@ GREGORIAN_ADOPTION_YEAR = 1873
 # kept exactly as written; the vocabulary itself is not defined here,
 # the audit only measures which field names and values occur
 KI2_HEADER_FIELD_RE = re.compile(r"^([^：:\s][^：:]{0,19})[：:](.*)$")
+# Field-like comment line: stricter than a header field, because free
+# commentary reaches a colon mid-sentence (a URL, say). A prefix with
+# whitespace or sentence punctuation is a sentence fragment, not a
+# field name, so such a comment is measured as free text. A narrative
+# prefix without either still counts as field-like: no mechanical
+# rule separates it from a rare genuine field, and the prefix list
+# shows its occurrence count, so the reader can see it is a singleton
+KI2_COMMENT_FIELD_RE = re.compile(
+    r"^([^：:\s。、][^：:\s。、]{0,19})[：:](.*)$")
 # Player roles as written in the header; no normalisation is applied
 KI2_PLAYER_ROLES = ("先手", "後手", "下手", "上手")
 # Hereditary generation prefix, for candidate listing only: names that
@@ -885,6 +894,7 @@ def _new_audit(directory):
         "ending_move_count_mismatch": [],
         "trailing_content_after_ending": [],
         "header_anomalies": [],
+        "empty_comment_field_values": [],
         "_full_date": 0,
         "_pre_1873": 0,
         "_header_fields": {},
@@ -993,17 +1003,20 @@ def _audit_record(audit, entry, text, anomalies):
             "file": entry["file"], "kind": "starting_position_diagram",
             "lines": non_field,
         })
-    _audit_comments(audit, text)
+    _audit_comments(audit, entry["file"], text)
 
 
-def _audit_comments(audit, text):
+def _audit_comments(audit, file_name, text):
     # Comment line vocabulary as written, measured not defined: every
     # line starting with *, by position (header, move section, after
     # the ending) and by mechanical shape. A field-like comment splits
     # at its first colon like a header field and its prefix is counted
     # with distinct and empty values; a versus line names both
     # players; anything else is free text. Distinct texts are counted,
-    # never listed, so the audit stays bounded by vocabulary shape
+    # never listed, so the audit stays bounded by vocabulary shape.
+    # Empty field-like values are the one per-record enumeration, like
+    # empty header fields: which records lack the value is the audit
+    # question, and the list is bounded by the empty count itself
     comments = audit["_comments"]
     started = ended = False
     record_shapes = set()
@@ -1025,7 +1038,7 @@ def _audit_comments(audit, text):
                     else "move_section" if started else "header")
         comments["positions"][position] = (
             comments["positions"].get(position, 0) + 1)
-        match = KI2_HEADER_FIELD_RE.match(content)
+        match = KI2_COMMENT_FIELD_RE.match(content)
         if match:
             shape = "field_like"
             prefix, value = match.group(1), match.group(2)
@@ -1040,6 +1053,9 @@ def _audit_comments(audit, text):
             stats["values"].add(value)
             if value == "":
                 stats["empty_values"] += 1
+                audit["empty_comment_field_values"].append({
+                    "file": file_name, "prefix": prefix,
+                })
         elif "vs" in content:
             shape = "versus"
         else:
@@ -1158,6 +1174,8 @@ def _finish_audit(audit):
         "distinct_comment_lines": audit["comment_lines"]["distinct"],
         "distinct_comment_prefixes": len(
             audit["comment_lines"]["prefixes"]),
+        "empty_comment_field_values": len(
+            audit["empty_comment_field_values"]),
     }
     return audit
 

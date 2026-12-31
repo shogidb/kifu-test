@@ -24,13 +24,6 @@
         "prefix": "変化"
       },
       {
-        "distinct_values": 1,
-        "empty_values": 0,
-        "games": 1,
-        "occurrences": 1,
-        "prefix": "安永七年（1778）、上手"
-      },
-      {
         "distinct_values": 12,
         "empty_values": 0,
         "games": 53,
@@ -71,39 +64,18 @@
         "games": 4,
         "occurrences": 4,
         "prefix": "表題"
-      },
-      {
-        "distinct_values": 1,
-        "empty_values": 0,
-        "games": 1,
-        "occurrences": 1,
-        "prefix": "詳しくは将棋FILE http"
-      },
-      {
-        "distinct_values": 1,
-        "empty_values": 0,
-        "games": 1,
-        "occurrences": 1,
-        "prefix": "重い手。本局の敗因。変化"
-      },
-      {
-        "distinct_values": 1,
-        "empty_values": 0,
-        "games": 1,
-        "occurrences": 1,
-        "prefix": "駒師として名を成す。参照 http"
       }
     ],
     "shapes": {
       "field_like": {
-        "distinct": 2684,
+        "distinct": 2680,
         "games": 3301,
-        "occurrences": 4546
+        "occurrences": 4542
       },
       "free_text": {
-        "distinct": 2056,
+        "distinct": 2060,
         "games": 1741,
-        "occurrences": 2515
+        "occurrences": 2519
       },
       "versus": {
         "distinct": 1975,
@@ -115,10 +87,11 @@
   "counts": {
     "comment_line_occurrences": 10393,
     "distinct_comment_lines": 6715,
-    "distinct_comment_prefixes": 12,
+    "distinct_comment_prefixes": 8,
     "distinct_header_fields": 16,
     "distinct_player_names": 534,
     "duplicate_fields": 1,
+    "empty_comment_field_values": 210,
     "empty_field_values": 18,
     "ending_move_count_mismatch": 1,
     "full_date": 2928,
@@ -133,6 +106,848 @@
     "unknown_day": 214,
     "unknown_month": 170
   },
+  "empty_comment_field_values": [
+    {
+      "file": "1600/1618-01-20-ohashi-honinbo.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1600/1635-09-00-ito-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1600/1641-00-00-hagino-ito-27634.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1650/1652-00-00-higaki-ito-27467.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1650/1667-02-08-yamazaki-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1650/1667-10-10-yamazaki-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1650/1668-00-00-yamazaki-ohashi-27474.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1650/1668-00-00-yamazaki-ohashi-27478.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1650/1681-00-00-ito-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1650/1684-00-00-ito-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1650/1689-10-05-ito-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1650/1696-00-00-mori-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1700-00-00-ida-hara.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1700-00-00-matsuoka-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1700-10-10-matsuoka-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1702-05-22-mori-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1704-09-06-mori-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1708-11-13-soeda-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1709-06-29-matsuda-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1709-08-26-ariura-soeda.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1711-08-18-hara-okuda.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1716-08-11-namura-ito.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1716-11-17-namura-soeda.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1718-10-23-matsuoka-iwamura.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1730-11-19-yamazaki-mori.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1732-11-18-chikuzen-fukushima.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1733-02-10-hiraiwa-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1735-04-17-namura-ariura.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1739-07-23-ito-igarashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1700/1746-08-21-fujita-ito.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1750/1750-00-00-otaki-ito.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1750/1750-00-00-katsuta-ito.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1750/1750-00-00-sasaki-ito.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1750/1783-06-07-takeuchi-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1822-10-13-amano-kato.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1824-00-00-amano-ito.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1830-10-03-amano-kawashima.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1830-10-21-amano-ishimoto.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1830-11-16-amano-nakano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1830-11-18-amano-yoshida.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1830-11-20-amano-wada.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1831-01-21-amano-yoshida.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1831-03-05-amano-yoshida.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1831-03-07-amano-hagita.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1831-04-24-amano-nakabayashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1831-04-27-amano-yoshida.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1831-05-06-amano-nakano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1831-05-19-amano-takayama.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1831-05-25-amano-nakabayashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1831-05-29-amano-kawashima.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1831-06-03-amano-kawashima.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1831-06-14-amano-kawashima.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1831-07-25-amano-yoshida-10320.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1831-07-25-amano-yoshida-34912.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1831-08-02-amano-yoshida.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1831-10-11-yoshida-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1832-05-00-takahashi-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1832-08-00-kawazoe-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1832-08-00-saito-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1832-11-19-amano-kawashima.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1832-12-09-amano-kawashima.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1833-04-09-amano-katsura.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1833-04-09-katsura-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1836-02-00-ikushima-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1836-09-16-takagi-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1836-11-19-sasaki-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1836-11-25-sasaki-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1836-11-26-kagawa-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1837-03-10-ogita-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1837-11-11-tanaka-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1837-11-23-ito-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1837-12-30-sasaki-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1838-04-21-ikeda-ito.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1839-00-00-ito-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1839-01-01-takada-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1839-03-26-ohashi-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1840-02-00-ikoma-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1840-08-00-yoshida-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1840-08-00-yamagataya-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1843-06-25-tanaka-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1844-00-00-saito-amano-10462.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1844-01-22-inayama-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1844-05-01-kato-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1844-06-00-wada-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1844-09-15-tanaka-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1844-09-22-tanaka-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1845-01-20-tanaka-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1845-06-06-amano-wada.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1846-06-05-ito-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1846-12-00-hirai-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1846-12-04-hirai-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1847-00-00-tsuzuki-amano-33754.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1847-00-00-nakagawa-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1847-00-00-takeuchi-amano-33779.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1847-00-00-takeuchi-amano-33780.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1847-00-00-tsuzuki-amano-33786.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1847-00-00-higuchi-amano-33787.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1847-00-00-higuchi-amano-33788.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1847-10-00-hattori-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1847-10-00-tanaka-amano-33789.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1800/1847-10-00-tanaka-amano-33790.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1851-04-20-ono-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1852-00-00-hirai-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1852-03-28-tokari-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1852-07-04-ichikawa-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1852-08-05-kawazoe-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1853-01-27-yanagihara-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1853-03-05-ichikawa-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1853-05-14-ohashi-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1854-04-16-kojima-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1854-07-13-nagasaka-amano-33775.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1854-07-13-nagasaka-amano-33783.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1854-07-24-nagasaka-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1854-08-06-nagasaka-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1855-08-00-hagino-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1857-06-16-yoshizawa-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1857-08-00-nagasaka-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1857-08-06-nagasaka-amano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1858-04-22-fukai-oya.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1861-07-15-shibuya-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1861-07-16-shibuya-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1866-09-09-hamana-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1867-01-07-urata-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1867-10-23-matsumoto-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1869-04-18-hamana-oya-33499.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1869-04-18-hamana-oya-33500.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1869-04-25-hirasawa-oya-33506.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1869-04-25-hirasawa-oya-33537.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1869-07-00-nishikawa-oya.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1871-03-22-urata-oya.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1871-07-15-tokari-oya.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1871-11-28-komatsu-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1871-11-29-nakahara-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1873-02-02-ito-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1873-04-02-seki-ono-27431.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1873-04-02-seki-ono-33813.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1873-05-10-seki-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1873-05-10-oya-ohashi.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1875-03-20-nakahara-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1875-05-24-nakahara-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1876-09-24-saito-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1877-09-15-hamana-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1879-10-13-ono-ito.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1880-08-19-taga-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1881-07-03-sakuma-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1881-08-04-matsusaka-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1882-08-26-matsusaka-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1883-09-07-seki-oya.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1883-10-02-seki-oya.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1884-02-29-seki-oya.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1884-03-09-seki-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1884-04-10-seki-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1884-04-24-maruyama-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1884-05-04-seki-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1884-05-27-seki-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1884-06-14-maruyama-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1885-02-09-seki-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1889-04-17-kisawa-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1889-12-10-sakakibara-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1891-02-20-seki-oya.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1891-04-19-sakakibara-oya.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1891-05-17-seki-oya.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1891-06-21-kisawa-oya.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1891-10-18-kosuge-oya.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1850/1891-11-15-kosuge-oya.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1900/1908-06-13-toyoshima-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1900/1908-07-15-mino-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1900/1908-08-23-kawai-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1900/1909-03-22-tanigashira-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1900/1909-04-07-sakata-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1900/1909-04-11-kimi-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1900/1909-04-18-katsura-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1900/1909-04-19-katsura-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1900/1909-04-25-tanaka-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1900/1909-05-02-yano-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1900/1909-05-10-yamauchi-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1900/1909-07-16-tanaka-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1910-09-26-okuno-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1910-10-01-doi-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1911-00-00-kimi-katsura.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1913-01-25-osaki-murakami.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1915-09-11-horikawa-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1916-00-00-miyamatsu-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1916-00-00-sasaki-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1916-00-00-ishihara-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1916-02-06-okamura-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1916-03-06-hanasaki-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1916-05-07-terada-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1916-05-10-seki-inoe.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1916-08-00-tahara-sakata.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1916-11-00-osaki-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1917-02-04-kaneyasu-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1917-02-15-yanagisawa-sakata.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1917-07-15-shimada-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1917-09-18-kato-sakata.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1917-12-01-kaneyasu-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1917-12-07-matsumoto-ono.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1918-08-28-hanada-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1919-04-06-morogi-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1919-07-08-hanada-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1910/1919-10-18-hanada-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1920/1921-00-00-fujinai-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1920/1921-02-20-morogi-yano.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1920/1923-00-00-hagiwara-sakata.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1920/1923-00-00-kimi-hanada.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1920/1924-00-00-morogi-osaki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1920/1925-05-06-ishikawa-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1920/1926-03-07-saito-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1920/1926-10-20-murakami-seki.ki2",
+      "prefix": "棋戦詳細"
+    },
+    {
+      "file": "1920/1926-11-00-hanada-kimura.ki2",
+      "prefix": "棋戦詳細"
+    }
+  ],
   "ending_move_count_mismatch": [
     {
       "ending_moves": 86,
@@ -140,7 +955,7 @@
       "moves": 89
     }
   ],
-  "format": "kifu-test-ki2-audit/3",
+  "format": "kifu-test-ki2-audit/4",
   "games": 3312,
   "header_anomalies": [
     {

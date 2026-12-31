@@ -94,6 +94,7 @@ class AuditFixtureTest(unittest.TestCase):
             "games_with_comment_lines": 0,
             "distinct_comment_lines": 0,
             "distinct_comment_prefixes": 0,
+            "empty_comment_field_values": 0,
         })
         self.assertEqual(audit["unknown_month"], [
             {"file": "1600/1607-00-00-kou-otsu.ki2", "date": "1607-00-00"}])
@@ -254,6 +255,39 @@ class AuditFixtureTest(unittest.TestCase):
         self.assertEqual(audit["counts"]["starting_position_diagrams"], 1)
         self.assertEqual(audit["counts"]["comment_line_occurrences"], 4)
         self.assertEqual(audit["counts"]["distinct_comment_prefixes"], 1)
+        # The empty 棋戦詳細 value is enumerated per record, like an
+        # empty header field; the filled one is not
+        self.assertEqual(audit["empty_comment_field_values"], [
+            {"file": "1900/1926-01-01-kou-otsu.ki2",
+             "prefix": "棋戦詳細"}])
+        self.assertEqual(
+            audit["counts"]["empty_comment_field_values"], 1)
+
+    def test_comment_sentence_colon_is_free_text_not_field(self):
+        # A colon reached mid-sentence (URL, sentence punctuation, or
+        # whitespace before it) does not make a field-like comment;
+        # a narrative prefix with none of those still counts, pinned
+        # here because no mechanical rule separates it from a rare
+        # genuine field name
+        root = self.make_root([
+            ("1900/1926-01-01-kou-otsu.ki2", "1926-01-01",
+             ki2_record("1926/01/01", header=[
+                 "*参照 http://example.invalid/",
+                 "*重い手。本局の敗因。変化：７六歩",
+                 "*安永七年（1778）、上手：甲",
+                 "*玉瑛集抄では下手：乙",
+                 "*棋戦詳細：甲棋戦",
+             ])),
+        ])
+        audit = audit_ki2.build_audit(root)
+        self.assertEqual(audit["comment_lines"]["shapes"], {
+            "field_like": {"games": 1, "occurrences": 2, "distinct": 2},
+            "free_text": {"games": 1, "occurrences": 3, "distinct": 3},
+        })
+        self.assertEqual(
+            [entry["prefix"]
+             for entry in audit["comment_lines"]["prefixes"]],
+            ["棋戦詳細", "玉瑛集抄では下手"])
 
 
 class CommittedAuditTest(unittest.TestCase):
