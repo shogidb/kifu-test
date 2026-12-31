@@ -1,10 +1,10 @@
-// Formal tests for the KI2 glue against the committed records.
+// Formal tests for KI2 record loading against the committed records.
 // Expectations come from the record itself: its ending line states
 // the move count, and every resolved move must be legal.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { applyMove } from "shogi-js-test";
-import { decodeRecordBytes, parseKi2Record } from "../src/ki2-glue";
+import { decodeRecordBytes, parseKi2Record } from "../src/ki2-record";
 
 // Read one committed record as stored UTF-8 text.
 function recordText(period: string, file: string): string {

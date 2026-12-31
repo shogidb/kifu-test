@@ -243,11 +243,9 @@ serves the period indexes and KI2 records same-origin from `data/`,
 parses records with shogi-js-test pinned by git sha, and replays
 them on the shogi-gui-test board component, also pinned by git sha.
 The default record is `1607-06-00-ohashi-honinbo.ki2`; period and
-file are selectable and reflected in the URL query. The pinned
-library parser does not yet read full historical records, so
-`viewer/src/ki2-glue.ts` resolves move tokens against the
-library's legal-move generation until a fixed library sha is
-pinned. Handicap starting positions are not handled by the glue.
+file are selectable and reflected in the URL query. Records parse
+through the library's `parseKi2Game` directly; no viewer-side
+token-resolution glue remains.
 
 ## Validation
 

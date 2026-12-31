@@ -4,7 +4,7 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { App, loadRecord, type Game } from "shogi-gui-test/src/index";
-import { decodeRecordBytes, parseKi2Record } from "./ki2-glue";
+import { decodeRecordBytes, parseKi2Record } from "./ki2-record";
 
 // Period directories of the KI2 collection, in order.
 const PERIODS = ["1600", "1650", "1700", "1750", "1800", "1850", "1900", "1910", "1920"];

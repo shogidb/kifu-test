@@ -198,8 +198,8 @@ importers:
         specifier: github:shogigod/shogi-gui-test#30a98877faceb38915ca01ffa991b96fdaa77c45ca08c99855d902714a9b855c
         version: git+https://github.com/shogigod/shogi-gui-test.git#30a98877faceb38915ca01ffa991b96fdaa77c45ca08c99855d902714a9b855c(@babel/core@7.29.21(supports-color@8.1.1))(@types/react@19.3.4)(supports-color@8.1.1)
       shogi-js-test:
-        specifier: github:shogigod/shogi-js-test#796a22686f2bdd3cbd236e689f5770670c0683b79b356917f6363a259542b7f5
-        version: git+https://github.com/shogigod/shogi-js-test.git#796a22686f2bdd3cbd236e689f5770670c0683b79b356917f6363a259542b7f5
+        specifier: github:shogigod/shogi-js-test#0c1a7eda007bee2c6cce67ff9ee52a4ed385e8218094f5ba8dd242f57c3d3919
+        version: git+https://github.com/shogigod/shogi-js-test.git#0c1a7eda007bee2c6cce67ff9ee52a4ed385e8218094f5ba8dd242f57c3d3919
     devDependencies:
       '@types/react':
         specifier: ^19.3.4
@@ -1363,6 +1363,11 @@ packages:
   shogi-gui-test@git+https://github.com/shogigod/shogi-gui-test.git#30a98877faceb38915ca01ffa991b96fdaa77c45ca08c99855d902714a9b855c:
     resolution: {commit: 30a98877faceb38915ca01ffa991b96fdaa77c45ca08c99855d902714a9b855c, repo: https://github.com/shogigod/shogi-gui-test.git, type: git}
     version: 0.0.0
+
+  shogi-js-test@git+https://github.com/shogigod/shogi-js-test.git#0c1a7eda007bee2c6cce67ff9ee52a4ed385e8218094f5ba8dd242f57c3d3919:
+    resolution: {commit: 0c1a7eda007bee2c6cce67ff9ee52a4ed385e8218094f5ba8dd242f57c3d3919, repo: https://github.com/shogigod/shogi-js-test.git, type: git}
+    version: 0.0.0
+    engines: {node: '>=20.9'}
 
   shogi-js-test@git+https://github.com/shogigod/shogi-js-test.git#796a22686f2bdd3cbd236e689f5770670c0683b79b356917f6363a259542b7f5:
     resolution: {commit: 796a22686f2bdd3cbd236e689f5770670c0683b79b356917f6363a259542b7f5, repo: https://github.com/shogigod/shogi-js-test.git, type: git}
@@ -2753,6 +2758,8 @@ snapshots:
       - bufferutil
       - supports-color
       - utf-8-validate
+
+  shogi-js-test@git+https://github.com/shogigod/shogi-js-test.git#0c1a7eda007bee2c6cce67ff9ee52a4ed385e8218094f5ba8dd242f57c3d3919: {}
 
   shogi-js-test@git+https://github.com/shogigod/shogi-js-test.git#796a22686f2bdd3cbd236e689f5770670c0683b79b356917f6363a259542b7f5: {}
 
