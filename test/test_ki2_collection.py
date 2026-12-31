@@ -26,7 +26,7 @@ RECORD = (
     "▲７六歩\r\n"
     "まで1手で先手の勝ち\r\n"
 ).encode("cp932")
-RELATIVE = "1607/1607-06-00-1.ki2"
+RELATIVE = "1607-06-00-Kou-Otsu-1.ki2"
 
 
 def index_entry(data=RECORD, relative=RELATIVE, date="1607-06-00",
@@ -35,6 +35,11 @@ def index_entry(data=RECORD, relative=RELATIVE, date="1607-06-00",
     return {
         "file": relative,
         "date": date,
+        "sente": "甲",
+        "gote": "乙",
+        "sente_surname_romaji": "Kou",
+        "gote_surname_romaji": "Otsu",
+        "surname_romaji_estimated": True,
         "archive_member": member,
         "bytes": len(data),
         "sha256": hashlib.sha256(data).hexdigest(),
@@ -86,7 +91,7 @@ class CollectionTest(unittest.TestCase):
         }
         (root / "data" / "sources.json").write_text(
             json.dumps(manifest), encoding="utf-8")
-        index = {"format": "kifu-test-ki2-index/1", "games": entries}
+        index = {"format": "kifu-test-ki2-index/2", "games": entries}
         (root / "data" / "ki2" / "index.json").write_text(
             json.dumps(index), encoding="utf-8")
         for name, data in files.items():
@@ -125,7 +130,7 @@ class CollectionTest(unittest.TestCase):
     def test_unlisted_collection_file_rejected(self):
         root = self.make_root(
             [index_entry()],
-            {RELATIVE: RECORD, "1607/stray.ki2": RECORD})
+            {RELATIVE: RECORD, "stray.ki2": RECORD})
         with self.assertRaises(vk.KifuError):
             vk.validate_root(root)
 
@@ -143,7 +148,7 @@ class CollectionTest(unittest.TestCase):
 
     def test_date_after_max_year_rejected(self):
         record = RECORD.replace("1607".encode(), "1927".encode())
-        relative = "1927/1927-06-00-1.ki2"
+        relative = "1927-06-00-Kou-Otsu-1.ki2"
         entry = index_entry(data=record, relative=relative,
                             date="1927-06-00")
         coll = collection()
@@ -158,24 +163,24 @@ class CollectionTest(unittest.TestCase):
 
     def test_duplicate_content_rejected(self):
         second = index_entry(
-            relative="1607/1607-06-00-2.ki2",
+            relative="1607-06-00-Kou-Otsu-2.ki2",
             member="2chkifu/10000/2.KI2")
         root = self.make_root(
             [index_entry(), second],
-            {RELATIVE: RECORD, "1607/1607-06-00-2.ki2": RECORD})
+            {RELATIVE: RECORD, "1607-06-00-Kou-Otsu-2.ki2": RECORD})
         with self.assertRaises(vk.KifuError):
             vk.validate_root(root)
 
     def test_unsorted_index_rejected(self):
         later = RECORD.replace("1607".encode(), "1608".encode())
         entries = [
-            index_entry(data=later, relative="1608/1608-06-00-2.ki2",
+            index_entry(data=later, relative="1608-06-00-Kou-Otsu-2.ki2",
                         date="1608-06-00",
                         member="2chkifu/10000/2.KI2"),
             index_entry(),
         ]
         root = self.make_root(
-            entries, {RELATIVE: RECORD, "1608/1608-06-00-2.ki2": later})
+            entries, {RELATIVE: RECORD, "1608-06-00-Kou-Otsu-2.ki2": later})
         with self.assertRaises(vk.KifuError):
             vk.validate_root(root)
 
@@ -183,6 +188,21 @@ class CollectionTest(unittest.TestCase):
         root = self.make_root(
             [index_entry()], {RELATIVE: RECORD},
             collection(license_status="free"))
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_year_subdirectory_rejected(self):
+        # No per-year splitting: a year directory inside the
+        # collection is rejected even when empty of listed records
+        root = self.make_root([index_entry()], {RELATIVE: RECORD})
+        (root / "data" / "ki2" / "1607").mkdir()
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_surname_mismatch_rejected(self):
+        entry = index_entry()
+        entry["gote_surname_romaji"] = "Wrong"
+        root = self.make_root([entry], {RELATIVE: RECORD})
         with self.assertRaises(vk.KifuError):
             vk.validate_root(root)
 

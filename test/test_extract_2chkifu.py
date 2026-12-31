@@ -18,7 +18,8 @@ import extract_2chkifu as ex  # noqa: E402
 
 def record(date):
     # Minimal KI2-shaped record bytes in Shift_JIS
-    return f"開始日時：{date}\r\n先手：甲\r\n後手：乙\r\n".encode("cp932")
+    return (f"開始日時：{date}\r\n先手：初代大橋宗桂\r\n"
+            "後手：本因坊算砂\r\n").encode("cp932")
 
 
 class ParseDateTest(unittest.TestCase):
@@ -100,9 +101,11 @@ class RoundTripTest(unittest.TestCase):
             extracted = sorted(
                 str(path.relative_to(out_dir))
                 for path in out_dir.rglob("*.ki2"))
+            # Flat layout: date, sente surname, gote surname, stem;
+            # no per-year subdirectories
             self.assertEqual(extracted, [
-                "1607/1607-06-00-1.ki2",
-                "1926/1926-12-24-2.ki2",
+                "1607-06-00-Ohashi-Honinbo-1.ki2",
+                "1926-12-24-Ohashi-Honinbo-2.ki2",
             ])
             # Bytes are preserved exactly, never converted
             self.assertEqual(

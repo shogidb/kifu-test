@@ -15,25 +15,41 @@ CSA V2.2 format defined below.
 
 ### KI2 collections
 
-An imported collection lives in `data/<directory>/`, one game per file,
-split by year and named by date:
+An imported collection lives flat in `data/<directory>/`, one game per
+file, with no per-year subdirectories:
 
 ```
-data/ki2/1607/1607-06-00-17883.ki2
-data/ki2/1926/1926-12-24-41372.ki2
+data/ki2/1607-06-00-Ohashi-Honinbo-17883.ki2
+data/ki2/1926-12-24-Hirano-Yamakita-41372.ki2
 data/ki2/index.json
 ```
 
+Directory splitting, if it ever becomes necessary, will be by a coarse
+range or by era name, never one directory per western year.
+
 - Files are byte for byte as in the source archive: Shift_JIS text with
   CRLF line endings, KI2 notation, no conversion to KIF or CSA.
-- The file name is `<YYYY>/<YYYY-MM-DD>-<archive member stem>.ki2`,
-  where the date is the record's header date. A `00` month or day means
-  that part is unknown in the source, so partial dates sort before
-  dated records of the same month or year.
-- `index.json` (format `kifu-test-ki2-index/1`) lists every game sorted
-  by date then archive member name, with its file, date, archive member
-  name, byte count, and sha256 digest. The directory holds only
-  `index.json` and the listed records.
+- The file name is
+  `<YYYY-MM-DD>-<sente surname>-<gote surname>-<archive member stem>.ki2`,
+  where the date is the record's header date, western year first, and
+  the surnames are romaji in sente (shitate) then gote (uwate) order.
+  A `00` month or day means that part is unknown in the source, so
+  partial dates sort before dated records of the same month or year.
+  The archive member stem keeps names unique. Joint names use the
+  first member's surname.
+- Surname romaji readings are estimates, filled in for every game
+  before verification: they are machine-generated with manual
+  overrides, recorded in `tools/player_surname_romaji.json`
+  (`estimated: true`), and every index entry carries
+  `surname_romaji_estimated: true` until the readings are verified
+  name by name. A wrong reading is corrected in the table, the index,
+  and the file name together.
+- `index.json` (format `kifu-test-ki2-index/2`) lists every game sorted
+  by date then archive member name, with its file, date, sente and gote
+  names as written in the header, their surname romaji, the estimated
+  flag, archive member name, byte count, and sha256 digest. The
+  directory holds only `index.json` and the listed records, flat: the
+  validator rejects any subdirectory.
 - The same record content appears at most once in a collection.
 - The validator checks byte counts, digests, Shift_JIS decodability,
   and that each header date matches the index and the selection bound.
@@ -77,7 +93,7 @@ decide between repository storage and release assets. The source
 archive `2chkifu.zip` is 41,708,656 bytes holding 52,163 files
 (85,201,563 bytes expanded, 52,159 KI2 records). Selecting header date
 year at most 1926 gives 3,312 games totalling 5,349,766 bytes, plus a
-728,621-byte index. That is small enough for ordinary repository
+1,318,673-byte index. That is small enough for ordinary repository
 storage, so the selected records live in the repository and no release
 asset is needed. The full archive is not imported: records after 1926
 are outside the scope of this database.

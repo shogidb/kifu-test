@@ -93,6 +93,29 @@ def parse_date(text, name):
     return None, None
 
 
+PLAYER_LINE_RE = re.compile(
+    r"^(先手|後手|下手|上手)\s*[:：]\s*(.*)$", re.MULTILINE)
+
+
+def parse_players(text):
+    # Sente is sente or shitate; gote is gote or uwate, as written
+    found = {}
+    for role, value in PLAYER_LINE_RE.findall(text):
+        found.setdefault(role, value.strip())
+    sente = found.get("先手") or found.get("下手")
+    gote = found.get("後手") or found.get("上手")
+    return sente, gote
+
+
+def load_surname_romaji(path=None):
+    # Surname romaji table beside this tool; readings are estimates
+    # until verified name by name, recorded in the table itself
+    table_path = Path(path) if path else (
+        Path(__file__).resolve().parent / "player_surname_romaji.json")
+    table = json.loads(table_path.read_text(encoding="utf-8"))
+    return table["surnames"]
+
+
 def bucket_of(date_text):
     # Era buckets by western year; 1868 and 1912 are transition years
     if date_text is None:
@@ -247,8 +270,10 @@ def analyse(args):
 
 def extract(args):
     # Write selected records byte for byte, sorted by date then member
-    # name, under <out-dir>/<YYYY>/<YYYY-MM-DD>-<member stem>.ki2, plus
-    # an index.json naming every file, its date, and its archive member
+    # name, flat under <out-dir> as
+    # <YYYY-MM-DD>-<sente surname>-<gote surname>-<member stem>.ki2
+    # (no per-year subdirectories), plus an index.json naming every
+    # file, its date, players, surname romaji, and archive member
     checkpoint = Path(args.checkpoint)
     out_dir = Path(args.out_dir)
     selected = []
@@ -263,22 +288,12 @@ def extract(args):
     if args.resume and checkpoint.is_file():
         start = json.loads(
             checkpoint.read_text(encoding="utf-8"))["next_position"]
+    surnames = load_surname_romaji(getattr(args, "surname_table", None))
     archive = zipfile.ZipFile(args.zip)
     infos = archive.infolist()
     entries = []
     try:
         for position, row in enumerate(selected):
-            stem = PurePosixPath(row["name"]).stem
-            relative = f"{row['date'][:4]}/{row['date']}-{stem}.ki2"
-            entries.append({
-                "file": relative,
-                "date": row["date"],
-                "archive_member": row["name"],
-                "bytes": row["bytes"],
-                "sha256": row["sha256"],
-            })
-            if position < start:
-                continue
             info = infos[row["index"]]
             check_member(info, member_name(info))
             with archive.open(info) as handle:
@@ -286,6 +301,33 @@ def extract(args):
             # Refuse to write anything the analysis did not measure
             if hashlib.sha256(data).hexdigest() != row["sha256"]:
                 raise ArchiveError(f"hash mismatch for {row['name']!r}")
+            sente, gote = parse_players(data.decode("cp932"))
+            if not sente or not gote:
+                raise ArchiveError(
+                    f"missing players in {row['name']!r}")
+            missing = [name for name in (sente, gote)
+                       if name not in surnames]
+            if missing:
+                raise ArchiveError(
+                    f"no surname romaji for {missing!r}; add an "
+                    "estimated reading to player_surname_romaji.json")
+            stem = PurePosixPath(row["name"]).stem
+            relative = (f"{row['date']}-{surnames[sente]}-"
+                        f"{surnames[gote]}-{stem}.ki2")
+            entries.append({
+                "file": relative,
+                "date": row["date"],
+                "sente": sente,
+                "gote": gote,
+                "sente_surname_romaji": surnames[sente],
+                "gote_surname_romaji": surnames[gote],
+                "surname_romaji_estimated": True,
+                "archive_member": row["name"],
+                "bytes": row["bytes"],
+                "sha256": row["sha256"],
+            })
+            if position < start:
+                continue
             target = out_dir / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
@@ -301,7 +343,7 @@ def extract(args):
     finally:
         archive.close()
     out_dir.mkdir(parents=True, exist_ok=True)
-    index = {"format": "kifu-test-ki2-index/1", "games": entries}
+    index = {"format": "kifu-test-ki2-index/2", "games": entries}
     (out_dir / "index.json").write_text(
         json.dumps(index, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8")
@@ -337,6 +379,7 @@ def main(argv):
     extract_parser.add_argument("--metadata", required=True)
     extract_parser.add_argument("--out-dir", required=True)
     extract_parser.add_argument("--max-year", type=int, default=MAX_YEAR)
+    extract_parser.add_argument("--surname-table", default=None)
     extract_parser.add_argument("--memory-limit-mb", type=float,
                                 default=512)
     extract_parser.add_argument("--resume", action="store_true")

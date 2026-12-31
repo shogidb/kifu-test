@@ -17,7 +17,7 @@ from urllib.parse import urlparse
 HEADER = "V2.2"
 MANIFEST_FORMAT = "kifu-test-sources/1"
 MANIFEST_FORMAT_V2 = "kifu-test-sources/2"
-INDEX_FORMAT = "kifu-test-ki2-index/1"
+INDEX_FORMAT = "kifu-test-ki2-index/2"
 REQUIRED_LICENSE = "CC0-1.0"
 # A collection may honestly record that its terms are not verified yet;
 # it must never silently claim CC0
@@ -59,8 +59,12 @@ KI2_HEADER_DATE_RE = re.compile(
 )
 PARTIAL_DATE_RE = re.compile(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+# Flat collection layout: no per-year subdirectories. The name carries
+# the header date (western year first), the sente (shitate) and gote
+# (uwate) surname romaji in that order, and the archive member stem
 KI2_FILE_RE = re.compile(
-    r"^([0-9]{4})/([0-9]{4}-[0-9]{2}-[0-9]{2})-([^/\s.][^/\s]*)\.ki2$"
+    r"^([0-9]{4}-[0-9]{2}-[0-9]{2})-([A-Z][A-Za-z]*)-([A-Z][A-Za-z]*)"
+    r"-([^/\s.][^/\s]*)\.ki2$"
 )
 
 # KI2 move notation: side mark, destination, piece, ordered suffixes.
@@ -1033,16 +1037,29 @@ def validate_collection(root, collection):
     previous_key = None
     for entry in index["games"]:
         if not isinstance(entry, dict) or set(entry) != {
-                "file", "date", "archive_member", "bytes", "sha256"}:
+                "file", "date", "sente", "gote",
+                "sente_surname_romaji", "gote_surname_romaji",
+                "surname_romaji_estimated", "archive_member", "bytes",
+                "sha256"}:
             raise KifuError(
-                "index entry must hold file, date, archive_member, "
-                "bytes, and sha256", index_path)
+                "index entry must hold file, date, sente, gote, "
+                "sente_surname_romaji, gote_surname_romaji, "
+                "surname_romaji_estimated, archive_member, bytes, "
+                "and sha256", index_path)
         name, date = entry["file"], entry["date"]
         match = KI2_FILE_RE.match(name) if isinstance(name, str) else None
-        if not match or match.group(1) != date[:4] or match.group(2) != date:
+        if (not match or match.group(1) != date
+                or match.group(2) != entry["sente_surname_romaji"]
+                or match.group(3) != entry["gote_surname_romaji"]
+                or not _canonical_string(entry["sente"])
+                or not _canonical_string(entry["gote"])
+                or not isinstance(entry["surname_romaji_estimated"],
+                                  bool)):
             raise KifuError(
-                f"index file {name!r} must be <YYYY>/<date>-<stem>.ki2 "
-                "matching its date", index_path)
+                f"index file {name!r} must be flat "
+                "<date>-<sente surname>-<gote surname>-<stem>.ki2 "
+                "matching its date and surname romaji, with no "
+                "subdirectory", index_path)
         if not _valid_partial_date(date):
             raise KifuError(f"index date {date!r} is invalid", index_path)
         if int(date[:4]) > selection["max_year"]:
@@ -1078,6 +1095,14 @@ def validate_collection(root, collection):
         total_bytes += entry["bytes"]
         dates.append(date)
 
+    # The collection directory is flat: no subdirectories at all, so
+    # no per-year splitting can creep back in
+    for path in sorted(directory.iterdir()):
+        if path.is_dir():
+            raise KifuError(
+                f"collection subdirectory {path.name!r} is not "
+                "allowed; records lie flat in the collection "
+                "directory", index_path)
     # The collection directory holds only the index and listed records
     on_disk = {
         str(path.relative_to(directory))
@@ -1112,6 +1137,18 @@ def validate_collection(root, collection):
             raise KifuError(
                 f"header date does not match index date "
                 f"{entry['date']!r}", path)
+        # Header players, as written, must match the index sente/gote
+        header_players = {}
+        for field, value in parse_ki2_header(text)[0]:
+            if field in KI2_PLAYER_ROLES:
+                header_players[field] = value.strip()
+        sente = header_players.get("先手") or header_players.get("下手")
+        gote = header_players.get("後手") or header_players.get("上手")
+        if sente != entry["sente"] or gote != entry["gote"]:
+            raise KifuError(
+                f"header players {sente!r}/{gote!r} do not match "
+                f"index sente/gote {entry['sente']!r}/"
+                f"{entry['gote']!r}", path)
         anomalies = []
         collection_moves += parse_ki2_moves(text, path, anomalies)
         _audit_record(audit, entry, text, anomalies)
