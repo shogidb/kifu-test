@@ -19,6 +19,12 @@ from pathlib import Path, PurePosixPath
 
 # Selection boundary: Edo through Taisho, cut at the western year 1926
 MAX_YEAR = 1926
+
+
+def period_dir_name(year):
+    # Half-century bucket before 1900, decade bucket from 1900
+    span = 50 if year < 1900 else 10
+    return f"{year // span * span:04d}"
 # Single-member sanity bound; observed KI2 records are far smaller
 MAX_MEMBER_BYTES = 16 * 1024 * 1024
 # Checkpoint cadence in archive members
@@ -272,10 +278,10 @@ def analyse(args):
 
 def extract(args):
     # Write selected records byte for byte, sorted by date then member
-    # name, under <out-dir>/<century>/ with all-lowercase names
+    # name, under <out-dir>/<period>/ with all-lowercase names
     # <YYYY-MM-DD>-<sente surname>-<gote surname>.ki2, appending
     # -<member stem> only where date and surnames collide, plus one
-    # index.json per century directory naming every file beside it,
+    # index.json per period directory naming every file beside it,
     # its date, players, surname romaji, and archive member
     checkpoint = Path(args.checkpoint)
     out_dir = Path(args.out_dir)
@@ -327,14 +333,14 @@ def extract(args):
             with archive.open(info) as handle:
                 data = handle.read()
             stem = PurePosixPath(row["name"]).stem.lower()
-            century = f"{int(row['date'][:4]) // 100 * 100:04d}"
+            period = period_dir_name(int(row["date"][:4]))
             file_name = (f"{row['date']}-{surnames[sente]}-"
                          f"{surnames[gote]}")
             if base_counts[base] > 1:
                 file_name += f"-{stem}"
             file_name += ".ki2"
-            relative = f"{century}/{file_name}"
-            entries.append((century, {
+            relative = f"{period}/{file_name}"
+            entries.append((period, {
                 "file": file_name,
                 "date": row["date"],
                 "sente": sente,
@@ -363,18 +369,18 @@ def extract(args):
     finally:
         archive.close()
     out_dir.mkdir(parents=True, exist_ok=True)
-    # One index per century, beside exactly its own records; a
+    # One index per period, beside exactly its own records; a
     # stale single root index is removed, never left behind
     (out_dir / "index.json").unlink(missing_ok=True)
     index_bytes = 0
-    for century in sorted({century for century, _ in entries}):
+    for period in sorted({period for period, _ in entries}):
         index = {
             "format": "kifu-test-ki2-index/3",
-            "games": [entry for c, entry in entries if c == century],
+            "games": [entry for c, entry in entries if c == period],
         }
         text = json.dumps(index, ensure_ascii=False, indent=1) + "\n"
-        (out_dir / century).mkdir(parents=True, exist_ok=True)
-        (out_dir / century / "index.json").write_text(
+        (out_dir / period).mkdir(parents=True, exist_ok=True)
+        (out_dir / period / "index.json").write_text(
             text, encoding="utf-8")
         index_bytes += len(text.encode("utf-8"))
     write_checkpoint(checkpoint, {

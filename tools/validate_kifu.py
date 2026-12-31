@@ -59,7 +59,9 @@ KI2_HEADER_DATE_RE = re.compile(
 )
 PARTIAL_DATE_RE = re.compile(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
-# Collection layout: one subdirectory per century (1600, 1700, ...),
+# Collection layout: one period subdirectory per record, half-century
+# before 1900 (1600, 1650, ..., 1850) and decade from 1900
+# (1900, 1910, 1920),
 # nothing else, each holding its own index.json for exactly its own
 # records. The all-lowercase name carries the header date (western
 # year first) and the sente (shitate) and gote (uwate) surname romaji
@@ -70,7 +72,19 @@ KI2_FILE_RE = re.compile(
     r"^([0-9]{4}-[0-9]{2}-[0-9]{2})-([a-z]+)-([a-z]+)"
     r"(?:-([a-z0-9][a-z0-9_-]*))?\.ki2$"
 )
-CENTURY_DIR_RE = re.compile(r"^[0-9]{4}$")
+PERIOD_DIR_RE = re.compile(r"^[0-9]{4}$")
+
+
+def _period_dir_name(year):
+    # Half-century bucket before 1900, decade bucket from 1900
+    span = 50 if year < 1900 else 10
+    return f"{year // span * span:04d}"
+
+
+def _is_period_dir_name(name):
+    # A period directory starts its own bucket, nothing else
+    return (bool(PERIOD_DIR_RE.match(name))
+            and _period_dir_name(int(name)) == name)
 
 # KI2 move notation: side mark, destination, piece, ordered suffixes.
 # Promoted piece names are two characters; the rest are one
@@ -1138,19 +1152,19 @@ def render_ki2_audit(audit):
         audit, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
 
 
-def _century_indexes(collection_dir):
-    # One index per century directory, in century order; the
+def _period_indexes(collection_dir):
+    # One index per period directory, in period order; the
     # collection root itself holds no index and no records
     indexes = []
-    for century_dir in sorted(collection_dir.iterdir()):
-        if not century_dir.is_dir():
+    for period_dir in sorted(collection_dir.iterdir()):
+        if not period_dir.is_dir():
             continue
-        index_path = century_dir / "index.json"
+        index_path = period_dir / "index.json"
         index = json.loads(
             _read_utf8(index_path),
             object_pairs_hook=_object_no_duplicate_keys,
         )
-        indexes.append((century_dir.name, index_path, index))
+        indexes.append((period_dir.name, index_path, index))
     return indexes
 
 
@@ -1158,14 +1172,14 @@ def build_ki2_audit(root, directory="ki2"):
     """Regenerate the audit for one collection from its indexes."""
     collection_dir = Path(root) / "data" / directory
     audit = _new_audit(directory)
-    for century, _, index in _century_indexes(collection_dir):
+    for period, _, index in _period_indexes(collection_dir):
         for entry in index["games"]:
-            path = collection_dir / century / entry["file"]
+            path = collection_dir / period / entry["file"]
             text = path.read_bytes().decode("cp932")
             anomalies = []
             parse_ki2_moves(text, path, anomalies)
             _audit_record(
-                audit, dict(entry, file=f"{century}/{entry['file']}"),
+                audit, dict(entry, file=f"{period}/{entry['file']}"),
                 text, anomalies)
     return _finish_audit(audit)
 
@@ -1175,29 +1189,29 @@ def validate_collection(root, collection):
     directory = Path(root) / "data" / collection["directory"]
     if not directory.is_dir():
         raise KifuError("missing collection directory", directory)
-    # Only century subdirectories, directly inside the collection:
+    # Only period subdirectories, directly inside the collection:
     # no per-year splitting and no deeper nesting
     for path in sorted(directory.rglob("*")):
         if path.is_dir() and (path.parent != directory
-                              or not CENTURY_DIR_RE.match(path.name)
-                              or int(path.name) % 100):
+                              or not _is_period_dir_name(path.name)):
             raise KifuError(
                 f"collection subdirectory "
                 f"{path.relative_to(directory)!r} is not allowed; "
-                "only century directories (1600, 1700, ...) hold "
+                "only period directories (1600, 1650, ..., 1850, "
+                "1900, 1910, 1920) hold "
                 "records", directory)
-    century_dirs = sorted(
+    period_dirs = sorted(
         path.name for path in directory.iterdir() if path.is_dir())
-    if not century_dirs:
-        raise KifuError("collection holds no century directory",
+    if not period_dirs:
+        raise KifuError("collection holds no period directory",
                         directory)
-    # Each century directory holds its own index for exactly its
+    # Each period directory holds its own index for exactly its
     # own records; there is no single collection-wide index
     indexes = []
-    for century in century_dirs:
-        index_path = directory / century / "index.json"
+    for period in period_dirs:
+        index_path = directory / period / "index.json"
         if not index_path.is_file():
-            raise KifuError("missing century index", index_path)
+            raise KifuError("missing period index", index_path)
         try:
             index = json.loads(
                 _read_utf8(index_path),
@@ -1205,7 +1219,7 @@ def validate_collection(root, collection):
             )
         except (json.JSONDecodeError, ValueError) as error:
             raise KifuError(
-                f"century index is not valid JSON: {error}",
+                f"period index is not valid JSON: {error}",
                 index_path) from error
         if (not isinstance(index, dict)
                 or set(index) != {"format", "games"}
@@ -1213,9 +1227,9 @@ def validate_collection(root, collection):
                 or not isinstance(index["games"], list)
                 or not index["games"]):
             raise KifuError(
-                f"century index must hold format {INDEX_FORMAT!r} "
+                f"period index must hold format {INDEX_FORMAT!r} "
                 "and a non-empty 'games' list", index_path)
-        indexes.append((century, index_path, index))
+        indexes.append((period, index_path, index))
 
     selection = collection["selection"]
     listed = {}
@@ -1224,7 +1238,7 @@ def validate_collection(root, collection):
     seen_members = set()
     total_bytes = 0
     dates = []
-    for century, index_path, index in indexes:
+    for period, index_path, index in indexes:
      previous_key = None
      for entry in index["games"]:
          if not isinstance(entry, dict) or set(entry) != {
@@ -1238,11 +1252,11 @@ def validate_collection(root, collection):
                  "surname_romaji_estimated, archive_member, bytes, "
                  "and sha256", index_path)
          file_name, date = entry["file"], entry["date"]
-         name = f"{century}/{file_name}"
+         name = f"{period}/{file_name}"
          match = (KI2_FILE_RE.match(file_name)
                   if isinstance(file_name, str) else None)
          if (not match or match.group(1) != date
-                 or century != f"{int(date[:4]) // 100 * 100:04d}"
+                 or period != _period_dir_name(int(date[:4]))
                  or match.group(2) != entry["sente_surname_romaji"]
                  or match.group(3) != entry["gote_surname_romaji"]
                  or not _canonical_string(entry["sente"])
@@ -1252,7 +1266,7 @@ def validate_collection(root, collection):
              raise KifuError(
                  f"index file {name!r} must be all lowercase "
                  "<date>-<sente surname>-<gote surname>"
-                 "[-<stem>].ki2 in the index of its date's century, "
+                 "[-<stem>].ki2 in the index of its date's period, "
                  "matching its date and surname romaji", index_path)
          if not _valid_partial_date(date):
              raise KifuError(f"index date {date!r} is invalid", index_path)
@@ -1313,7 +1327,7 @@ def validate_collection(root, collection):
                     f"surnames and must carry its archive member "
                     f"stem {member_stem!r}", directory)
 
-    # Each century index and the files beside it are in exact
+    # Each period index and the files beside it are in exact
     # one-to-one correspondence; nothing else lives in the
     # collection, in particular no root index
     on_disk = {
@@ -1321,10 +1335,10 @@ def validate_collection(root, collection):
         for path in directory.rglob("*") if path.is_file()
     }
     expected = set(listed) | {
-        f"{century}/index.json" for century in century_dirs}
+        f"{period}/index.json" for period in period_dirs}
     for name in sorted(on_disk - expected):
         raise KifuError(
-            f"collection file {name!r} is not in its century index",
+            f"collection file {name!r} is not in its period index",
             directory)
     for name in sorted(expected - on_disk):
         raise KifuError(f"index lists missing file {name!r}", directory)

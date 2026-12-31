@@ -103,29 +103,29 @@ class RoundTripTest(unittest.TestCase):
             extracted = sorted(
                 str(path.relative_to(out_dir))
                 for path in out_dir.rglob("*.ki2"))
-            # Century layout, all-lowercase names: date, sente
+            # Period layout, all-lowercase names: date, sente
             # surname, gote surname; the member stem appears only
             # on the colliding 1607 pair, never on the unique 1926
             self.assertEqual(extracted, [
                 "1600/1607-06-00-ohashi-honinbo-1.ki2",
                 "1600/1607-06-00-ohashi-honinbo-4.ki2",
-                "1900/1926-12-24-ohashi-honinbo.ki2",
+                "1920/1926-12-24-ohashi-honinbo.ki2",
             ])
             # Bytes are preserved exactly, never converted
             self.assertEqual(
                 (out_dir / extracted[0]).read_bytes(),
                 record("1607/06/00"))
-            # One index per century, no single root index
+            # One index per period, no single root index
             self.assertFalse((out_dir / "index.json").exists())
             counts = {}
-            for century in ("1600", "1900"):
+            for period in ("1600", "1920"):
                 index = json.loads(
-                    (out_dir / century / "index.json").read_text(
+                    (out_dir / period / "index.json").read_text(
                         encoding="utf-8"))
-                counts[century] = len(index["games"])
+                counts[period] = len(index["games"])
                 for entry in index["games"]:
                     self.assertNotIn("/", entry["file"])
-            self.assertEqual(counts, {"1600": 2, "1900": 1})
+            self.assertEqual(counts, {"1600": 2, "1920": 1})
 
     def test_memory_limit_checkpoints_and_resume_completes(self):
         with tempfile.TemporaryDirectory() as tmp:

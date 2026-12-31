@@ -91,15 +91,15 @@ class CollectionTest(unittest.TestCase):
         }
         (root / "data" / "sources.json").write_text(
             json.dumps(manifest), encoding="utf-8")
-        # One index per century directory, plain file names inside
-        by_century = {}
+        # One index per period directory, plain file names inside
+        by_period = {}
         for entry in entries:
-            century, _, file_name = entry["file"].partition("/")
-            by_century.setdefault(century, []).append(
+            period, _, file_name = entry["file"].partition("/")
+            by_period.setdefault(period, []).append(
                 dict(entry, file=file_name))
-        for century, games in by_century.items():
+        for period, games in by_period.items():
             index = {"format": "kifu-test-ki2-index/3", "games": games}
-            path = root / "data" / "ki2" / century / "index.json"
+            path = root / "data" / "ki2" / period / "index.json"
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(index), encoding="utf-8")
         for name, data in files.items():
@@ -203,7 +203,7 @@ class CollectionTest(unittest.TestCase):
             vk.validate_root(root)
 
     def test_year_subdirectory_rejected(self):
-        # No per-year splitting: only century directories, so a
+        # No per-year splitting: only period directories, so a
         # year directory is rejected even when empty
         root = self.make_root([index_entry()], {RELATIVE: RECORD})
         (root / "data" / "ki2" / "1607").mkdir()
@@ -219,11 +219,37 @@ class CollectionTest(unittest.TestCase):
         with self.assertRaises(vk.KifuError):
             vk.validate_root(root)
 
-    def test_wrong_century_directory_rejected(self):
-        # A record sits in the century directory of its own date
+    def test_wrong_period_directory_rejected(self):
+        # A record sits in the period directory of its own date
         relative = "1700/1607-06-00-kou-otsu.ki2"
         root = self.make_root(
             [index_entry(relative=relative)], {relative: RECORD})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_decade_directory_from_1900(self):
+        # From 1900 the period is a decade: a 1926 record belongs
+        # in 1920, never in a half-century 1900 directory
+        record = RECORD.replace(
+            "1607/06/00".encode("cp932"), "1926/12/24".encode("cp932"))
+        relative = "1900/1926-12-24-kou-otsu.ki2"
+        root = self.make_root(
+            [index_entry(data=record, relative=relative,
+                         date="1926-12-24")],
+            {relative: record})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_half_century_directory_before_1900(self):
+        # Before 1900 the period is a half-century: a 1677 record
+        # belongs in 1650, and a decade 1670 directory is rejected
+        record = RECORD.replace(
+            "1607/06/00".encode("cp932"), "1677/06/00".encode("cp932"))
+        relative = "1670/1677-06-00-kou-otsu.ki2"
+        root = self.make_root(
+            [index_entry(data=record, relative=relative,
+                         date="1677-06-00")],
+            {relative: record})
         with self.assertRaises(vk.KifuError):
             vk.validate_root(root)
 
@@ -235,14 +261,14 @@ class CollectionTest(unittest.TestCase):
             vk.validate_root(root)
 
     def test_root_index_rejected(self):
-        # No single collection-wide index: one per century only
+        # No single collection-wide index: one per period only
         root = self.make_root([index_entry()], {RELATIVE: RECORD})
         (root / "data" / "ki2" / "index.json").write_text(
             "{}", encoding="utf-8")
         with self.assertRaises(vk.KifuError):
             vk.validate_root(root)
 
-    def test_missing_century_index_rejected(self):
+    def test_missing_period_index_rejected(self):
         root = self.make_root([index_entry()], {RELATIVE: RECORD})
         (root / "data" / "ki2" / "1600" / "index.json").unlink()
         with self.assertRaises(vk.KifuError):

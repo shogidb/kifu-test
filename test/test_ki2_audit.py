@@ -38,22 +38,22 @@ class AuditFixtureTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
-        by_century = {}
+        by_period = {}
         for relative, date, data in records:
             path = root / "data" / "ki2" / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
-            century, _, file_name = relative.partition("/")
-            by_century.setdefault(century, []).append({
+            period, _, file_name = relative.partition("/")
+            by_period.setdefault(period, []).append({
                 "file": file_name,
                 "date": date,
                 "archive_member": f"archive/{relative}",
                 "bytes": len(data),
                 "sha256": hashlib.sha256(data).hexdigest(),
             })
-        for century, games in by_century.items():
+        for period, games in by_period.items():
             index = {"format": "kifu-test-ki2-index/3", "games": games}
-            (root / "data" / "ki2" / century / "index.json").write_text(
+            (root / "data" / "ki2" / period / "index.json").write_text(
                 json.dumps(index), encoding="utf-8")
         return root
 

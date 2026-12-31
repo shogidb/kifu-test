@@ -16,17 +16,19 @@ CSA V2.2 format defined below.
 ### KI2 collections
 
 An imported collection lives in `data/<directory>/`, one game per
-file, split into one subdirectory per century:
+file, split into period subdirectories: half-century before
+1900, decade from 1900:
 
 ```
 data/ki2/1600/1607-06-00-ohashi-honinbo.ki2
 data/ki2/1600/index.json
-data/ki2/1900/1926-12-24-hirano-yamakita.ki2
-data/ki2/1900/index.json
+data/ki2/1920/1926-12-24-hirano-yamakita.ki2
+data/ki2/1920/index.json
 ```
 
-The century directories are the only subdirectories; never one
-directory per western year.
+The period directories (1600, 1650, 1700, 1750, 1800, 1850, 1900,
+1910, 1920) are the only subdirectories; never one directory per
+western year.
 
 - Files are byte for byte as in the source archive: Shift_JIS text with
   CRLF line endings, KI2 notation, no conversion to KIF or CSA.
@@ -34,7 +36,7 @@ directory per western year.
   `<YYYY-MM-DD>-<sente surname>-<gote surname>.ki2`, where the date
   is the record's header date, western year first, and the surnames
   are romaji in sente (shitate) then gote (uwate) order.
-  The record sits in the century directory of its date.
+  The record sits in the period directory of its date.
   A `00` month or day means that part is unknown in the source, so
   partial dates sort before dated records of the same month or year.
   Only where date and surnames alone would collide is the archive
@@ -49,7 +51,7 @@ directory per western year.
   `surname_romaji_estimated: true` until the readings are verified
   name by name. A wrong reading is corrected in the table, the index,
   and the file name together.
-- Each century directory holds its own `index.json` (format
+- Each period directory holds its own `index.json` (format
   `kifu-test-ki2-index/3`) listing exactly the games beside it,
   sorted by date then archive member name, with plain file name,
   date, sente and gote names as written in the header, their surname
@@ -57,8 +59,8 @@ directory per western year.
   sha256 digest. There is no single collection-wide index. Each
   index and the files beside it are in exact one-to-one
   correspondence: the validator rejects any other subdirectory, any
-  record outside its century directory, and any file not listed in
-  its century index.
+  record outside its period directory, and any file not listed in
+  its period index.
 - The same record content appears at most once in a collection.
 - The validator checks byte counts, digests, Shift_JIS decodability,
   and that each header date matches the index and the selection bound.
@@ -216,7 +218,7 @@ Each collection entry records its `id`, `format` (`KI2`), `directory`,
 source archive's name, byte count, sha256 digest, file count, and
 expanded byte count, plus the selection rule, maximum year, game count,
 total bytes, and date bounds. The validator checks the selection totals
-against the century indexes exactly. A collection with
+against the period indexes exactly. A collection with
 `license_status` `unverified` makes no licence claim; resolving its
 terms is an open point below.
 
