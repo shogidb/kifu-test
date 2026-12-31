@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""Analyse and extract pre-1927 KI2 records from the 2chkifu archive.
+
+Standard library only. The archive is untrusted input: members are read
+one at a time, never executed, and unsafe paths or links are rejected.
+Long runs require a checkpoint file; per-game metadata streams to a
+JSON Lines file on disk instead of accumulating in memory.
+"""
+
+import argparse
+import datetime
+import hashlib
+import json
+import re
+import resource
+import sys
+import zipfile
+from pathlib import Path, PurePosixPath
+
+# Selection boundary: Edo through Taisho, cut at the western year 1926
+MAX_YEAR = 1926
+# Single-member sanity bound; observed KI2 records are far smaller
+MAX_MEMBER_BYTES = 16 * 1024 * 1024
+# Checkpoint cadence in archive members
+CHECKPOINT_EVERY = 1000
+
+DATE_LINE_RE = re.compile(
+    r"(?:開始日時|対局日時|対局日|日時)\s*[:：]\s*"
+    r"([0-9]{4})[/\-年]([0-9]{1,2})[/\-月]\.?([0-9]{1,2})"
+)
+YEAR_LINE_RE = re.compile(
+    r"(?:開始日時|対局日時|対局日|日時)\s*[:：]\s*([0-9]{4})(?![0-9])"
+)
+FILENAME_DATE_RE = re.compile(r"(?<![0-9])(1[5-9][0-9]{2}|20[0-9]{2})"
+                              r"[-_/]?([0-9]{2})[-_/]?([0-9]{2})(?![0-9])")
+FILENAME_YEAR_RE = re.compile(r"(?<![0-9])(1[5-9][0-9]{2}|20[0-9]{2})(?![0-9])")
+
+
+class ArchiveError(Exception):
+    """Unsafe or unreadable archive member."""
+
+
+def member_name(info):
+    # Zip names without the UTF-8 flag are Shift_JIS bytes read as cp437
+    if info.flag_bits & 0x800:
+        return info.filename
+    try:
+        return info.filename.encode("cp437").decode("cp932")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return info.filename
+
+
+def check_member(info, name):
+    # Reject traversal, absolute paths, links, and oversized members
+    path = PurePosixPath(name)
+    if path.is_absolute() or ".." in path.parts or "\\" in name:
+        raise ArchiveError(f"unsafe member path {name!r}")
+    mode = (info.external_attr >> 16) & 0o170000
+    if mode == 0o120000:
+        raise ArchiveError(f"symlink member {name!r}")
+    if info.file_size > MAX_MEMBER_BYTES:
+        raise ArchiveError(f"member too large {name!r}: {info.file_size}")
+    if info.flag_bits & 0x1:
+        raise ArchiveError(f"encrypted member {name!r}")
+
+
+def parse_date(text, name):
+    # Prefer a header date, then filename date, then bare years. A zero
+    # month or day in the source means unknown and is kept as 00, so a
+    # partial date such as 1607/06/00 stays 1607-06-00.
+    for source, match in (
+        ("header", DATE_LINE_RE.search(text)),
+        ("filename", FILENAME_DATE_RE.search(name)),
+    ):
+        if match:
+            year, month, day = (int(part) for part in match.groups())
+            if not 1 <= month <= 12:
+                month, day = 0, 0
+            elif day:
+                try:
+                    datetime.date(year, month, day)
+                except ValueError:
+                    day = 0
+            partial = month == 0 or day == 0
+            return (f"{year:04d}-{month:02d}-{day:02d}",
+                    source + "-partial" if partial else source)
+    for source, match in (
+        ("header-year", YEAR_LINE_RE.search(text)),
+        ("filename-year", FILENAME_YEAR_RE.search(name)),
+    ):
+        if match:
+            return f"{int(match.group(1)):04d}", source
+    return None, None
+
+
+def bucket_of(date_text):
+    # Era buckets by western year; 1868 and 1912 are transition years
+    if date_text is None:
+        return "unknown"
+    year = int(date_text[:4])
+    if year <= 1867:
+        return "edo_to_1867"
+    if year <= 1911:
+        return "1868_1911"
+    if year <= MAX_YEAR:
+        return "1912_1926"
+    return "after_1926"
+
+
+def rss_mb():
+    # Peak resident set size in MiB (ru_maxrss is KiB on Linux)
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+
+
+def should_spill(current_mb, limit_mb):
+    # Disk escape trigger: metadata already streams to disk, so the run
+    # checkpoints and stops instead of growing memory without bound
+    return current_mb > limit_mb
+
+
+def write_checkpoint(path, state):
+    # Atomic checkpoint replace so a crash never leaves a torn file
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(state, ensure_ascii=False, sort_keys=True),
+                   encoding="utf-8")
+    tmp.replace(path)
+
+
+def new_aggregates():
+    # Counters only; nothing per-game is held in memory
+    return {
+        "members": 0,
+        "files": 0,
+        "bytes": 0,
+        "extensions": {},
+        "buckets": {},
+        "date_sources": {},
+        "decode_errors": 0,
+        "duplicate_hashes": 0,
+        "years": {},
+    }
+
+
+def analyse(args):
+    # Stream the archive once, metadata to disk, aggregates in memory
+    checkpoint = Path(args.checkpoint)
+    metadata_path = Path(args.metadata)
+    aggregates = new_aggregates()
+    start_index = 0
+    seen_hashes = set()
+    if args.resume and checkpoint.is_file():
+        state = json.loads(checkpoint.read_text(encoding="utf-8"))
+        aggregates = state["aggregates"]
+        start_index = state["next_index"]
+        # Roll the metadata file back to the checkpointed length, then
+        # rebuild the hash set from disk rather than from memory
+        with metadata_path.open("r+b") as handle:
+            handle.truncate(state["metadata_len"])
+        with metadata_path.open(encoding="utf-8") as handle:
+            for line in handle:
+                seen_hashes.add(json.loads(line)["sha256"])
+        metadata = metadata_path.open("a", encoding="utf-8")
+    else:
+        metadata = metadata_path.open("w", encoding="utf-8")
+
+    archive = zipfile.ZipFile(args.zip)
+    infos = archive.infolist()
+    try:
+        for index in range(start_index, len(infos)):
+            info = infos[index]
+            name = member_name(info)
+            check_member(info, name)
+            aggregates["members"] += 1
+            if info.is_dir():
+                continue
+            # Read one member fully; the size bound above caps memory
+            with archive.open(info) as handle:
+                data = handle.read()
+            digest = hashlib.sha256(data).hexdigest()
+            if digest in seen_hashes:
+                aggregates["duplicate_hashes"] += 1
+            seen_hashes.add(digest)
+            try:
+                text = data.decode("cp932")
+                decode_ok = True
+            except UnicodeDecodeError:
+                text = data.decode("cp932", errors="replace")
+                decode_ok = False
+                aggregates["decode_errors"] += 1
+            date_text, date_source = parse_date(text, name)
+            bucket = bucket_of(date_text)
+            extension = PurePosixPath(name).suffix.lower() or "(none)"
+            aggregates["files"] += 1
+            aggregates["bytes"] += len(data)
+            for table, key in (
+                ("extensions", extension),
+                ("buckets", bucket),
+                ("date_sources", date_source or "none"),
+            ):
+                cell = aggregates[table].setdefault(
+                    key, {"files": 0, "bytes": 0})
+                cell["files"] += 1
+                cell["bytes"] += len(data)
+            if date_text:
+                year = date_text[:4]
+                cell = aggregates["years"].setdefault(
+                    year, {"files": 0, "bytes": 0})
+                cell["files"] += 1
+                cell["bytes"] += len(data)
+            # Per-game metadata goes to disk immediately
+            metadata.write(json.dumps({
+                "index": index,
+                "name": name,
+                "bytes": len(data),
+                "sha256": digest,
+                "date": date_text,
+                "date_source": date_source,
+                "bucket": bucket,
+                "decode_ok": decode_ok,
+            }, ensure_ascii=False) + "\n")
+            if (index + 1) % CHECKPOINT_EVERY == 0:
+                metadata.flush()
+                write_checkpoint(checkpoint, {
+                    "next_index": index + 1,
+                    "metadata_len": metadata_path.stat().st_size,
+                    "aggregates": aggregates,
+                })
+                if should_spill(rss_mb(), args.memory_limit_mb):
+                    print(f"memory limit exceeded at member {index + 1}; "
+                          "checkpoint saved, resume with --resume",
+                          file=sys.stderr)
+                    return 3
+    finally:
+        metadata.flush()
+        metadata.close()
+        archive.close()
+    write_checkpoint(checkpoint, {
+        "next_index": len(infos),
+        "metadata_len": metadata_path.stat().st_size,
+        "aggregates": aggregates,
+        "complete": True,
+    })
+    print(json.dumps(aggregates, ensure_ascii=False, indent=2,
+                     sort_keys=True))
+    return 0
+
+
+def extract(args):
+    # Write selected records byte for byte, sorted by date then member
+    # name, under <out-dir>/<YYYY>/<YYYY-MM-DD>-<member stem>.ki2, plus
+    # an index.json naming every file, its date, and its archive member
+    checkpoint = Path(args.checkpoint)
+    out_dir = Path(args.out_dir)
+    selected = []
+    with Path(args.metadata).open(encoding="utf-8") as handle:
+        for line in handle:
+            row = json.loads(line)
+            if (row["date"] and int(row["date"][:4]) <= args.max_year
+                    and row["name"].lower().endswith(".ki2")):
+                selected.append(row)
+    selected.sort(key=lambda row: (row["date"], row["name"]))
+    start = 0
+    if args.resume and checkpoint.is_file():
+        start = json.loads(
+            checkpoint.read_text(encoding="utf-8"))["next_position"]
+    archive = zipfile.ZipFile(args.zip)
+    infos = archive.infolist()
+    entries = []
+    try:
+        for position, row in enumerate(selected):
+            stem = PurePosixPath(row["name"]).stem
+            relative = f"{row['date'][:4]}/{row['date']}-{stem}.ki2"
+            entries.append({
+                "file": relative,
+                "date": row["date"],
+                "archive_member": row["name"],
+                "bytes": row["bytes"],
+                "sha256": row["sha256"],
+            })
+            if position < start:
+                continue
+            info = infos[row["index"]]
+            check_member(info, member_name(info))
+            with archive.open(info) as handle:
+                data = handle.read()
+            # Refuse to write anything the analysis did not measure
+            if hashlib.sha256(data).hexdigest() != row["sha256"]:
+                raise ArchiveError(f"hash mismatch for {row['name']!r}")
+            target = out_dir / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            if (position + 1) % CHECKPOINT_EVERY == 0:
+                write_checkpoint(checkpoint, {
+                    "next_position": position + 1,
+                    "games": len(selected),
+                })
+                if should_spill(rss_mb(), args.memory_limit_mb):
+                    print("memory limit exceeded; checkpoint saved, "
+                          "resume with --resume", file=sys.stderr)
+                    return 3
+    finally:
+        archive.close()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    index = {"format": "kifu-test-ki2-index/1", "games": entries}
+    (out_dir / "index.json").write_text(
+        json.dumps(index, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8")
+    write_checkpoint(checkpoint, {
+        "next_position": len(selected),
+        "games": len(selected),
+        "complete": True,
+    })
+    print(json.dumps({
+        "games": len(selected),
+        "bytes": sum(row["bytes"] for row in selected),
+        "date_min": selected[0]["date"] if selected else None,
+        "date_max": selected[-1]["date"] if selected else None,
+        "index_bytes": (out_dir / "index.json").stat().st_size,
+    }, ensure_ascii=False, sort_keys=True))
+    return 0
+
+
+def main(argv):
+    # Checkpoint is mandatory: long runs without one are refused
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    analyse_parser = sub.add_parser("analyse")
+    analyse_parser.add_argument("--zip", required=True)
+    analyse_parser.add_argument("--checkpoint", required=True)
+    analyse_parser.add_argument("--metadata", required=True)
+    analyse_parser.add_argument("--memory-limit-mb", type=float,
+                                default=512)
+    analyse_parser.add_argument("--resume", action="store_true")
+    extract_parser = sub.add_parser("extract")
+    extract_parser.add_argument("--zip", required=True)
+    extract_parser.add_argument("--checkpoint", required=True)
+    extract_parser.add_argument("--metadata", required=True)
+    extract_parser.add_argument("--out-dir", required=True)
+    extract_parser.add_argument("--max-year", type=int, default=MAX_YEAR)
+    extract_parser.add_argument("--memory-limit-mb", type=float,
+                                default=512)
+    extract_parser.add_argument("--resume", action="store_true")
+    args = parser.parse_args(argv)
+    if args.command == "analyse":
+        return analyse(args)
+    if args.command == "extract":
+        return extract(args)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

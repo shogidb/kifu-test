@@ -1,9 +1,14 @@
 # AGENTS.md
 
-- Shogi kifu database under CC0 1.0. Public text in English only.
-- Game records use the CSA V2.2 format defined in `README.md`, one game
-  per `data/*.csa` file; every data file needs a provenance entry in
-  `data/sources.json`. Data of unknown origin is never imported.
+- Shogi kifu database, Edo through Taisho (header year at most 1926).
+  Public text in English only. Own material is CC0 1.0; imported
+  collections record their licence status in the manifest and are
+  never silently claimed as CC0.
+- Imported records stay in KI2 format byte for byte under
+  `data/<collection>/`, split by year and named by header date, with an
+  `index.json`. CSA V2.2 records live as `data/*.csa`. Every record is
+  covered by a provenance entry in `data/sources.json`. Data of
+  unknown origin is never imported.
 - Formal tests in `test/`, expectations from CSA notation and the format
   definition, never from validator output.
 - Gate: `python3 tools/validate_kifu.py` and

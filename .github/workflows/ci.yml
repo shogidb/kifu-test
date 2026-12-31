@@ -8,6 +8,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python3 -m py_compile tools/validate_kifu.py test/test_validate_kifu.py
+      - run: python3 -m py_compile tools/validate_kifu.py tools/extract_2chkifu.py test/test_validate_kifu.py test/test_ki2_collection.py test/test_extract_2chkifu.py
       - run: python3 tools/validate_kifu.py
       - run: python3 -m unittest discover -s test -v

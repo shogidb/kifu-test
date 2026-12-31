@@ -6,6 +6,7 @@ and the format definition in README.md, not from any kifu producer.
 """
 
 import datetime
+import hashlib
 import json
 import re
 import sys
@@ -15,7 +16,12 @@ from urllib.parse import urlparse
 # Format constants
 HEADER = "V2.2"
 MANIFEST_FORMAT = "kifu-test-sources/1"
+MANIFEST_FORMAT_V2 = "kifu-test-sources/2"
+INDEX_FORMAT = "kifu-test-ki2-index/1"
 REQUIRED_LICENSE = "CC0-1.0"
+# A collection may honestly record that its terms are not verified yet;
+# it must never silently claim CC0
+LICENSE_STATUSES = {"CC0-1.0", "public-domain", "unverified"}
 
 # CSA piece codes, unpromoted and promoted
 PIECES = {
@@ -47,6 +53,15 @@ MOVE_RE = re.compile(r"^([+-])([0-9]{2})([1-9][1-9])([A-Z]{2})$")
 TIME_RE = re.compile(r"^T(?:0|[1-9][0-9]*)$")
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 SQUARE_RE = re.compile(r"^[1-9][1-9]$")
+KI2_HEADER_DATE_RE = re.compile(
+    r"(?:開始日時|対局日時|対局日|日時)\s*[:：]\s*"
+    r"([0-9]{4})[/\-年]([0-9]{1,2})[/\-月]\.?([0-9]{1,2})"
+)
+PARTIAL_DATE_RE = re.compile(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})$")
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+KI2_FILE_RE = re.compile(
+    r"^([0-9]{4})/([0-9]{4}-[0-9]{2}-[0-9]{2})-([^/\s.][^/\s]*)\.ki2$"
+)
 
 
 class KifuError(Exception):
@@ -334,14 +349,30 @@ def validate_manifest(root):
     except (json.JSONDecodeError, ValueError) as error:
         raise KifuError(f"manifest is not valid JSON: {error}", manifest_path) from error
 
-    # Manifest shape
-    if not isinstance(manifest, dict) or set(manifest) != {"format", "sources"}:
+    # Manifest shape: v1 lists CSA files only, v2 adds KI2 collections
+    if not isinstance(manifest, dict):
+        raise KifuError("manifest must be an object", manifest_path)
+    if manifest.get("format") == MANIFEST_FORMAT:
+        if set(manifest) != {"format", "sources"}:
+            raise KifuError(
+                "v1 manifest must hold exactly 'format' and 'sources'",
+                manifest_path,
+            )
+        collections = []
+    elif manifest.get("format") == MANIFEST_FORMAT_V2:
+        if set(manifest) != {"format", "sources", "collections"}:
+            raise KifuError(
+                "v2 manifest must hold exactly 'format', 'sources', and "
+                "'collections'", manifest_path,
+            )
+        collections = manifest["collections"]
+        if not isinstance(collections, list):
+            raise KifuError(
+                "manifest 'collections' must be a list", manifest_path)
+    else:
         raise KifuError(
-            "manifest must be an object with exactly 'format' and 'sources'",
-            manifest_path,
-        )
-    if manifest["format"] != MANIFEST_FORMAT:
-        raise KifuError(f"manifest format must be {MANIFEST_FORMAT!r}", manifest_path)
+            f"manifest format must be {MANIFEST_FORMAT!r} or "
+            f"{MANIFEST_FORMAT_V2!r}", manifest_path)
     if not isinstance(manifest["sources"], list):
         raise KifuError("manifest 'sources' must be a list", manifest_path)
 
@@ -422,35 +453,295 @@ def validate_manifest(root):
             raise KifuError(f"duplicate manifest entry for {name!r}", manifest_path)
         listed[name] = entry
 
-    # data/ holds only the manifest and the listed records
+    # Collections are validated for shape here and contents below
+    directories = set()
+    for collection in collections:
+        _validate_collection_shape(collection, manifest_path)
+        if collection["directory"] in directories:
+            raise KifuError(
+                f"duplicate collection directory "
+                f"{collection['directory']!r}", manifest_path)
+        directories.add(collection["directory"])
+
+    # data/ holds only the manifest, listed CSA records, and the
+    # declared collection directories
     entries = list(data_dir.iterdir()) if data_dir.is_dir() else []
     on_disk = {path.name for path in entries if path.is_file()}
-    for path in sorted(entries, key=lambda item: item.name):
-        if path.is_dir():
-            raise KifuError(
-                f"data directory must not contain subdirectory {path.name!r}",
-                manifest_path,
-            )
+    subdirectories = {path.name for path in entries if path.is_dir()}
+    for name in sorted(subdirectories - directories):
+        raise KifuError(
+            f"data directory must not contain undeclared subdirectory "
+            f"{name!r}", manifest_path)
+    for name in sorted(directories - subdirectories):
+        raise KifuError(
+            f"manifest lists missing collection directory {name!r}",
+            manifest_path)
     for name in sorted(on_disk - set(listed) - {"sources.json"}):
         raise KifuError(
             f"data file {name!r} is not a listed .csa record", manifest_path
         )
     for name in sorted(set(listed) - on_disk):
         raise KifuError(f"manifest lists missing data file {name!r}", manifest_path)
-    return listed
+    return listed, collections
+
+
+def _canonical_string(value):
+    # Non-empty string without surrounding whitespace
+    return (isinstance(value, str) and bool(value)
+            and value == value.strip())
+
+
+def _positive_int(value):
+    # JSON true is an int subclass; exclude it explicitly
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
+def _validate_collection_shape(collection, manifest_path):
+    # One imported collection: provenance, archive identity, selection
+    if not isinstance(collection, dict):
+        raise KifuError("collection entry must be an object", manifest_path)
+    required = {
+        "id", "format", "directory", "title", "author", "source",
+        "retrieved", "license_status", "archive", "selection",
+    }
+    if not required <= set(collection) <= required | {"notes"}:
+        raise KifuError(
+            f"collection keys must be {sorted(required)} plus optional "
+            f"'notes', got {sorted(collection)}", manifest_path)
+    for key in ("id", "directory", "title", "author", "source", "notes"):
+        if key in collection and not _canonical_string(collection[key]):
+            raise KifuError(
+                f"collection {key!r} must be a non-empty string without "
+                "surrounding whitespace", manifest_path)
+    if collection["format"] != "KI2":
+        raise KifuError(
+            f"collection format must be 'KI2', got "
+            f"{collection['format']!r}", manifest_path)
+    if (Path(collection["directory"]).name != collection["directory"]
+            or collection["directory"].startswith(".")
+            or any(char.isspace() for char in collection["directory"])):
+        raise KifuError(
+            "collection directory must be a plain directory name",
+            manifest_path)
+    if collection["license_status"] not in LICENSE_STATUSES:
+        raise KifuError(
+            f"collection license_status must be one of "
+            f"{sorted(LICENSE_STATUSES)}", manifest_path)
+    _check_source_url(collection["source"], manifest_path)
+    retrieved = collection["retrieved"]
+    valid_date = isinstance(retrieved, str) and bool(DATE_RE.match(retrieved))
+    if valid_date:
+        try:
+            datetime.date.fromisoformat(retrieved)
+        except ValueError:
+            valid_date = False
+    if not valid_date:
+        raise KifuError(
+            "collection 'retrieved' must be a real date (YYYY-MM-DD)",
+            manifest_path)
+    archive = collection["archive"]
+    if (not isinstance(archive, dict)
+            or set(archive) != {"name", "bytes", "sha256", "files",
+                                "expanded_bytes"}
+            or not _canonical_string(archive["name"])
+            or not _positive_int(archive["bytes"])
+            or not _positive_int(archive["files"])
+            or not _positive_int(archive["expanded_bytes"])
+            or not isinstance(archive["sha256"], str)
+            or not SHA256_RE.match(archive["sha256"])):
+        raise KifuError(
+            "collection archive must name the archive file with positive "
+            "byte/file counts and a sha256 digest", manifest_path)
+    selection = collection["selection"]
+    if (not isinstance(selection, dict)
+            or set(selection) != {"rule", "max_year", "games", "bytes",
+                                  "date_min", "date_max"}
+            or not _canonical_string(selection["rule"])
+            or not _positive_int(selection["max_year"])
+            or not _positive_int(selection["games"])
+            or not _positive_int(selection["bytes"])
+            or not _valid_partial_date(selection["date_min"])
+            or not _valid_partial_date(selection["date_max"])):
+        raise KifuError(
+            "collection selection must state its rule, max year, game "
+            "and byte counts, and partial-date bounds", manifest_path)
+
+
+def _valid_partial_date(value):
+    # YYYY-MM-DD where 00 month or day means unknown in the source
+    if not isinstance(value, str):
+        return False
+    match = PARTIAL_DATE_RE.match(value)
+    if not match:
+        return False
+    year, month, day = (int(part) for part in match.groups())
+    if month == 0:
+        return day == 0
+    if month > 12:
+        return False
+    if day == 0:
+        return True
+    try:
+        datetime.date(year, month, day)
+    except ValueError:
+        return False
+    return True
+
+
+def parse_ki2_header_date(text, source="<ki2>"):
+    # Header date normalised to YYYY-MM-DD with 00 for unknown parts
+    match = KI2_HEADER_DATE_RE.search(text)
+    if not match:
+        raise KifuError("KI2 record has no header date", source)
+    year, month, day = (int(part) for part in match.groups())
+    if not 1 <= month <= 12:
+        month, day = 0, 0
+    elif day:
+        try:
+            datetime.date(year, month, day)
+        except ValueError:
+            day = 0
+    return f"{year:04d}-{month:02d}-{day:02d}"
+
+
+def validate_collection(root, collection):
+    """Validate one KI2 collection against its index; return game count."""
+    directory = Path(root) / "data" / collection["directory"]
+    index_path = directory / "index.json"
+    if not index_path.is_file():
+        raise KifuError("missing collection index", index_path)
+    try:
+        index = json.loads(
+            _read_utf8(index_path),
+            object_pairs_hook=_object_no_duplicate_keys,
+        )
+    except (json.JSONDecodeError, ValueError) as error:
+        raise KifuError(
+            f"collection index is not valid JSON: {error}",
+            index_path) from error
+    if (not isinstance(index, dict)
+            or set(index) != {"format", "games"}
+            or index["format"] != INDEX_FORMAT
+            or not isinstance(index["games"], list)):
+        raise KifuError(
+            f"collection index must hold format {INDEX_FORMAT!r} and a "
+            "'games' list", index_path)
+
+    selection = collection["selection"]
+    listed = {}
+    seen_hashes = {}
+    seen_members = set()
+    total_bytes = 0
+    dates = []
+    previous_key = None
+    for entry in index["games"]:
+        if not isinstance(entry, dict) or set(entry) != {
+                "file", "date", "archive_member", "bytes", "sha256"}:
+            raise KifuError(
+                "index entry must hold file, date, archive_member, "
+                "bytes, and sha256", index_path)
+        name, date = entry["file"], entry["date"]
+        match = KI2_FILE_RE.match(name) if isinstance(name, str) else None
+        if not match or match.group(1) != date[:4] or match.group(2) != date:
+            raise KifuError(
+                f"index file {name!r} must be <YYYY>/<date>-<stem>.ki2 "
+                "matching its date", index_path)
+        if not _valid_partial_date(date):
+            raise KifuError(f"index date {date!r} is invalid", index_path)
+        if int(date[:4]) > selection["max_year"]:
+            raise KifuError(
+                f"index date {date!r} exceeds selection max_year "
+                f"{selection['max_year']}", index_path)
+        if (not _canonical_string(entry["archive_member"])
+                or not _positive_int(entry["bytes"])
+                or not isinstance(entry["sha256"], str)
+                or not SHA256_RE.match(entry["sha256"])):
+            raise KifuError(
+                f"index entry for {name!r} has invalid member, bytes, "
+                "or sha256", index_path)
+        if name in listed:
+            raise KifuError(f"duplicate index file {name!r}", index_path)
+        if entry["sha256"] in seen_hashes:
+            raise KifuError(
+                f"duplicate game content {name!r}; first seen as "
+                f"{seen_hashes[entry['sha256']]!r}", index_path)
+        if entry["archive_member"] in seen_members:
+            raise KifuError(
+                f"duplicate archive member "
+                f"{entry['archive_member']!r}", index_path)
+        key = (date, entry["archive_member"])
+        if previous_key is not None and key < previous_key:
+            raise KifuError(
+                "index games must be sorted by date then archive member",
+                index_path)
+        previous_key = key
+        listed[name] = entry
+        seen_hashes[entry["sha256"]] = name
+        seen_members.add(entry["archive_member"])
+        total_bytes += entry["bytes"]
+        dates.append(date)
+
+    # The collection directory holds only the index and listed records
+    on_disk = {
+        str(path.relative_to(directory))
+        for path in directory.rglob("*") if path.is_file()
+    }
+    for name in sorted(on_disk - set(listed) - {"index.json"}):
+        raise KifuError(
+            f"collection file {name!r} is not in the index", index_path)
+    for name in sorted(set(listed) - on_disk):
+        raise KifuError(f"index lists missing file {name!r}", index_path)
+
+    # Every record: exact bytes, Shift_JIS text, header date as indexed
+    for name, entry in listed.items():
+        path = directory / name
+        data = path.read_bytes()
+        if len(data) != entry["bytes"]:
+            raise KifuError(
+                f"byte count mismatch: index says {entry['bytes']}, "
+                f"file has {len(data)}", path)
+        if hashlib.sha256(data).hexdigest() != entry["sha256"]:
+            raise KifuError("sha256 mismatch with index", path)
+        try:
+            text = data.decode("cp932")
+        except UnicodeDecodeError as error:
+            raise KifuError(
+                f"KI2 record is not valid Shift_JIS: {error}",
+                path) from error
+        if parse_ki2_header_date(text, path) != entry["date"]:
+            raise KifuError(
+                f"header date does not match index date "
+                f"{entry['date']!r}", path)
+
+    # Selection totals in the manifest must match the index exactly
+    if len(listed) != selection["games"] or total_bytes != selection["bytes"]:
+        raise KifuError(
+            f"selection says {selection['games']} game(s), "
+            f"{selection['bytes']} byte(s); index holds {len(listed)} "
+            f"game(s), {total_bytes} byte(s)", index_path)
+    if dates and (min(dates) != selection["date_min"]
+                  or max(dates) != selection["date_max"]):
+        raise KifuError(
+            "selection date bounds do not match the index", index_path)
+    return len(listed)
 
 
 def validate_root(root):
     """Validate manifest and every listed record; return summary counts."""
     root = Path(root)
-    listed = validate_manifest(root)
+    listed, collections = validate_manifest(root)
     total_moves = 0
     # One game registry across every file: no cross-file duplicates
     seen_games = {}
     for name in sorted(listed):
         path = root / "data" / name
         total_moves += parse_kifu(_read_utf8(path), path, seen_games)
-    return len(listed), total_moves
+    # KI2 collections contribute games; their moves are not parsed here
+    collection_games = sum(
+        validate_collection(root, collection)
+        for collection in collections
+    )
+    return len(listed) + collection_games, total_moves
 
 
 def main(argv):
@@ -461,7 +752,7 @@ def main(argv):
     except KifuError as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
-    print(f"ok: {files} kifu file(s), {moves} move(s)")
+    print(f"ok: {files} kifu file(s), {moves} CSA move(s)")
     return 0
 
 

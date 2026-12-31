@@ -1,0 +1,205 @@
+"""Formal tests for KI2 collection validation.
+
+Expectations come from the collection format defined in README.md:
+records stay byte for byte in KI2 (Shift_JIS), filenames carry the
+header date with 00 for unknown month or day, and the manifest states
+provenance, archive identity, and selection totals exactly.
+"""
+
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import validate_kifu as vk  # noqa: E402
+
+# One partial-date record: June 1607, day unknown in the source
+RECORD = (
+    "開始日時：1607/06/00\r\n"
+    "先手：甲\r\n"
+    "後手：乙\r\n"
+    "\r\n"
+    "▲７六歩\r\n"
+).encode("cp932")
+RELATIVE = "1607/1607-06-00-1.ki2"
+
+
+def index_entry(data=RECORD, relative=RELATIVE, date="1607-06-00",
+                member="2chkifu/10000/1.KI2"):
+    # Index entry as the format definition requires
+    return {
+        "file": relative,
+        "date": date,
+        "archive_member": member,
+        "bytes": len(data),
+        "sha256": hashlib.sha256(data).hexdigest(),
+    }
+
+
+def collection(**overrides):
+    # One valid collection manifest entry, mutated per test
+    base = {
+        "id": "example-pre-1927",
+        "format": "KI2",
+        "directory": "ki2",
+        "title": "Example archive",
+        "author": "unknown",
+        "source": "https://example.org/archive.zip",
+        "retrieved": "2026-12-31",
+        "license_status": "unverified",
+        "archive": {
+            "name": "archive.zip",
+            "bytes": 1000,
+            "sha256": "0" * 64,
+            "files": 10,
+            "expanded_bytes": 2000,
+        },
+        "selection": {
+            "rule": "KI2 header date year at most 1926",
+            "max_year": 1926,
+            "games": 1,
+            "bytes": len(RECORD),
+            "date_min": "1607-06-00",
+            "date_max": "1607-06-00",
+        },
+    }
+    base.update(overrides)
+    return base
+
+
+class CollectionTest(unittest.TestCase):
+    def make_root(self, entries, files, coll=None):
+        # Temporary root with v2 manifest, index, and record files
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        (root / "data" / "ki2").mkdir(parents=True)
+        manifest = {
+            "format": "kifu-test-sources/2",
+            "sources": [],
+            "collections": [coll or collection()],
+        }
+        (root / "data" / "sources.json").write_text(
+            json.dumps(manifest), encoding="utf-8")
+        index = {"format": "kifu-test-ki2-index/1", "games": entries}
+        (root / "data" / "ki2" / "index.json").write_text(
+            json.dumps(index), encoding="utf-8")
+        for name, data in files.items():
+            path = root / "data" / "ki2" / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        return root
+
+    def test_valid_collection(self):
+        root = self.make_root([index_entry()], {RELATIVE: RECORD})
+        self.assertEqual(vk.validate_root(root), (1, 0))
+
+    def test_header_date_mismatch_rejected(self):
+        other = RECORD.replace("1607".encode(), "1608".encode())
+        entry = index_entry(data=other)
+        root = self.make_root([entry], {RELATIVE: other})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_hash_mismatch_rejected(self):
+        tampered = RECORD.replace("甲".encode("cp932"),
+                                  "丙".encode("cp932"))
+        root = self.make_root([index_entry()], {RELATIVE: tampered})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_unlisted_collection_file_rejected(self):
+        root = self.make_root(
+            [index_entry()],
+            {RELATIVE: RECORD, "1607/stray.ki2": RECORD})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_missing_listed_file_rejected(self):
+        root = self.make_root([index_entry()], {})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_selection_total_mismatch_rejected(self):
+        coll = collection()
+        coll["selection"]["games"] = 2
+        root = self.make_root([index_entry()], {RELATIVE: RECORD}, coll)
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_date_after_max_year_rejected(self):
+        record = RECORD.replace("1607".encode(), "1927".encode())
+        relative = "1927/1927-06-00-1.ki2"
+        entry = index_entry(data=record, relative=relative,
+                            date="1927-06-00")
+        coll = collection()
+        coll["selection"].update({
+            "bytes": len(record),
+            "date_min": "1927-06-00",
+            "date_max": "1927-06-00",
+        })
+        root = self.make_root([entry], {relative: record}, coll)
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_duplicate_content_rejected(self):
+        second = index_entry(
+            relative="1607/1607-06-00-2.ki2",
+            member="2chkifu/10000/2.KI2")
+        root = self.make_root(
+            [index_entry(), second],
+            {RELATIVE: RECORD, "1607/1607-06-00-2.ki2": RECORD})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_unsorted_index_rejected(self):
+        later = RECORD.replace("1607".encode(), "1608".encode())
+        entries = [
+            index_entry(data=later, relative="1608/1608-06-00-2.ki2",
+                        date="1608-06-00",
+                        member="2chkifu/10000/2.KI2"),
+            index_entry(),
+        ]
+        root = self.make_root(
+            entries, {RELATIVE: RECORD, "1608/1608-06-00-2.ki2": later})
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_unknown_license_status_rejected(self):
+        root = self.make_root(
+            [index_entry()], {RELATIVE: RECORD},
+            collection(license_status="free"))
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+    def test_undeclared_subdirectory_rejected(self):
+        root = self.make_root([index_entry()], {RELATIVE: RECORD})
+        (root / "data" / "other").mkdir()
+        with self.assertRaises(vk.KifuError):
+            vk.validate_root(root)
+
+
+class PartialDateTest(unittest.TestCase):
+    def test_partial_dates(self):
+        self.assertTrue(vk._valid_partial_date("1607-06-00"))
+        self.assertTrue(vk._valid_partial_date("1607-00-00"))
+        self.assertFalse(vk._valid_partial_date("1607-13-00"))
+        self.assertFalse(vk._valid_partial_date("1607-00-15"))
+        self.assertFalse(vk._valid_partial_date("1900-02-29"))
+
+    def test_header_date_normalisation(self):
+        self.assertEqual(
+            vk.parse_ki2_header_date("開始日時：1607/06/00"), "1607-06-00")
+        self.assertEqual(
+            vk.parse_ki2_header_date("開始日時：1926/00/.00"), "1926-00-00")
+        self.assertEqual(
+            vk.parse_ki2_header_date("開始日時：1926/12/24"), "1926-12-24")
+        with self.assertRaises(vk.KifuError):
+            vk.parse_ki2_header_date("先手：甲")
+
+
+if __name__ == "__main__":
+    unittest.main()
