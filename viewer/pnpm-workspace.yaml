@@ -1,0 +1,3 @@
+allowBuilds:
+  nx: true
+blockExoticSubdeps: false
