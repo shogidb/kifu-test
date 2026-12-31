@@ -736,7 +736,7 @@ def parse_ki2_moves(text, source="<ki2>", anomalies=None):
     return moves
 
 
-AUDIT_FORMAT = "kifu-test-ki2-audit/2"
+AUDIT_FORMAT = "kifu-test-ki2-audit/3"
 # Japan adopted the Gregorian calendar from 1873; earlier header dates
 # are lunisolar dates taken as given, counted here but not converted
 GREGORIAN_ADOPTION_YEAR = 1873
@@ -750,6 +750,10 @@ KI2_PLAYER_ROLES = ("先手", "後手", "下手", "上手")
 # differ only by this prefix are usually different people, so the audit
 # lists them as confusable candidates, never as the same player
 KI2_GENERATION_PREFIX_RE = re.compile(r"^(?:初|[一二三四五六七八九十]+)代")
+# Handicap field and roles as written; a record naming the handicap
+# roles without the handicap field is listed in the audit as found
+KI2_HANDICAP_FIELD = "手合割"
+KI2_HANDICAP_ROLES = ("下手", "上手")
 
 
 def parse_ki2_header(text):
@@ -850,12 +854,17 @@ def _new_audit(directory):
         "raw_invalid_calendar_date": [],
         "ending_move_count_mismatch": [],
         "trailing_content_after_ending": [],
+        "header_anomalies": [],
         "_full_date": 0,
         "_pre_1873": 0,
         "_header_fields": {},
         "_header_non_field_lines": {},
         "_player_names": {},
         "_player_roles": {},
+        "_comments": {
+            "occurrences": 0, "games": 0, "distinct": set(),
+            "positions": {}, "shapes": {}, "prefixes": {},
+        },
     }
 
 
@@ -923,6 +932,98 @@ def _audit_record(audit, entry, text, anomalies):
     for line in non_field:
         audit["_header_non_field_lines"][line] = (
             audit["_header_non_field_lines"].get(line, 0) + 1)
+    # Header anomalies per record, as written: empty values, fields
+    # held more than once with all their values, handicap roles with
+    # no handicap field, and a starting-position diagram (board lines
+    # among the non-field lines, listed verbatim with them)
+    values_by_field = {}
+    for name, value in fields:
+        values_by_field.setdefault(name, []).append(value)
+        if value == "":
+            audit["header_anomalies"].append({
+                "file": entry["file"], "kind": "empty_field_value",
+                "field": name,
+            })
+    for name, values in values_by_field.items():
+        if len(values) > 1:
+            audit["header_anomalies"].append({
+                "file": entry["file"], "kind": "duplicate_field",
+                "field": name, "values": values,
+            })
+    roles = [role for role in KI2_HANDICAP_ROLES
+             if role in values_by_field]
+    if roles and KI2_HANDICAP_FIELD not in values_by_field:
+        audit["header_anomalies"].append({
+            "file": entry["file"],
+            "kind": "handicap_roles_without_handicap_field",
+            "roles": roles,
+        })
+    if any(line.startswith(("|", "+---")) for line in non_field):
+        audit["header_anomalies"].append({
+            "file": entry["file"], "kind": "starting_position_diagram",
+            "lines": non_field,
+        })
+    _audit_comments(audit, text)
+
+
+def _audit_comments(audit, text):
+    # Comment line vocabulary as written, measured not defined: every
+    # line starting with *, by position (header, move section, after
+    # the ending) and by mechanical shape. A field-like comment splits
+    # at its first colon like a header field and its prefix is counted
+    # with distinct and empty values; a versus line names both
+    # players; anything else is free text. Distinct texts are counted,
+    # never listed, so the audit stays bounded by vocabulary shape
+    comments = audit["_comments"]
+    started = ended = False
+    record_shapes = set()
+    record_prefixes = set()
+    record_comments = 0
+    for raw in text.splitlines():
+        line = raw.strip()
+        if line.startswith(("▲", "△")):
+            started = True
+        elif line.startswith("まで"):
+            ended = True
+        if not line.startswith("*"):
+            continue
+        content = line[1:]
+        record_comments += 1
+        comments["occurrences"] += 1
+        comments["distinct"].add(content)
+        position = ("after_ending" if ended
+                    else "move_section" if started else "header")
+        comments["positions"][position] = (
+            comments["positions"].get(position, 0) + 1)
+        match = KI2_HEADER_FIELD_RE.match(content)
+        if match:
+            shape = "field_like"
+            prefix, value = match.group(1), match.group(2)
+            stats = comments["prefixes"].setdefault(prefix, {
+                "games": 0, "occurrences": 0, "values": set(),
+                "empty_values": 0,
+            })
+            if prefix not in record_prefixes:
+                stats["games"] += 1
+                record_prefixes.add(prefix)
+            stats["occurrences"] += 1
+            stats["values"].add(value)
+            if value == "":
+                stats["empty_values"] += 1
+        elif "vs" in content:
+            shape = "versus"
+        else:
+            shape = "free_text"
+        shape_stats = comments["shapes"].setdefault(shape, {
+            "games": 0, "occurrences": 0, "distinct": set(),
+        })
+        if shape not in record_shapes:
+            shape_stats["games"] += 1
+            record_shapes.add(shape)
+        shape_stats["occurrences"] += 1
+        shape_stats["distinct"].add(content)
+    if record_comments:
+        comments["games"] += 1
 
 
 def _finish_audit(audit):
@@ -964,6 +1065,32 @@ def _finish_audit(audit):
         ],
     }
     audit["player_name_candidates"] = _player_name_candidates(player_names)
+    # Comment vocabulary summary: shapes and field-like prefixes only
+    comments = audit.pop("_comments")
+    audit["comment_lines"] = {
+        "occurrences": comments["occurrences"],
+        "games": comments["games"],
+        "distinct": len(comments["distinct"]),
+        "positions": dict(sorted(comments["positions"].items())),
+        "shapes": {
+            shape: {
+                "games": stats["games"],
+                "occurrences": stats["occurrences"],
+                "distinct": len(stats["distinct"]),
+            }
+            for shape, stats in sorted(comments["shapes"].items())
+        },
+        "prefixes": [
+            {
+                "prefix": prefix,
+                "games": stats["games"],
+                "occurrences": stats["occurrences"],
+                "distinct_values": len(stats["values"]),
+                "empty_values": stats["empty_values"],
+            }
+            for prefix, stats in sorted(comments["prefixes"].items())
+        ],
+    }
     # Replace accumulators with the published counts
     audit["counts"] = {
         "full_date": audit.pop("_full_date"),
@@ -983,6 +1110,24 @@ def _finish_audit(audit):
         "distinct_player_names": audit["player_names"]["distinct"],
         "player_name_candidate_pairs": len(
             audit["player_name_candidates"]),
+        "empty_field_values": sum(
+            1 for entry in audit["header_anomalies"]
+            if entry["kind"] == "empty_field_value"),
+        "duplicate_fields": sum(
+            1 for entry in audit["header_anomalies"]
+            if entry["kind"] == "duplicate_field"),
+        "handicap_roles_without_handicap_field": sum(
+            1 for entry in audit["header_anomalies"]
+            if entry["kind"]
+            == "handicap_roles_without_handicap_field"),
+        "starting_position_diagrams": sum(
+            1 for entry in audit["header_anomalies"]
+            if entry["kind"] == "starting_position_diagram"),
+        "comment_line_occurrences": audit["comment_lines"]["occurrences"],
+        "games_with_comment_lines": audit["comment_lines"]["games"],
+        "distinct_comment_lines": audit["comment_lines"]["distinct"],
+        "distinct_comment_prefixes": len(
+            audit["comment_lines"]["prefixes"]),
     }
     return audit
 

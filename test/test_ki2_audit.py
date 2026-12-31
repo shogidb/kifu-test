@@ -84,6 +84,16 @@ class AuditFixtureTest(unittest.TestCase):
             # 甲 and 乙, one edit apart, so one candidate pair
             "distinct_player_names": 2,
             "player_name_candidate_pairs": 1,
+            # No empty or duplicate fields, no handicap roles, no
+            # diagram, and no comment lines in these fixtures
+            "empty_field_values": 0,
+            "duplicate_fields": 0,
+            "handicap_roles_without_handicap_field": 0,
+            "starting_position_diagrams": 0,
+            "comment_line_occurrences": 0,
+            "games_with_comment_lines": 0,
+            "distinct_comment_lines": 0,
+            "distinct_comment_prefixes": 0,
         })
         self.assertEqual(audit["unknown_month"], [
             {"file": "1600/1607-00-00-kou-otsu.ki2", "date": "1607-00-00"}])
@@ -179,6 +189,71 @@ class AuditFixtureTest(unittest.TestCase):
         self.assertEqual(pairs[("根岸　勇", "根岸勇")], [
             "whitespace_only_difference", "edit_distance_one"])
         self.assertEqual(pairs[("甲", "甲・乙")], ["containment"])
+
+
+    def test_header_anomalies_and_comment_vocabulary_listed(self):
+        root = self.make_root([
+            ("1900/1926-01-01-kou-otsu.ki2", "1926-01-01",
+             ki2_record("1926/01/01", header=[
+                 "*棋戦詳細：", "*「甲」vs「乙」",
+                 "場所：", "場所：江戸", "持ち時間：",
+                 "下手：甲", "上手：乙",
+                 "+---------------------------+",
+                 "| ・ ・ ・ ・ ・ ・ ・ ・ ・|一",
+             ])),
+            ("1900/1926-01-02-kou-otsu.ki2", "1926-01-02",
+             ki2_record("1926/01/02",
+                        moves="▲７六歩\n*好手\n△３四歩",
+                        header=[
+                            "*棋戦詳細：甲棋戦", "手合割：平手",
+                            "下手：甲", "上手：乙",
+                        ])),
+        ])
+        audit = audit_ki2.build_audit(root)
+        # Every anomaly of the first record, in written order; the
+        # second record names the handicap field, so it adds none
+        self.assertEqual(audit["header_anomalies"], [
+            {"file": "1900/1926-01-01-kou-otsu.ki2",
+             "kind": "empty_field_value", "field": "場所"},
+            {"file": "1900/1926-01-01-kou-otsu.ki2",
+             "kind": "empty_field_value", "field": "持ち時間"},
+            {"file": "1900/1926-01-01-kou-otsu.ki2",
+             "kind": "duplicate_field", "field": "場所",
+             "values": ["", "江戸"]},
+            {"file": "1900/1926-01-01-kou-otsu.ki2",
+             "kind": "handicap_roles_without_handicap_field",
+             "roles": ["下手", "上手"]},
+            {"file": "1900/1926-01-01-kou-otsu.ki2",
+             "kind": "starting_position_diagram",
+             "lines": ["+---------------------------+",
+                       "| ・ ・ ・ ・ ・ ・ ・ ・ ・|一"]},
+        ])
+        # Comment vocabulary: one field-like prefix with an empty and
+        # a filled value, one versus line, one free-text move comment
+        self.assertEqual(audit["comment_lines"], {
+            "occurrences": 4,
+            "games": 2,
+            "distinct": 4,
+            "positions": {"header": 3, "move_section": 1},
+            "shapes": {
+                "field_like": {"games": 2, "occurrences": 2,
+                               "distinct": 2},
+                "free_text": {"games": 1, "occurrences": 1,
+                              "distinct": 1},
+                "versus": {"games": 1, "occurrences": 1, "distinct": 1},
+            },
+            "prefixes": [{
+                "prefix": "棋戦詳細", "games": 2, "occurrences": 2,
+                "distinct_values": 2, "empty_values": 1,
+            }],
+        })
+        self.assertEqual(audit["counts"]["empty_field_values"], 2)
+        self.assertEqual(audit["counts"]["duplicate_fields"], 1)
+        self.assertEqual(
+            audit["counts"]["handicap_roles_without_handicap_field"], 1)
+        self.assertEqual(audit["counts"]["starting_position_diagrams"], 1)
+        self.assertEqual(audit["counts"]["comment_line_occurrences"], 4)
+        self.assertEqual(audit["counts"]["distinct_comment_prefixes"], 1)
 
 
 class CommittedAuditTest(unittest.TestCase):

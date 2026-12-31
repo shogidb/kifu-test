@@ -1,14 +1,134 @@
 {
   "collection_directory": "ki2",
+  "comment_lines": {
+    "distinct": 6715,
+    "games": 3312,
+    "occurrences": 10393,
+    "positions": {
+      "header": 9653,
+      "move_section": 740
+    },
+    "prefixes": [
+      {
+        "distinct_values": 1,
+        "empty_values": 0,
+        "games": 4,
+        "occurrences": 4,
+        "prefix": "場所"
+      },
+      {
+        "distinct_values": 4,
+        "empty_values": 0,
+        "games": 1,
+        "occurrences": 4,
+        "prefix": "変化"
+      },
+      {
+        "distinct_values": 1,
+        "empty_values": 0,
+        "games": 1,
+        "occurrences": 1,
+        "prefix": "安永七年（1778）、上手"
+      },
+      {
+        "distinct_values": 12,
+        "empty_values": 0,
+        "games": 53,
+        "occurrences": 53,
+        "prefix": "掲載"
+      },
+      {
+        "distinct_values": 1166,
+        "empty_values": 0,
+        "games": 1173,
+        "occurrences": 1173,
+        "prefix": "放映日"
+      },
+      {
+        "distinct_values": 1490,
+        "empty_values": 210,
+        "games": 3301,
+        "occurrences": 3301,
+        "prefix": "棋戦詳細"
+      },
+      {
+        "distinct_values": 1,
+        "empty_values": 0,
+        "games": 1,
+        "occurrences": 1,
+        "prefix": "玉瑛集抄では下手"
+      },
+      {
+        "distinct_values": 2,
+        "empty_values": 0,
+        "games": 1,
+        "occurrences": 2,
+        "prefix": "管理人註"
+      },
+      {
+        "distinct_values": 4,
+        "empty_values": 0,
+        "games": 4,
+        "occurrences": 4,
+        "prefix": "表題"
+      },
+      {
+        "distinct_values": 1,
+        "empty_values": 0,
+        "games": 1,
+        "occurrences": 1,
+        "prefix": "詳しくは将棋FILE http"
+      },
+      {
+        "distinct_values": 1,
+        "empty_values": 0,
+        "games": 1,
+        "occurrences": 1,
+        "prefix": "重い手。本局の敗因。変化"
+      },
+      {
+        "distinct_values": 1,
+        "empty_values": 0,
+        "games": 1,
+        "occurrences": 1,
+        "prefix": "駒師として名を成す。参照 http"
+      }
+    ],
+    "shapes": {
+      "field_like": {
+        "distinct": 2684,
+        "games": 3301,
+        "occurrences": 4546
+      },
+      "free_text": {
+        "distinct": 2056,
+        "games": 1741,
+        "occurrences": 2515
+      },
+      "versus": {
+        "distinct": 1975,
+        "games": 3311,
+        "occurrences": 3332
+      }
+    }
+  },
   "counts": {
+    "comment_line_occurrences": 10393,
+    "distinct_comment_lines": 6715,
+    "distinct_comment_prefixes": 12,
     "distinct_header_fields": 16,
     "distinct_player_names": 534,
+    "duplicate_fields": 1,
+    "empty_field_values": 18,
     "ending_move_count_mismatch": 1,
     "full_date": 2928,
+    "games_with_comment_lines": 3312,
+    "handicap_roles_without_handicap_field": 1,
     "header_non_field_line_occurrences": 13,
     "player_name_candidate_pairs": 116,
     "pre_1873_header_date": 1661,
     "raw_invalid_calendar_date": 1,
+    "starting_position_diagrams": 1,
     "trailing_content_after_ending": 1,
     "unknown_day": 214,
     "unknown_month": 170
@@ -20,8 +140,135 @@
       "moves": 89
     }
   ],
-  "format": "kifu-test-ki2-audit/2",
+  "format": "kifu-test-ki2-audit/3",
   "games": 3312,
+  "header_anomalies": [
+    {
+      "field": "場所",
+      "file": "1600/1637-00-00-matsumoto-ito.ki2",
+      "kind": "empty_field_value"
+    },
+    {
+      "field": "場所",
+      "file": "1600/1642-00-00-ito-matsumoto-41961.ki2",
+      "kind": "empty_field_value"
+    },
+    {
+      "field": "場所",
+      "file": "1600/1642-00-00-matsumoto-ito-41962.ki2",
+      "kind": "empty_field_value"
+    },
+    {
+      "field": "持ち時間",
+      "file": "1700/1785-06-10-ito-ohashi-51276.ki2",
+      "kind": "empty_field_value"
+    },
+    {
+      "field": "持ち時間",
+      "file": "1700/1785-06-10-ito-ohashi-51277.ki2",
+      "kind": "empty_field_value"
+    },
+    {
+      "field": "持ち時間",
+      "file": "1700/1785-06-17-takeuchi-ohashi-51278.ki2",
+      "kind": "empty_field_value"
+    },
+    {
+      "field": "持ち時間",
+      "file": "1700/1785-06-17-takeuchi-ohashi-51374.ki2",
+      "kind": "empty_field_value"
+    },
+    {
+      "field": "持ち時間",
+      "file": "1700/1785-06-17-takeuchi-ohashi-51375.ki2",
+      "kind": "empty_field_value"
+    },
+    {
+      "field": "持ち時間",
+      "file": "1700/1785-07-02-takeuchi-ohashi-51376.ki2",
+      "kind": "empty_field_value"
+    },
+    {
+      "field": "持ち時間",
+      "file": "1700/1785-07-02-takeuchi-ohashi-51377.ki2",
+      "kind": "empty_field_value"
+    },
+    {
+      "field": "持ち時間",
+      "file": "1700/1785-07-02-takeuchi-ohashi-51378.ki2",
+      "kind": "empty_field_value"
+    },
+    {
+      "field": "持ち時間",
+      "file": "1700/1785-07-02-takeuchi-ohashi-51379.ki2",
+      "kind": "empty_field_value"
+    },
+    {
+      "file": "1800/1800-08-25-fujita-takashima.ki2",
+      "kind": "handicap_roles_without_handicap_field",
+      "roles": [
+        "下手",
+        "上手"
+      ]
+    },
+    {
+      "field": "場所",
+      "file": "1800/1833-03-09-amano-saito.ki2",
+      "kind": "empty_field_value"
+    },
+    {
+      "file": "1800/1849-03-15-tenmaya-ito.ki2",
+      "kind": "starting_position_diagram",
+      "lines": [
+        "９ ８ ７ ６ ５ ４ ３ ２ １",
+        "+---------------------------+",
+        "|v香v桂v銀v金v玉v金v銀v桂 ・|一",
+        "| ・ ・ ・ ・ ・ ・ ・ ・ ・|二",
+        "|v歩v歩v歩v歩v歩v歩v歩v歩v歩|三",
+        "| ・ ・ ・ ・ ・ ・ ・ ・ ・|四",
+        "| ・ ・ ・ ・ ・ ・ ・ ・ ・|五",
+        "| ・ ・ ・ ・ ・ ・ ・ ・ ・|六",
+        "| 歩 歩 歩 歩 歩 歩 歩 歩 歩|七",
+        "| ・ 角 ・ ・ ・ ・ ・ 飛 ・|八",
+        "| 香 桂 銀 金 玉 金 銀 桂 香|九",
+        "+---------------------------+"
+      ]
+    },
+    {
+      "field": "場所",
+      "file": "1800/1861-11-17-ohashi-ito.ki2",
+      "kind": "duplicate_field",
+      "values": [
+        "江戸城",
+        "江戸城御前"
+      ]
+    },
+    {
+      "field": "持ち時間",
+      "file": "1800/1879-10-13-ono-ito.ki2",
+      "kind": "empty_field_value"
+    },
+    {
+      "field": "場所",
+      "file": "1900/1910-02-00-osaki-iizuka.ki2",
+      "kind": "empty_field_value"
+    },
+    {
+      "field": "持ち時間",
+      "file": "1900/1910-02-00-osaki-iizuka.ki2",
+      "kind": "empty_field_value"
+    },
+    {
+      "field": "持ち時間",
+      "file": "1900/1920-09-17-kimura-kaneko.ki2",
+      "kind": "empty_field_value"
+    },
+    {
+      "field": "持ち時間",
+      "file": "1900/1920-10-00-kaneko-kimura.ki2",
+      "kind": "empty_field_value"
+    }
+  ],
   "header_fields": [
     {
       "distinct_values": 176,

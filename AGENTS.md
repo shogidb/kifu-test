@@ -22,7 +22,8 @@
   `python3 -m unittest discover -s test -v`. Standard library only.
   The committed KI2 audit must match regeneration exactly; source
   anomalies are listed there, never edited out of byte-for-byte
-  records. The audit also measures header field vocabulary and
+  records. The audit also measures header field vocabulary,
+  per-record header anomalies, comment line vocabulary, and
   player names as written and lists confusable name pairs as
   candidates only; normalisation is undefined, never invented.
 - Undefined design points stay undefined in README until decided; do not
