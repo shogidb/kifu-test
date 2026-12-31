@@ -2,8 +2,10 @@
 
 The audit enumerates, from the collection index and the records
 themselves, partial header dates, raw header dates that are not real
-calendar dates, and move-section anomalies. Expectations below are
-hand-written for the fixture records, not copied from tool output.
+calendar dates, move-section anomalies, the header field vocabulary
+as written, and confusable player-name candidate pairs. Expectations
+below are hand-written for the fixture records, not copied from tool
+output.
 """
 
 import hashlib
@@ -20,9 +22,12 @@ REPO = Path(__file__).resolve().parent.parent
 
 
 def ki2_record(date, moves="▲７六歩 △３四歩", ending="まで2手で先手の勝ち",
-               trailer=""):
-    # One KI2 record with the given raw header date
-    text = f"開始日時：{date}\r\n先手：甲\r\n後手：乙\r\n\r\n{moves}\r\n{ending}\r\n"
+               trailer="", header=None):
+    # One KI2 record with the given raw header date and header lines
+    if header is None:
+        header = ["先手：甲", "後手：乙"]
+    lines = [f"開始日時：{date}", *header, "", moves, ending]
+    text = "\r\n".join(lines) + "\r\n"
     return (text + trailer).encode("cp932")
 
 
@@ -71,6 +76,12 @@ class AuditFixtureTest(unittest.TestCase):
             "pre_1873_header_date": 3,
             "ending_move_count_mismatch": 0,
             "trailing_content_after_ending": 0,
+            # 開始日時, 先手, 後手 in every fixture record
+            "distinct_header_fields": 3,
+            "header_non_field_line_occurrences": 0,
+            # 甲 and 乙, one edit apart, so one candidate pair
+            "distinct_player_names": 2,
+            "player_name_candidate_pairs": 1,
         })
         self.assertEqual(audit["unknown_month"], [
             {"file": "1607/1607-00-00-1.ki2", "date": "1607-00-00"}])
@@ -100,6 +111,72 @@ class AuditFixtureTest(unittest.TestCase):
         self.assertEqual(len(trailing), 1)
         self.assertEqual(trailing[0]["file"], "1926/1926-12-24-2.ki2")
         self.assertEqual(trailing[0]["text"], "銀")
+
+
+    def test_header_vocabulary_measured_as_written(self):
+        root = self.make_root([
+            ("1926/1926-01-01-1.ki2", "1926-01-01",
+             ki2_record("1926/01/01", header=[
+                 "棋戦：甲棋戦", "場所：", "場所：江戸",
+                 "先手：初代大橋宗桂", "後手：大橋宗桂", "+---+",
+             ])),
+            ("1926/1926-01-02-2.ki2", "1926-01-02",
+             ki2_record("1926/01/02", header=[
+                 "棋戦：甲棋戦", "*注釈：数えない",
+                 "下手：根岸　勇", "上手：根岸勇",
+             ])),
+        ])
+        audit = audit_ki2.build_audit(root)
+        fields = {entry["field"]: entry
+                  for entry in audit["header_fields"]}
+        # Duplicate field in one record, one empty value, two values
+        self.assertEqual(fields["場所"], {
+            "field": "場所", "games": 1, "occurrences": 2,
+            "distinct_values": 2, "empty_values": 1,
+            "duplicate_in_record": 1,
+        })
+        # Same value in both records counts once as a distinct value
+        self.assertEqual(fields["棋戦"]["games"], 2)
+        self.assertEqual(fields["棋戦"]["distinct_values"], 1)
+        # Comment lines are not header fields; the diagram line is
+        # listed verbatim as a non-field line
+        self.assertNotIn("注釈", fields)
+        self.assertEqual(audit["header_non_field_lines"], [
+            {"line": "+---+", "occurrences": 1}])
+        self.assertEqual(audit["counts"]["distinct_header_fields"], 7)
+
+    def test_player_name_candidates_listed_not_normalised(self):
+        root = self.make_root([
+            ("1926/1926-01-01-1.ki2", "1926-01-01",
+             ki2_record("1926/01/01", header=[
+                 "先手：初代大橋宗桂", "後手：大橋宗桂"])),
+            ("1926/1926-01-02-2.ki2", "1926-01-02",
+             ki2_record("1926/01/02", header=[
+                 "下手：根岸　勇", "上手：根岸勇"])),
+            ("1926/1926-01-03-3.ki2", "1926-01-03",
+             ki2_record("1926/01/03", header=[
+                 "先手：甲・乙", "後手：甲"])),
+        ])
+        audit = audit_ki2.build_audit(root)
+        self.assertEqual(audit["player_names"]["distinct"], 6)
+        self.assertEqual(audit["player_names"]["slots"], 6)
+        self.assertEqual(audit["player_names"]["roles"], {
+            "下手": 1, "上手": 1, "先手": 2, "後手": 2})
+        self.assertEqual(audit["player_names"]["joint_names"], [
+            {"name": "甲・乙", "games": 1}])
+        self.assertEqual(audit["player_names"]["whitespace_names"], [
+            {"name": "根岸　勇", "games": 1}])
+        pairs = {
+            tuple(entry["name"] for entry in candidate["names"]):
+                candidate["reasons"]
+            for candidate in audit["player_name_candidates"]
+        }
+        # Generation prefix and containment, never an identity claim
+        self.assertEqual(pairs[("初代大橋宗桂", "大橋宗桂")], [
+            "generation_prefix_only_difference", "containment"])
+        self.assertEqual(pairs[("根岸　勇", "根岸勇")], [
+            "whitespace_only_difference", "edit_distance_one"])
+        self.assertEqual(pairs[("甲", "甲・乙")], ["containment"])
 
 
 class CommittedAuditTest(unittest.TestCase):

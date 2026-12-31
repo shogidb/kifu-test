@@ -1,8 +1,12 @@
 {
   "collection_directory": "ki2",
   "counts": {
+    "distinct_header_fields": 16,
+    "distinct_player_names": 534,
     "ending_move_count_mismatch": 1,
     "full_date": 2928,
+    "header_non_field_line_occurrences": 13,
+    "player_name_candidate_pairs": 116,
     "pre_1873_header_date": 1661,
     "raw_invalid_calendar_date": 1,
     "trailing_content_after_ending": 1,
@@ -16,8 +20,2081 @@
       "moves": 89
     }
   ],
-  "format": "kifu-test-ki2-audit/1",
+  "format": "kifu-test-ki2-audit/2",
   "games": 3312,
+  "header_fields": [
+    {
+      "distinct_values": 176,
+      "duplicate_in_record": 0,
+      "empty_values": 0,
+      "field": "上手",
+      "games": 2416,
+      "occurrences": 2416
+    },
+    {
+      "distinct_values": 1,
+      "duplicate_in_record": 0,
+      "empty_values": 0,
+      "field": "上手の持駒",
+      "games": 1,
+      "occurrences": 1
+    },
+    {
+      "distinct_values": 412,
+      "duplicate_in_record": 0,
+      "empty_values": 0,
+      "field": "下手",
+      "games": 2416,
+      "occurrences": 2416
+    },
+    {
+      "distinct_values": 1,
+      "duplicate_in_record": 0,
+      "empty_values": 0,
+      "field": "下手の持駒",
+      "games": 1,
+      "occurrences": 1
+    },
+    {
+      "distinct_values": 32,
+      "duplicate_in_record": 0,
+      "empty_values": 0,
+      "field": "備考",
+      "games": 43,
+      "occurrences": 43
+    },
+    {
+      "distinct_values": 226,
+      "duplicate_in_record": 0,
+      "empty_values": 0,
+      "field": "先手",
+      "games": 896,
+      "occurrences": 896
+    },
+    {
+      "distinct_values": 336,
+      "duplicate_in_record": 1,
+      "empty_values": 5,
+      "field": "場所",
+      "games": 1391,
+      "occurrences": 1392
+    },
+    {
+      "distinct_values": 210,
+      "duplicate_in_record": 0,
+      "empty_values": 0,
+      "field": "後手",
+      "games": 896,
+      "occurrences": 896
+    },
+    {
+      "distinct_values": 22,
+      "duplicate_in_record": 0,
+      "empty_values": 0,
+      "field": "戦型",
+      "games": 3312,
+      "occurrences": 3312
+    },
+    {
+      "distinct_values": 8,
+      "duplicate_in_record": 0,
+      "empty_values": 0,
+      "field": "手合割",
+      "games": 2415,
+      "occurrences": 2415
+    },
+    {
+      "distinct_values": 2,
+      "duplicate_in_record": 0,
+      "empty_values": 13,
+      "field": "持ち時間",
+      "games": 14,
+      "occurrences": 14
+    },
+    {
+      "distinct_values": 1,
+      "duplicate_in_record": 0,
+      "empty_values": 0,
+      "field": "掲載",
+      "games": 4,
+      "occurrences": 4
+    },
+    {
+      "distinct_values": 1,
+      "duplicate_in_record": 0,
+      "empty_values": 0,
+      "field": "棋戦",
+      "games": 3312,
+      "occurrences": 3312
+    },
+    {
+      "distinct_values": 70,
+      "duplicate_in_record": 0,
+      "empty_values": 0,
+      "field": "消費時間",
+      "games": 70,
+      "occurrences": 70
+    },
+    {
+      "distinct_values": 37,
+      "duplicate_in_record": 0,
+      "empty_values": 0,
+      "field": "終了日時",
+      "games": 37,
+      "occurrences": 37
+    },
+    {
+      "distinct_values": 2669,
+      "duplicate_in_record": 0,
+      "empty_values": 0,
+      "field": "開始日時",
+      "games": 3312,
+      "occurrences": 3312
+    }
+  ],
+  "header_non_field_lines": [
+    {
+      "line": "+---------------------------+",
+      "occurrences": 2
+    },
+    {
+      "line": "| ・ ・ ・ ・ ・ ・ ・ ・ ・|二",
+      "occurrences": 1
+    },
+    {
+      "line": "| ・ ・ ・ ・ ・ ・ ・ ・ ・|五",
+      "occurrences": 1
+    },
+    {
+      "line": "| ・ ・ ・ ・ ・ ・ ・ ・ ・|六",
+      "occurrences": 1
+    },
+    {
+      "line": "| ・ ・ ・ ・ ・ ・ ・ ・ ・|四",
+      "occurrences": 1
+    },
+    {
+      "line": "| ・ 角 ・ ・ ・ ・ ・ 飛 ・|八",
+      "occurrences": 1
+    },
+    {
+      "line": "| 歩 歩 歩 歩 歩 歩 歩 歩 歩|七",
+      "occurrences": 1
+    },
+    {
+      "line": "| 香 桂 銀 金 玉 金 銀 桂 香|九",
+      "occurrences": 1
+    },
+    {
+      "line": "|v歩v歩v歩v歩v歩v歩v歩v歩v歩|三",
+      "occurrences": 1
+    },
+    {
+      "line": "|v香v桂v銀v金v玉v金v銀v桂 ・|一",
+      "occurrences": 1
+    },
+    {
+      "line": "「田原鶴之助四段」vs「土居市太郎六段」",
+      "occurrences": 1
+    },
+    {
+      "line": "９ ８ ７ ６ ５ ４ ３ ２ １",
+      "occurrences": 1
+    }
+  ],
+  "player_name_candidates": [
+    {
+      "names": [
+        {
+          "games": 24,
+          "name": "七代大橋宗与"
+        },
+        {
+          "games": 5,
+          "name": "七代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 24,
+          "name": "七代大橋宗与"
+        },
+        {
+          "games": 31,
+          "name": "三代大橋宗与"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 24,
+          "name": "七代大橋宗与"
+        },
+        {
+          "games": 5,
+          "name": "九代大橋宗与"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 24,
+          "name": "七代大橋宗与"
+        },
+        {
+          "games": 1,
+          "name": "初代大橋宗与"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 24,
+          "name": "七代大橋宗与"
+        },
+        {
+          "games": 32,
+          "name": "四代大橋宗与"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 5,
+          "name": "七代大橋宗桂"
+        },
+        {
+          "games": 16,
+          "name": "三代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 5,
+          "name": "七代大橋宗桂"
+        },
+        {
+          "games": 74,
+          "name": "九代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 5,
+          "name": "七代大橋宗桂"
+        },
+        {
+          "games": 13,
+          "name": "五代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 5,
+          "name": "七代大橋宗桂"
+        },
+        {
+          "games": 49,
+          "name": "八代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 5,
+          "name": "七代大橋宗桂"
+        },
+        {
+          "games": 8,
+          "name": "初代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 5,
+          "name": "七代大橋宗桂"
+        },
+        {
+          "games": 55,
+          "name": "十一代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 5,
+          "name": "七代大橋宗桂"
+        },
+        {
+          "games": 52,
+          "name": "十代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 5,
+          "name": "三上市太郎"
+        },
+        {
+          "games": 1,
+          "name": "小泉兼吉・三上市太郎"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 35,
+          "name": "三代伊藤宗看"
+        },
+        {
+          "games": 80,
+          "name": "六代伊藤宗看"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 35,
+          "name": "三代伊藤宗看"
+        },
+        {
+          "games": 54,
+          "name": "初代伊藤宗看"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 31,
+          "name": "三代大橋宗与"
+        },
+        {
+          "games": 16,
+          "name": "三代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 31,
+          "name": "三代大橋宗与"
+        },
+        {
+          "games": 5,
+          "name": "九代大橋宗与"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 31,
+          "name": "三代大橋宗与"
+        },
+        {
+          "games": 1,
+          "name": "初代大橋宗与"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 31,
+          "name": "三代大橋宗与"
+        },
+        {
+          "games": 32,
+          "name": "四代大橋宗与"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 16,
+          "name": "三代大橋宗桂"
+        },
+        {
+          "games": 74,
+          "name": "九代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 16,
+          "name": "三代大橋宗桂"
+        },
+        {
+          "games": 13,
+          "name": "五代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 16,
+          "name": "三代大橋宗桂"
+        },
+        {
+          "games": 49,
+          "name": "八代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 16,
+          "name": "三代大橋宗桂"
+        },
+        {
+          "games": 8,
+          "name": "初代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 16,
+          "name": "三代大橋宗桂"
+        },
+        {
+          "games": 55,
+          "name": "十一代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 16,
+          "name": "三代大橋宗桂"
+        },
+        {
+          "games": 52,
+          "name": "十代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 5,
+          "name": "中原志丸"
+        },
+        {
+          "games": 1,
+          "name": "中原志九"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 5,
+          "name": "中原志丸"
+        },
+        {
+          "games": 1,
+          "name": "八代伊藤宗印・中原志丸"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 3,
+          "name": "中島大膳"
+        },
+        {
+          "games": 7,
+          "name": "中島大蔵"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 11,
+          "name": "久田弥三郎"
+        },
+        {
+          "games": 2,
+          "name": "森田弥三郎"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 5,
+          "name": "九代大橋宗与"
+        },
+        {
+          "games": 74,
+          "name": "九代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 5,
+          "name": "九代大橋宗与"
+        },
+        {
+          "games": 1,
+          "name": "初代大橋宗与"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 5,
+          "name": "九代大橋宗与"
+        },
+        {
+          "games": 32,
+          "name": "四代大橋宗与"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 74,
+          "name": "九代大橋宗桂"
+        },
+        {
+          "games": 13,
+          "name": "五代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 74,
+          "name": "九代大橋宗桂"
+        },
+        {
+          "games": 49,
+          "name": "八代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 74,
+          "name": "九代大橋宗桂"
+        },
+        {
+          "games": 8,
+          "name": "初代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 74,
+          "name": "九代大橋宗桂"
+        },
+        {
+          "games": 55,
+          "name": "十一代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 74,
+          "name": "九代大橋宗桂"
+        },
+        {
+          "games": 52,
+          "name": "十代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 27,
+          "name": "二代伊藤宗印"
+        },
+        {
+          "games": 47,
+          "name": "五代伊藤宗印"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 27,
+          "name": "二代伊藤宗印"
+        },
+        {
+          "games": 1,
+          "name": "伊藤宗印"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 27,
+          "name": "二代伊藤宗印"
+        },
+        {
+          "games": 198,
+          "name": "八代伊藤宗印"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 47,
+          "name": "五代伊藤宗印"
+        },
+        {
+          "games": 1,
+          "name": "伊藤宗印"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 47,
+          "name": "五代伊藤宗印"
+        },
+        {
+          "games": 198,
+          "name": "八代伊藤宗印"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 13,
+          "name": "五代大橋宗桂"
+        },
+        {
+          "games": 32,
+          "name": "五代大橋宗順"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 13,
+          "name": "五代大橋宗桂"
+        },
+        {
+          "games": 49,
+          "name": "八代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 13,
+          "name": "五代大橋宗桂"
+        },
+        {
+          "games": 8,
+          "name": "初代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 13,
+          "name": "五代大橋宗桂"
+        },
+        {
+          "games": 55,
+          "name": "十一代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 13,
+          "name": "五代大橋宗桂"
+        },
+        {
+          "games": 52,
+          "name": "十代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "井上仁右衛門"
+        },
+        {
+          "games": 4,
+          "name": "井上仁左衛門"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "伊藤印嘉"
+        },
+        {
+          "games": 23,
+          "name": "伊藤印達"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "伊藤宗印"
+        },
+        {
+          "games": 198,
+          "name": "八代伊藤宗印"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "伊藤宗印"
+        },
+        {
+          "games": 1,
+          "name": "八代伊藤宗印・中原志丸"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "伊藤宗印"
+        },
+        {
+          "games": 1,
+          "name": "八代伊藤宗印・君の都"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "伊藤宗印"
+        },
+        {
+          "games": 1,
+          "name": "八代伊藤宗印・登加利永祐"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 12,
+          "name": "伊藤看佐"
+        },
+        {
+          "games": 38,
+          "name": "伊藤看寿"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 12,
+          "name": "伊藤看佐"
+        },
+        {
+          "games": 4,
+          "name": "伊藤看恕"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 12,
+          "name": "伊藤看佐"
+        },
+        {
+          "games": 17,
+          "name": "伊藤看理"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 38,
+          "name": "伊藤看寿"
+        },
+        {
+          "games": 4,
+          "name": "伊藤看恕"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 38,
+          "name": "伊藤看寿"
+        },
+        {
+          "games": 17,
+          "name": "伊藤看理"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 4,
+          "name": "伊藤看恕"
+        },
+        {
+          "games": 17,
+          "name": "伊藤看理"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 198,
+          "name": "八代伊藤宗印"
+        },
+        {
+          "games": 1,
+          "name": "八代伊藤宗印・中原志丸"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 198,
+          "name": "八代伊藤宗印"
+        },
+        {
+          "games": 1,
+          "name": "八代伊藤宗印・君の都"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 198,
+          "name": "八代伊藤宗印"
+        },
+        {
+          "games": 1,
+          "name": "八代伊藤宗印・登加利永祐"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "八代伊藤宗印・登加利永祐"
+        },
+        {
+          "games": 8,
+          "name": "登加利永祐"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 49,
+          "name": "八代大橋宗桂"
+        },
+        {
+          "games": 41,
+          "name": "八代大橋宗珉"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 49,
+          "name": "八代大橋宗桂"
+        },
+        {
+          "games": 8,
+          "name": "初代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 49,
+          "name": "八代大橋宗桂"
+        },
+        {
+          "games": 55,
+          "name": "十一代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 49,
+          "name": "八代大橋宗桂"
+        },
+        {
+          "games": 52,
+          "name": "十代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 80,
+          "name": "六代伊藤宗看"
+        },
+        {
+          "games": 54,
+          "name": "初代伊藤宗看"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 240,
+          "name": "六代大橋宗英"
+        },
+        {
+          "games": 24,
+          "name": "六代大橋宗銀"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "初代大橋宗与"
+        },
+        {
+          "games": 8,
+          "name": "初代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "初代大橋宗与"
+        },
+        {
+          "games": 32,
+          "name": "四代大橋宗与"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 8,
+          "name": "初代大橋宗桂"
+        },
+        {
+          "games": 55,
+          "name": "十一代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 8,
+          "name": "初代大橋宗桂"
+        },
+        {
+          "games": 52,
+          "name": "十代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 55,
+          "name": "十一代大橋宗桂"
+        },
+        {
+          "games": 52,
+          "name": "十代大橋宗桂"
+        }
+      ],
+      "reasons": [
+        "generation_prefix_only_difference",
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 14,
+          "name": "十二代大橋宗金"
+        },
+        {
+          "games": 1,
+          "name": "小野五平・十二代大橋宗金"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 134,
+          "name": "土居市太郎"
+        },
+        {
+          "games": 1,
+          "name": "土居市太郎・花田長太郎"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "土居市太郎・花田長太郎"
+        },
+        {
+          "games": 134,
+          "name": "花田長太郎"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 11,
+          "name": "大塚源右衛門"
+        },
+        {
+          "games": 11,
+          "name": "大塚甚右衛門"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 69,
+          "name": "大崎熊雄"
+        },
+        {
+          "games": 1,
+          "name": "大崎熊雄・金易二郎"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "大崎熊雄・金易二郎"
+        },
+        {
+          "games": 136,
+          "name": "金易二郎"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 3,
+          "name": "大橋柳川"
+        },
+        {
+          "games": 116,
+          "name": "大橋柳雪"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 39,
+          "name": "大矢東吉"
+        },
+        {
+          "games": 1,
+          "name": "大矢東吉・小野五平"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "大矢東吉・小野五平"
+        },
+        {
+          "games": 52,
+          "name": "小野五平"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "太田元右衛門"
+        },
+        {
+          "games": 1,
+          "name": "太田弾右衛門"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 89,
+          "name": "小泉兼吉"
+        },
+        {
+          "games": 1,
+          "name": "小泉兼吉・三上市太郎"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 89,
+          "name": "小泉兼吉"
+        },
+        {
+          "games": 1,
+          "name": "関根金次郎・小泉兼吉"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 52,
+          "name": "小野五平"
+        },
+        {
+          "games": 1,
+          "name": "小野五平・十二代大橋宗金"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 96,
+          "name": "岡村豊太郎"
+        },
+        {
+          "games": 1,
+          "name": "岡村豊太郎・花田長太郎"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "岡村豊太郎・花田長太郎"
+        },
+        {
+          "games": 134,
+          "name": "花田長太郎"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 46,
+          "name": "市川太郎松"
+        },
+        {
+          "games": 1,
+          "name": "市川太郎松・深津馨四郎"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 3,
+          "name": "斎藤敬三郎"
+        },
+        {
+          "games": 4,
+          "name": "斎藤長三郎"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "有本平内"
+        },
+        {
+          "games": 1,
+          "name": "有馬平内"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 8,
+          "name": "木下孝太郎"
+        },
+        {
+          "games": 2,
+          "name": "木下源太郎"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 2,
+          "name": "東之組"
+        },
+        {
+          "games": 2,
+          "name": "西之組"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 9,
+          "name": "東軍"
+        },
+        {
+          "games": 9,
+          "name": "西軍"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "柴田伊右衛門"
+        },
+        {
+          "games": 1,
+          "name": "柴田猪右衛門"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "桑島　俊・飯塚勘一郎"
+        },
+        {
+          "games": 65,
+          "name": "飯塚勘一郎"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "楢先新次郎"
+        },
+        {
+          "games": 17,
+          "name": "楢崎新次郎"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "橋本官次郎"
+        },
+        {
+          "games": 1,
+          "name": "橋本寛次郎"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 2,
+          "name": "橋本蘭栄"
+        },
+        {
+          "games": 1,
+          "name": "橋本蘭秀"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "浦田金次郎"
+        },
+        {
+          "games": 1,
+          "name": "浦田金治郎"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "深野孫兵衛"
+        },
+        {
+          "games": 30,
+          "name": "深野宇兵衛"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "熊谷忠次"
+        },
+        {
+          "games": 1,
+          "name": "熊谷忠治"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 2,
+          "name": "田中光次郎"
+        },
+        {
+          "games": 4,
+          "name": "田中幸次郎"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 2,
+          "name": "田中光次郎"
+        },
+        {
+          "games": 9,
+          "name": "田中武次郎"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 2,
+          "name": "田中光次郎"
+        },
+        {
+          "games": 2,
+          "name": "田中竹次郎"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 4,
+          "name": "田中幸次郎"
+        },
+        {
+          "games": 9,
+          "name": "田中武次郎"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 4,
+          "name": "田中幸次郎"
+        },
+        {
+          "games": 2,
+          "name": "田中竹次郎"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 9,
+          "name": "田中武次郎"
+        },
+        {
+          "games": 2,
+          "name": "田中竹次郎"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 16,
+          "name": "石原勇吉"
+        },
+        {
+          "games": 1,
+          "name": "石原末吉"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "石川勝四郎"
+        },
+        {
+          "games": 2,
+          "name": "石川四郎"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 27,
+          "name": "石本検校"
+        },
+        {
+          "games": 2,
+          "name": "石田検校"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 39,
+          "name": "荻田重次郎"
+        },
+        {
+          "games": 1,
+          "name": "萩田重次郎"
+        }
+      ],
+      "reasons": [
+        "edit_distance_one"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 202,
+          "name": "関根金次郎"
+        },
+        {
+          "games": 1,
+          "name": "関根金次郎・小泉兼吉"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 94,
+          "name": "阪田三吉"
+        },
+        {
+          "games": 1,
+          "name": "阪田三吉・佐田富三郎"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    },
+    {
+      "names": [
+        {
+          "games": 1,
+          "name": "高浜作蔵"
+        },
+        {
+          "games": 1,
+          "name": "高浜作蔵・橋本百桂"
+        }
+      ],
+      "reasons": [
+        "containment"
+      ]
+    }
+  ],
+  "player_names": {
+    "distinct": 534,
+    "joint_names": [
+      {
+        "games": 1,
+        "name": "八代伊藤宗印・中原志丸"
+      },
+      {
+        "games": 1,
+        "name": "八代伊藤宗印・君の都"
+      },
+      {
+        "games": 1,
+        "name": "八代伊藤宗印・登加利永祐"
+      },
+      {
+        "games": 1,
+        "name": "土居市太郎・花田長太郎"
+      },
+      {
+        "games": 1,
+        "name": "大崎熊雄・金易二郎"
+      },
+      {
+        "games": 1,
+        "name": "大矢東吉・小野五平"
+      },
+      {
+        "games": 1,
+        "name": "小泉兼吉・三上市太郎"
+      },
+      {
+        "games": 1,
+        "name": "小野五平・十二代大橋宗金"
+      },
+      {
+        "games": 1,
+        "name": "岡村豊太郎・花田長太郎"
+      },
+      {
+        "games": 1,
+        "name": "市川太郎松・深津馨四郎"
+      },
+      {
+        "games": 1,
+        "name": "桑島　俊・飯塚勘一郎"
+      },
+      {
+        "games": 1,
+        "name": "関根金次郎・小泉兼吉"
+      },
+      {
+        "games": 1,
+        "name": "阪田三吉・佐田富三郎"
+      },
+      {
+        "games": 1,
+        "name": "高浜作蔵・橋本百桂"
+      }
+    ],
+    "roles": {
+      "上手": 2416,
+      "下手": 2416,
+      "先手": 896,
+      "後手": 896
+    },
+    "slots": 6624,
+    "whitespace_names": [
+      {
+        "games": 2,
+        "name": "井上　潔"
+      },
+      {
+        "games": 1,
+        "name": "林　平助"
+      },
+      {
+        "games": 74,
+        "name": "根岸　勇"
+      },
+      {
+        "games": 1,
+        "name": "桑島　俊・飯塚勘一郎"
+      },
+      {
+        "games": 47,
+        "name": "森　永龍"
+      },
+      {
+        "games": 1,
+        "name": "楠　松雪"
+      },
+      {
+        "games": 1,
+        "name": "榊原　靖"
+      },
+      {
+        "games": 29,
+        "name": "萩原　淳"
+      },
+      {
+        "games": 2,
+        "name": "辻　弥蔵"
+      },
+      {
+        "games": 8,
+        "name": "高浜　禎"
+      }
+    ]
+  },
   "raw_invalid_calendar_date": [
     {
       "file": "1799/1799-02-00-38909.ki2",

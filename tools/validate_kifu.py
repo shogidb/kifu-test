@@ -727,14 +727,110 @@ def parse_ki2_moves(text, source="<ki2>", anomalies=None):
     return moves
 
 
-AUDIT_FORMAT = "kifu-test-ki2-audit/1"
+AUDIT_FORMAT = "kifu-test-ki2-audit/2"
 # Japan adopted the Gregorian calendar from 1873; earlier header dates
 # are lunisolar dates taken as given, counted here but not converted
 GREGORIAN_ADOPTION_YEAR = 1873
+# Header field line: a short name, a full-width or ASCII colon, a value
+# kept exactly as written; the vocabulary itself is not defined here,
+# the audit only measures which field names and values occur
+KI2_HEADER_FIELD_RE = re.compile(r"^([^：:\s][^：:]{0,19})[：:](.*)$")
+# Player roles as written in the header; no normalisation is applied
+KI2_PLAYER_ROLES = ("先手", "後手", "下手", "上手")
+# Hereditary generation prefix, for candidate listing only: names that
+# differ only by this prefix are usually different people, so the audit
+# lists them as confusable candidates, never as the same player
+KI2_GENERATION_PREFIX_RE = re.compile(r"^(?:初|[一二三四五六七八九十]+)代")
+
+
+def parse_ki2_header(text):
+    """Split the pre-move header into (fields, non-field lines).
+
+    Fields are (name, value) pairs in written order, values exactly as
+    written. Blank lines and comment lines carry no header data. Any
+    other line before the first move that is not a field line (a
+    starting-position diagram, say) is returned verbatim so the audit
+    can bound what the header vocabulary does not cover.
+    """
+    fields = []
+    non_field = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if line.startswith(("▲", "△")):
+            break
+        if not line or line.startswith("*"):
+            continue
+        match = KI2_HEADER_FIELD_RE.match(line)
+        if match:
+            fields.append((match.group(1), match.group(2)))
+        else:
+            non_field.append(line)
+    return fields, non_field
+
+
+def _edit_distance_one(first, second):
+    # True when the names differ by one substitution, insertion, or
+    # deletion; candidate generation only, no identity claim
+    if abs(len(first) - len(second)) > 1:
+        return False
+    if len(first) == len(second):
+        return sum(a != b for a, b in zip(first, second)) == 1
+    if len(first) > len(second):
+        first, second = second, first
+    index = other = skipped = 0
+    while index < len(first) and other < len(second):
+        if first[index] == second[other]:
+            index += 1
+            other += 1
+        else:
+            other += 1
+            skipped += 1
+            if skipped > 1:
+                return False
+    return True
+
+
+def _player_name_candidates(player_names):
+    """List confusable player-name pairs with their reasons.
+
+    Reasons are mechanical relations between the written forms:
+    whitespace-only difference, generation-prefix-only difference,
+    one name contained in the other (joint names included), and edit
+    distance one. Listing a pair asserts nothing about identity;
+    normalisation stays undefined until decided.
+    """
+    names = sorted(player_names)
+    reasons = {}
+    for index, first in enumerate(names):
+        for second in names[index + 1:]:
+            pair_reasons = []
+            if (re.sub(r"\s", "", first) == re.sub(r"\s", "", second)):
+                pair_reasons.append("whitespace_only_difference")
+            if (KI2_GENERATION_PREFIX_RE.sub("", first)
+                    == KI2_GENERATION_PREFIX_RE.sub("", second)):
+                pair_reasons.append("generation_prefix_only_difference")
+            if first in second or second in first:
+                pair_reasons.append("containment")
+            if _edit_distance_one(first, second):
+                pair_reasons.append("edit_distance_one")
+            if pair_reasons:
+                reasons[(first, second)] = pair_reasons
+    return [
+        {
+            "names": [
+                {"name": first, "games": player_names[first]},
+                {"name": second, "games": player_names[second]},
+            ],
+            "reasons": pair_reasons,
+        }
+        for (first, second), pair_reasons in sorted(reasons.items())
+    ]
 
 
 def _new_audit(directory):
-    # Audit accumulator for one collection, in index order
+    # Audit accumulator for one collection, in index order; header and
+    # player accumulators hold distinct written forms only, so memory
+    # is bounded by vocabulary size, not by collection size
     return {
         "format": AUDIT_FORMAT,
         "collection_directory": directory,
@@ -747,6 +843,10 @@ def _new_audit(directory):
         "trailing_content_after_ending": [],
         "_full_date": 0,
         "_pre_1873": 0,
+        "_header_fields": {},
+        "_header_non_field_lines": {},
+        "_player_names": {},
+        "_player_roles": {},
     }
 
 
@@ -785,9 +885,76 @@ def _audit_record(audit, entry, text, anomalies):
         listed.update(
             {key: value for key, value in anomaly.items() if key != "kind"})
         audit[anomaly["kind"]].append(listed)
+    # Header vocabulary as written: field names, value counts, and the
+    # pre-move lines that are not field lines at all
+    fields, non_field = parse_ki2_header(text)
+    seen_fields = set()
+    duplicated_fields = set()
+    for name, value in fields:
+        stats = audit["_header_fields"].setdefault(name, {
+            "games": 0, "occurrences": 0, "values": set(),
+            "empty_values": 0, "duplicate_in_record": 0,
+        })
+        if name not in seen_fields:
+            stats["games"] += 1
+            seen_fields.add(name)
+        elif name not in duplicated_fields:
+            # Records holding the field more than once, counted once
+            stats["duplicate_in_record"] += 1
+            duplicated_fields.add(name)
+        stats["occurrences"] += 1
+        stats["values"].add(value)
+        if value == "":
+            stats["empty_values"] += 1
+        if name in KI2_PLAYER_ROLES:
+            audit["_player_roles"][name] = (
+                audit["_player_roles"].get(name, 0) + 1)
+            audit["_player_names"][value] = (
+                audit["_player_names"].get(value, 0) + 1)
+    for line in non_field:
+        audit["_header_non_field_lines"][line] = (
+            audit["_header_non_field_lines"].get(line, 0) + 1)
 
 
 def _finish_audit(audit):
+    # Header vocabulary summary, sorted by field name as written
+    header_fields = audit.pop("_header_fields")
+    audit["header_fields"] = [
+        {
+            "field": name,
+            "games": stats["games"],
+            "occurrences": stats["occurrences"],
+            "distinct_values": len(stats["values"]),
+            "empty_values": stats["empty_values"],
+            "duplicate_in_record": stats["duplicate_in_record"],
+        }
+        for name, stats in sorted(header_fields.items())
+    ]
+    # Pre-move lines outside the field shape, verbatim with counts
+    non_field = audit.pop("_header_non_field_lines")
+    audit["header_non_field_lines"] = [
+        {"line": line, "occurrences": count}
+        for line, count in sorted(non_field.items())
+    ]
+    # Player names as written, plus confusable pairs; joint names and
+    # whitespace-bearing names are listed, never split or normalised
+    player_names = audit.pop("_player_names")
+    audit["player_names"] = {
+        "distinct": len(player_names),
+        "slots": sum(player_names.values()),
+        "roles": dict(sorted(audit.pop("_player_roles").items())),
+        "joint_names": [
+            {"name": name, "games": count}
+            for name, count in sorted(player_names.items())
+            if "・" in name
+        ],
+        "whitespace_names": [
+            {"name": name, "games": count}
+            for name, count in sorted(player_names.items())
+            if re.search(r"\s", name)
+        ],
+    }
+    audit["player_name_candidates"] = _player_name_candidates(player_names)
     # Replace accumulators with the published counts
     audit["counts"] = {
         "full_date": audit.pop("_full_date"),
@@ -800,6 +967,13 @@ def _finish_audit(audit):
             audit["ending_move_count_mismatch"]),
         "trailing_content_after_ending": len(
             audit["trailing_content_after_ending"]),
+        "distinct_header_fields": len(audit["header_fields"]),
+        "header_non_field_line_occurrences": sum(
+            entry["occurrences"]
+            for entry in audit["header_non_field_lines"]),
+        "distinct_player_names": audit["player_names"]["distinct"],
+        "player_name_candidate_pairs": len(
+            audit["player_name_candidates"]),
     }
     return audit
 

@@ -2,13 +2,15 @@
 """Regenerate or check the KI2 collection audit list.
 
 The audit enumerates partial header dates, raw header dates that are
-not real calendar dates, and move-section anomalies, generated from
-the collection index and the records themselves. The validator
-requires the committed audit to match regeneration exactly.
+not real calendar dates, and move-section anomalies, and measures
+the header field vocabulary and player names exactly as written,
+generated from the collection index and the records themselves. The
+validator requires the committed audit to match regeneration exactly.
 
 Standard library only. Records are streamed one at a time; the audit
-lists hold only the anomalous entries, so memory stays bounded by
-the anomaly count, not the collection size.
+lists hold only the anomalous entries and the distinct written
+header forms, so memory stays bounded by anomaly and vocabulary
+size, not the collection size.
 """
 
 import argparse
