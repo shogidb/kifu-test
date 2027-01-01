@@ -1,5 +1,5 @@
 // Vite build: react-native resolves to react-native-web for the
-// embedded shogi-gui-test board component.
+// embedded shogigod-gui board component.
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 

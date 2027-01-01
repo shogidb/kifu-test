@@ -1,9 +1,9 @@
 // Kifu viewer: period index and KI2 records served same-origin
 // from this repository's Pages site, parsed by shogi-js-test and
-// replayed on the shogi-gui-test board component.
+// replayed on the shogigod-gui board component.
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { App, loadRecord, type Game } from "shogi-gui-test/src/index";
+import { App, loadRecord, type Game } from "shogigod-gui/src/index";
 import { decodeRecordBytes, parseKi2Record } from "./ki2-record";
 
 // Period directories of the KI2 collection, in order.

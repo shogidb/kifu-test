@@ -11,7 +11,7 @@
     "forceConsistentCasingInFileNames": true,
     "types": ["vite/client"],
     "paths": {
-      "shogi-gui-test/src/index": ["./src/shogi-gui.d.ts"]
+      "shogigod-gui/src/index": ["./src/shogi-gui.d.ts"]
     }
   },
   "include": ["src", "test", "vite.config.ts"]

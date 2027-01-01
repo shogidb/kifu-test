@@ -1,4 +1,4 @@
-// Types for the pinned shogi-gui-test source entry.
+// Types for the pinned shogigod-gui source entry.
 // The package ships TypeScript source; Vite transpiles it at build
 // time, and this declaration keeps the viewer's typecheck local.
 import type { ComponentType } from "react";
